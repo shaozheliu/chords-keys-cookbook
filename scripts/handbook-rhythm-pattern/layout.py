@@ -56,6 +56,19 @@ def beat_center(grid_left: float, beat_1based: int) -> float:
     return beat_x + BEAT_INNER / 2
 
 
+def beat_left_x(grid_left: float, beat_1based: int) -> float:
+    beat = beat_1based - 1
+    return grid_left + beat * (BEAT_INNER + BEAT_GAP)
+
+
+def triplet_rhythm_x(grid_left: float, beat_1based: int, index: int) -> float:
+    """三连音：一拍内三等分，index 0..2。"""
+    if index not in (0, 1, 2):
+        raise ValueError(f"triplet index must be 0..2, got {index}")
+    beat_x = beat_left_x(grid_left, beat_1based)
+    return beat_x + ((2 * index + 1) / 6) * BEAT_INNER
+
+
 def quarter_unit(beat_1based: int) -> int:
     """已弃用绘制：四分节奏符改用 beat_center（与和弦行、整拍休止一致）。"""
     return beat_first_unit(beat_1based) + 2

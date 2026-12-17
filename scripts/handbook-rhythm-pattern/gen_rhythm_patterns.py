@@ -14,6 +14,7 @@ LEFT = 60
 RIGHT_PAD = 30
 Y_TITLE = 30
 Y_CHORD = 72
+Y_CELL_LABEL = 90
 Y_NOTE = 124
 Y_LINE1 = 134
 Y_LINE2 = 138
@@ -34,6 +35,7 @@ def _strip_ys(bar_top: float) -> dict[str, float]:
     """一行乐谱内各元素 y（相对整图 bar_top）。"""
     return {
         "chord": bar_top + (Y_CHORD - Y_BAR_TOP),
+        "cell_label": bar_top + (Y_CELL_LABEL - Y_BAR_TOP),
         "note": bar_top + (Y_NOTE - Y_BAR_TOP),
         "line1": bar_top + (Y_LINE1 - Y_BAR_TOP),
         "line2": bar_top + (Y_LINE2 - Y_BAR_TOP),
@@ -194,6 +196,21 @@ def render_exercise_1() -> Path:
     return render_practice1_rhythm("练习1", "exercise-1/demo.svg")
 
 
+def _triplet_tuplet_mark(x0: float, x2: float, ys: dict[str, float], parts: list[str]) -> None:
+    """三连音括号与「3」；三下不等同于八分连梁，故不加下划线。"""
+    y_br = ys["line1"] - 2
+    y_arc = ys["note"] - 16
+    mid = (x0 + x2) / 2
+    parts.append(
+        f'    <path d="M {x0:.1f} {y_br:.1f} Q {mid:.1f} {y_arc:.1f} {x2:.1f} {y_br:.1f}" '
+        f'fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>'
+    )
+    parts.append(
+        f'    <text x="{mid:.1f}" y="{y_arc - 4:.1f}" text-anchor="middle" '
+        f'font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#111">3</text>'
+    )
+
+
 def _chunk_bars(compiled: list[dict], bars_per_row: int) -> list[list[dict]]:
     n = max(1, bars_per_row)
     return [compiled[i : i + n] for i in range(0, len(compiled), n)]
@@ -209,7 +226,11 @@ def _append_bar_strip(
     tie_paths: list[str],
     rests: list[str],
     bar_lines: list[str],
+    cell_label_parts: list[str],
+    tuplet_parts: list[str],
 ) -> None:
+    from rhythm_cells import cell_label
+
     glyph_half = layout_v2.SLOT_W / 2 + 1
     ys = _strip_ys(bar_top)
     n_local = len(chunk)
@@ -226,6 +247,13 @@ def _append_bar_strip(
             chord_parts.append(
                 f'  <text x="{layout_v2.beat_center(gx, beat)}" y="{ys["chord"]:.1f}" '
                 f'text-anchor="middle">—</text>'
+            )
+        for beat_i, cid in enumerate(spec.get("beat_cell_ids") or [], start=1):
+            cx = layout_v2.beat_center(gx, beat_i)
+            lbl = cell_label(cid)
+            cell_label_parts.append(
+                f'  <text x="{cx:.1f}" y="{ys["cell_label"]:.1f}" text-anchor="middle" '
+                f'font-family="PingFang SC, Arial, sans-serif" font-size="11" fill="#64748b">{lbl}</text>'
             )
         for u in spec["xs"]:
             notes.append(
@@ -259,6 +287,11 @@ def _append_bar_strip(
             articulation_dots.append(
                 f'    <circle cx="{ax:.1f}" cy="{ys["note"] - 5:.1f}" r="2.2" fill="#111"/>'
             )
+        for beat_1 in spec.get("triplet_beats") or []:
+            xs3 = [layout_v2.triplet_rhythm_x(gx, beat_1, k) for k in range(3)]
+            for x in xs3:
+                notes.append(f'    <text x="{x:.1f}" y="{ys["note"]:.1f}">X</text>')
+            _triplet_tuplet_mark(xs3[0], xs3[2], ys, tuplet_parts)
     barlines_x = layout_v2.barline_xs(LEFT, n_local)
     for bx in barlines_x:
         bar_lines.append(
@@ -285,6 +318,7 @@ def render_rhythm_score_v2(
             {
                 "chords": bar["chords"],
                 "chord_holds": bar.get("chord_holds", []),
+                "beat_cell_ids": list(beat_ids),
                 "xs": merged["xs"],
                 "underlines": merged["underlines"],
                 "quarters": merged["quarters"],
@@ -292,6 +326,7 @@ def render_rhythm_score_v2(
                 "rest_beats": merged["rest_beats"],
                 "rests": bar.get("rests", []),
                 "dots": merged.get("dots", []),
+                "triplet_beats": merged.get("triplet_beats", []),
             }
         )
 
@@ -313,15 +348,27 @@ def render_rhythm_score_v2(
 
     notes, articulation_dots, lines, bar_lines, tie_paths, rests = [], [], [], [], [], []
     chord_parts: list[str] = []
+    cell_label_parts: list[str] = []
+    tuplet_parts: list[str] = []
 
     for row_i, chunk in enumerate(rows):
         bar_top = Y_BAR_TOP + row_i * ROW_STRIDE
         _append_bar_strip(
-            chunk, bar_top, chord_parts, notes, articulation_dots,
-            lines, tie_paths, rests, bar_lines,
+            chunk,
+            bar_top,
+            chord_parts,
+            notes,
+            articulation_dots,
+            lines,
+            tie_paths,
+            rests,
+            bar_lines,
+            cell_label_parts,
+            tuplet_parts,
         )
 
     parts.extend(chord_parts)
+    parts.extend(cell_label_parts)
 
     parts += [
         "</g>",
@@ -332,6 +379,10 @@ def render_rhythm_score_v2(
         "",
         "<g>",
         *articulation_dots,
+        "</g>",
+        "",
+        "<g>",
+        *tuplet_parts,
         "</g>",
         "",
         '<g font-family="Arial,sans-serif" font-size="18" fill="#333" text-anchor="middle">',

@@ -9,5 +9,6 @@
 | `push-v` | `eighth-two-sixteenth` + 三个 `two-eighth` 或末拍 `two-sixteenth-eighth` | 属七推动 |
 | `sync-bar` | 拍2 `sync-small` 或 `dotted-eighth-sixteenth` | 小切分/附点一笔 |
 | `land-maj7` | `quarter` + 三个 `rest` | 长进行收束 |
+| `triplet-bar` | 某拍 `triplet` / `t3` | 三连音：一拍三等分三下（无「三个八分」拍型） |
 
 完整拍型表见 `../cells/canon.yaml`。

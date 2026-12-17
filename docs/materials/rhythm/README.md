@@ -23,4 +23,4 @@ python scripts/handbook-rhythm-pattern/build_rhythm_patterns.py all
 
 小节数 **> `bars_per_row`**（默认 4）时，SVG **自动换行**成多带谱表，不必挤在一行。可在 score 里写 `bars_per_row: 4` 调整每行小节数。
 
-句型命名与拍型组合见 `patterns/README.md`；附点 / 小切分等拍型在 `cells/canon.yaml` 注册，由 `rhythm_cells.py` 展开。
+句型命名与拍型组合见 `patterns/README.md`；附点 / 小切分 / **三连音**（`triplet` / `t3`）等在 `cells/canon.yaml` 注册。**不提供「三个八分」组合**；三连音仅三等分落点 + 括号「3」，不加八分连梁。SVG 每拍标 `label` 俗称。

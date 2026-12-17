@@ -66,18 +66,18 @@ cells:
     beams:
       - { from: 0, to: 3, layers: auto }
 
-  triplet-eighth:
+  # 一拍内三等分三下；产品无「三个八分」拍型，仅用连音组「3」+ 三等分 X 落点
+  triplet:
     label: 三连音
-    dsl: 8t3
+    dsl: t3
     slots:
-      - { at: 0, dur: 8, triplet: true }
-      - { at: 1, dur: 8, triplet: true }
-      - { at: 2, dur: 8, triplet: true }
-    beams:
-      - { from: 0, to: 2, layers: 1 }
+      - { at: 0, dur: t }
+      - { at: 1, dur: t }
+      - { at: 2, dur: t }
+    beams: []
     tuplet:
       ratio: 3
-      dur: 8
+      group: beat
 
   four-sixteenth:
     label: 四个十六
