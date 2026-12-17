@@ -86,7 +86,7 @@ chords-keys-handbook/
 
 `chords.json` 中的 `folder`（如 `m7-chords`）仍表示手型 **色彩**；`app.js` 映射到 `hands/…/m7/`。
 
-节奏型构建：`.cursor/skills/handbook-rhythm-pattern/`（本地 Agent Skill）；清单见 `docs/materials/rhythm/index.json`。
+节奏型构建：源稿 `docs/materials/rhythm/by-progression/{id}/score.yaml`（`rhythm-score/1` + layout v2）→ `python scripts/handbook-rhythm-pattern/build_rhythm_patterns.py all`（见 `docs/materials/rhythm/index.json`；Agent 读 `.cursor/skills/handbook-rhythm-pattern/SKILL.md`）。
 
 ---
 

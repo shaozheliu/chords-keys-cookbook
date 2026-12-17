@@ -8,3 +8,15 @@
 共用拍型表：`cells/canon.yaml`。构建清单：`index.json`。
 
 产物路径：`docs/assets/images/rhythm/by-progression/{进行id}/`，站点通过 `progressions.json` 的 `rhythmSvgTemplate` 引用。
+
+**构建（必须用 skill 管线，禁止手写 SVG）：**
+
+```bash
+pip install -r scripts/requirements-rhythm.txt   # 首次：读 score.yaml
+python scripts/handbook-rhythm-pattern/build_rhythm_patterns.py all
+# 或单条：… build_rhythm_patterns.py 1645
+```
+
+（Agent 改图时读 `.cursor/skills/handbook-rhythm-pattern/SKILL.md`；改完同步到 `scripts/handbook-rhythm-pattern/` 并提交。）
+
+源稿改 `by-progression/{id}/score.yaml`（`rhythm-score/1` + `layout: v2` + `rhythm_cells` 拍型 id），再跑上列命令。

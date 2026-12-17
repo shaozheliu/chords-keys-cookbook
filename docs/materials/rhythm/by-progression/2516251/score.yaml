@@ -1,9 +1,8 @@
 schema: chords-keys-handbook/rhythm-score/1
-title: 2516251
+title: 2516251 · ii–V turnaround（4/4）
 time: 4/4
 layout: v2
-output:
-  basename: 2516251-rhythm
+output_relative: "2516251/rhythm.svg"
 bars:
   - chords:
       - { beat: 1, text: "2m7" }

@@ -4,7 +4,9 @@
   "cellRegistry": "docs/materials/rhythm/cells/canon.yaml",
   "layoutDefault": "v2",
   "outputDir": "docs/assets/images/rhythm/by-progression",
-  "skillScripts": ".cursor/skills/handbook-rhythm-pattern/scripts",
+  "skillScripts": "scripts/handbook-rhythm-pattern",
+  "skillMirror": ".cursor/skills/handbook-rhythm-pattern/scripts",
+  "buildCommand": "python scripts/handbook-rhythm-pattern/build_rhythm_patterns.py all",
   "examples": {
     "exercise-1": {
       "title": "练习1",
@@ -17,38 +19,62 @@
       "out": "2516251/rhythm.svg",
       "buildTarget": "2516251",
       "source": "docs/materials/rhythm/by-progression/2516251/score.yaml"
+    },
+    "1645": {
+      "title": "1645",
+      "out": "1645/rhythm.svg",
+      "buildTarget": "1645",
+      "source": "docs/materials/rhythm/by-progression/1645/score.yaml"
+    },
+    "1564": {
+      "title": "1564",
+      "out": "1564/rhythm.svg",
+      "buildTarget": "1564",
+      "source": "docs/materials/rhythm/by-progression/1564/score.yaml"
+    },
+    "4536251": {
+      "title": "4536251",
+      "out": "4536251/rhythm.svg",
+      "buildTarget": "4536251",
+      "source": "docs/materials/rhythm/by-progression/4536251/score.yaml"
+    },
+    "17654325": {
+      "title": "17654325",
+      "out": "17654325/rhythm.svg",
+      "buildTarget": "17654325",
+      "source": "docs/materials/rhythm/by-progression/17654325/score.yaml"
     }
   },
   "buildTargets": {
     "exercise-1": {
       "label": "教材示例 · 练习1（2 小节）",
-      "scripts": ["gen_rhythm_patterns.py exercise-1"],
+      "scripts": ["build_rhythm_patterns.py exercise-1"],
       "outs": ["exercise-1/demo.svg"]
     },
     "1564": {
-      "label": "1564 练习1 节奏（级数通用 · 单张）",
-      "scripts": ["gen_1564_progression_rhythm.py"],
+      "label": "1564 · 每和弦一小节（score.yaml）",
+      "scripts": ["build_rhythm_patterns.py 1564"],
       "outs": "1564/rhythm.svg"
     },
-    "2516251": {
-      "label": "2516251 turnaround（级数通用 · v2）",
-      "scripts": ["gen_2516251_rhythm.py"],
-      "outs": "2516251/rhythm.svg"
-    },
     "1645": {
-      "label": "1645 · 练习1 节奏",
-      "scripts": ["gen_exercise1_progression_rhythm.py 1645"],
+      "label": "1645 · 每和弦一小节（score.yaml）",
+      "scripts": ["build_rhythm_patterns.py 1645"],
       "outs": "1645/rhythm.svg"
     },
     "4536251": {
-      "label": "4536251 · 每小节一和弦",
-      "scripts": ["gen_exercise1_progression_rhythm.py 4536251"],
+      "label": "4536251（score.yaml）",
+      "scripts": ["build_rhythm_patterns.py 4536251"],
       "outs": "4536251/rhythm.svg"
     },
     "17654325": {
-      "label": "17654325 · 每小节一和弦",
-      "scripts": ["gen_exercise1_progression_rhythm.py 17654325"],
+      "label": "17654325（score.yaml）",
+      "scripts": ["build_rhythm_patterns.py 17654325"],
       "outs": "17654325/rhythm.svg"
+    },
+    "2516251": {
+      "label": "2516251 turnaround（score.yaml · v2）",
+      "scripts": ["build_rhythm_patterns.py 2516251"],
+      "outs": "2516251/rhythm.svg"
     }
   }
 }

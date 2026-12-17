@@ -1,0 +1,26 @@
+schema: chords-keys-handbook/rhythm-score/1
+title: 1645 · 叙述进行（4/4）
+time: 4/4
+layout: v2
+output_relative: "1645/rhythm.svg"
+bars:
+  - chords:
+      - { beat: 1, text: "1maj7" }
+    chord_holds: [2, 3, 4]
+    beats: [two-eighth, two-eighth, two-eighth, two-eighth]
+    ties: [[6, 8]]
+  - chords:
+      - { beat: 1, text: "6m7" }
+    chord_holds: [2, 3, 4]
+    beats: [two-eighth, two-eighth, two-eighth, two-eighth]
+    ties: [[6, 8]]
+  - chords:
+      - { beat: 1, text: "4" }
+    chord_holds: [2, 3, 4]
+    beats: [two-eighth, two-eighth, two-eighth, two-eighth]
+    ties: [[6, 8]]
+  - chords:
+      - { beat: 1, text: "5⁷" }
+    chord_holds: [2, 3, 4]
+    beats: [two-eighth, two-eighth, two-eighth, two-eighth]
+    ties: [[6, 8]]
