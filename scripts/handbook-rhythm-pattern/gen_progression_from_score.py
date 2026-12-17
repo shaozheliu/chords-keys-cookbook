@@ -22,8 +22,8 @@ def main() -> None:
     arg = sys.argv[1].strip()
     ids = list(PROGRESSION_IDS) if arg.lower() == "all" else [arg]
     for pid in ids:
-        title, outfile, bars = load_progression_score(pid)
-        render_rhythm_score_v2(title, outfile, bars)
+        title, outfile, bars, bars_per_row = load_progression_score(pid)
+        render_rhythm_score_v2(title, outfile, bars, bars_per_row=bars_per_row)
         print(f"{pid} OK → {outfile}")
 
 

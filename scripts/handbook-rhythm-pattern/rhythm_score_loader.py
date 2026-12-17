@@ -113,7 +113,7 @@ def load_score(path: Path) -> dict[str, Any]:
     return data
 
 
-def bars_spec_from_score(data: dict[str, Any]) -> tuple[str, str, list[dict]]:
+def bars_spec_from_score(data: dict[str, Any]) -> tuple[str, str, list[dict], int]:
     title = str(data.get("title", "节奏型"))
     layout = data.get("layout", "v2")
     if layout != "v2":
@@ -153,7 +153,8 @@ def bars_spec_from_score(data: dict[str, Any]) -> tuple[str, str, list[dict]]:
             if optional in bar:
                 entry[optional] = bar[optional]
         spec.append(entry)
-    return title, rel, spec
+    bars_per_row = int(data.get("bars_per_row") or 4)
+    return title, rel, spec, bars_per_row
 
 
 def score_path_for_progression(progression_id: str) -> Path:

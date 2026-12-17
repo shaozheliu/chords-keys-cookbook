@@ -2,6 +2,7 @@ schema: chords-keys-handbook/rhythm-score/1
 title: 4536251 · 抒情进行（4/4）
 time: 4/4
 layout: v2
+bars_per_row: 4
 output_relative: "4536251/rhythm.svg"
 bars:
   - chords:

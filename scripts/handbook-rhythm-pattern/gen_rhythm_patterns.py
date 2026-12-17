@@ -24,6 +24,25 @@ Y_TIE = 86
 
 BEAM_YS = (Y_LINE1, Y_LINE2, Y_LINE3)
 
+# 长进行多行：每行小节数、行高（小节带 + 行间距）
+DEFAULT_BARS_PER_ROW = 4
+ROW_STRIDE = 112
+STRIP_BAR_HEIGHT = Y_BAR_BOT - Y_BAR_TOP
+
+
+def _strip_ys(bar_top: float) -> dict[str, float]:
+    """一行乐谱内各元素 y（相对整图 bar_top）。"""
+    return {
+        "chord": bar_top + (Y_CHORD - Y_BAR_TOP),
+        "note": bar_top + (Y_NOTE - Y_BAR_TOP),
+        "line1": bar_top + (Y_LINE1 - Y_BAR_TOP),
+        "line2": bar_top + (Y_LINE2 - Y_BAR_TOP),
+        "line3": bar_top + (Y_LINE3 - Y_BAR_TOP),
+        "bar_top": bar_top,
+        "bar_bot": bar_top + STRIP_BAR_HEIGHT,
+        "tie_ctrl": bar_top + (Y_TIE - Y_BAR_TOP),
+    }
+
 
 def _beam_line_ys(layers: int) -> list[float]:
     """layers: 1=八分一条线，2=十六分两条线，3=三十二分三条线。"""
@@ -35,13 +54,22 @@ def _x_v2(bx: float, unit: int) -> float:
     return layout_v2.x_center(bx, unit)
 
 
-def _tie_path_v2(bx: float, u1: int, u2: int, stroke: str = "#c0392b") -> str:
+def _tie_path_v2(
+    bx: float, u1: int, u2: int, ys: dict[str, float] | None = None, stroke: str = "#c0392b"
+) -> str:
+    ys = ys or _strip_ys(Y_BAR_TOP)
     cx1, cx2 = _x_v2(bx, u1), _x_v2(bx, u2)
     mid = (cx1 + cx2) / 2
+    y_arc = ys["note"] - 14
     return (
-        f'    <path d="M {cx1} {Y_NOTE - 14} Q {mid} {Y_TIE} {cx2} {Y_NOTE - 14}" '
+        f'    <path d="M {cx1} {y_arc} Q {mid} {ys["tie_ctrl"]} {cx2} {y_arc}" '
         f'fill="none" stroke="{stroke}" stroke-width="2.5" stroke-linecap="round"/>'
     )
+
+
+def _beam_line_ys_strip(layers: int, ys: dict[str, float]) -> list[float]:
+    n = max(1, min(3, layers))
+    return [ys["line1"], ys["line2"], ys["line3"]][:n]
 
 
 def render_practice1_rhythm(title: str = "练习1", outfile: str = "lianxi-1-demo.svg") -> Path:
@@ -166,15 +194,82 @@ def render_exercise_1() -> Path:
     return render_practice1_rhythm("练习1", "exercise-1/demo.svg")
 
 
+def _chunk_bars(compiled: list[dict], bars_per_row: int) -> list[list[dict]]:
+    n = max(1, bars_per_row)
+    return [compiled[i : i + n] for i in range(0, len(compiled), n)]
+
+
+def _append_bar_strip(
+    chunk: list[dict],
+    bar_top: float,
+    chord_parts: list[str],
+    notes: list[str],
+    lines: list[str],
+    tie_paths: list[str],
+    rests: list[str],
+    bar_lines: list[str],
+) -> None:
+    glyph_half = layout_v2.SLOT_W / 2 + 1
+    ys = _strip_ys(bar_top)
+    n_local = len(chunk)
+    for j in range(n_local):
+        layout_v2.assert_measure_padding(LEFT, j)
+    for i, spec in enumerate(chunk):
+        gx = layout_v2.rhythm_grid_left(LEFT, i)
+        for beat, label in spec["chords"]:
+            chord_parts.append(
+                f'  <text x="{layout_v2.symbol_x_chord(gx, beat)}" y="{ys["chord"]:.1f}" '
+                f'text-anchor="middle" font-weight="bold">{label}</text>'
+            )
+        for beat in spec.get("chord_holds", []):
+            chord_parts.append(
+                f'  <text x="{layout_v2.beat_center(gx, beat)}" y="{ys["chord"]:.1f}" '
+                f'text-anchor="middle">—</text>'
+            )
+        for u in spec["xs"]:
+            notes.append(
+                f'    <text x="{layout_v2.symbol_x_rhythm(gx, u)}" y="{ys["note"]:.1f}">X</text>'
+            )
+        for beat in spec.get("quarters", []):
+            notes.append(
+                f'    <text x="{layout_v2.rhythm_quarter_x(gx, beat)}" y="{ys["note"]:.1f}">X</text>'
+            )
+        for layer, u1, u2 in spec["underlines"]:
+            for y in _beam_line_ys_strip(layer, ys):
+                lines.append(
+                    f'    <line x1="{_x_v2(gx, u1) - glyph_half}" y1="{y:.1f}" '
+                    f'x2="{_x_v2(gx, u2) + glyph_half}" y2="{y:.1f}"/>'
+                )
+        for u1, u2 in spec.get("ties", []):
+            if u2 < 16:
+                tie_paths.append(_tie_path_v2(gx, u1, u2, ys))
+        for beat in spec.get("rest_beats", []):
+            rests.append(
+                f'    <text x="{layout_v2.rhythm_rest_x(gx, beat)}" y="{ys["note"]:.1f}" '
+                f'font-family="Arial,sans-serif" font-size="18" fill="#333">—</text>'
+            )
+        for u in spec.get("rests", []):
+            rests.append(
+                f'    <text x="{layout_v2.symbol_x_rhythm(gx, u)}" y="{ys["note"]:.1f}" '
+                f'font-family="Arial,sans-serif" font-size="18" fill="#333">—</text>'
+            )
+    barlines_x = layout_v2.barline_xs(LEFT, n_local)
+    for bx in barlines_x:
+        bar_lines.append(
+            f'    <line x1="{bx}" y1="{ys["bar_top"]:.1f}" x2="{bx}" y2="{ys["bar_bot"]:.1f}" '
+            f'stroke="#64748b" stroke-width="1.5"/>'
+        )
+
+
 def render_rhythm_score_v2(
     title: str,
     outfile: str,
     bars_spec: list[dict],
+    bars_per_row: int = DEFAULT_BARS_PER_ROW,
 ) -> Path:
     """rhythm-score/1 + layout v2（与练习1 同渲染管线）。"""
     from rhythm_cells import expand_beat, merge_beat_specs
 
-    glyph_half = layout_v2.SLOT_W / 2 + 1
     compiled: list[dict] = []
 
     for bar in bars_spec:
@@ -193,11 +288,13 @@ def render_rhythm_score_v2(
             }
         )
 
-    n_bars = len(compiled)
-    for i in range(n_bars):
-        layout_v2.assert_measure_padding(LEFT, i)
-    width = layout_v2.bar_width(n_bars, LEFT, RIGHT_PAD)
-    height = 170
+    rows = _chunk_bars(compiled, bars_per_row)
+    width = max(layout_v2.bar_width(len(row), LEFT, RIGHT_PAD) for row in rows)
+    if len(rows) <= 1:
+        height = 170
+    else:
+        height = int(Y_BAR_TOP + len(rows) * ROW_STRIDE + 24)
+
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">',
         f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
@@ -208,51 +305,13 @@ def render_rhythm_score_v2(
     ]
 
     notes, lines, bar_lines, tie_paths, rests = [], [], [], [], []
-    barlines_x = layout_v2.barline_xs(LEFT, n_bars)
+    chord_parts: list[str] = []
 
-    for i, spec in enumerate(compiled):
-        gx = layout_v2.rhythm_grid_left(LEFT, i)
-        for beat, label in spec["chords"]:
-            parts.append(
-                f'  <text x="{layout_v2.symbol_x_chord(gx, beat)}" y="{Y_CHORD}" '
-                f'text-anchor="middle" font-weight="bold">{label}</text>'
-            )
-        for beat in spec.get("chord_holds", []):
-            parts.append(
-                f'  <text x="{layout_v2.beat_center(gx, beat)}" y="{Y_CHORD}" text-anchor="middle">—</text>'
-            )
+    for row_i, chunk in enumerate(rows):
+        bar_top = Y_BAR_TOP + row_i * ROW_STRIDE
+        _append_bar_strip(chunk, bar_top, chord_parts, notes, lines, tie_paths, rests, bar_lines)
 
-        for u in spec["xs"]:
-            notes.append(f'    <text x="{layout_v2.symbol_x_rhythm(gx, u)}" y="{Y_NOTE}">X</text>')
-        for beat in spec.get("quarters", []):
-            notes.append(
-                f'    <text x="{layout_v2.rhythm_quarter_x(gx, beat)}" y="{Y_NOTE}">X</text>'
-            )
-        for layer, u1, u2 in spec["underlines"]:
-            for y in _beam_line_ys(layer):
-                lines.append(
-                    f'    <line x1="{_x_v2(gx, u1) - glyph_half}" y1="{y}" '
-                    f'x2="{_x_v2(gx, u2) + glyph_half}" y2="{y}"/>'
-                )
-        for u1, u2 in spec.get("ties", []):
-            if u2 < 16:
-                tie_paths.append(_tie_path_v2(gx, u1, u2))
-        for beat in spec.get("rest_beats", []):
-            rests.append(
-                f'    <text x="{layout_v2.rhythm_rest_x(gx, beat)}" y="{Y_NOTE}" '
-                f'font-family="Arial,sans-serif" font-size="18" fill="#333">—</text>'
-            )
-        for u in spec.get("rests", []):
-            rests.append(
-                f'    <text x="{layout_v2.symbol_x_rhythm(gx, u)}" y="{Y_NOTE}" '
-                f'font-family="Arial,sans-serif" font-size="18" fill="#333">—</text>'
-            )
-
-    for bx in barlines_x:
-        bar_lines.append(
-            f'    <line x1="{bx}" y1="{Y_BAR_TOP}" x2="{bx}" y2="{Y_BAR_BOT}" '
-            f'stroke="#64748b" stroke-width="1.5"/>'
-        )
+    parts.extend(chord_parts)
 
     parts += [
         "</g>",

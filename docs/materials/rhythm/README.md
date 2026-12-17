@@ -20,3 +20,5 @@ python scripts/handbook-rhythm-pattern/build_rhythm_patterns.py all
 （Agent 改图时读 `.cursor/skills/handbook-rhythm-pattern/SKILL.md`；改完同步到 `scripts/handbook-rhythm-pattern/` 并提交。）
 
 源稿改 `by-progression/{id}/score.yaml`（`rhythm-score/1` + `layout: v2` + `rhythm_cells` 拍型 id），再跑上列命令。
+
+小节数 **> `bars_per_row`**（默认 4）时，SVG **自动换行**成多带谱表，不必挤在一行。可在 score 里写 `bars_per_row: 4` 调整每行小节数。
