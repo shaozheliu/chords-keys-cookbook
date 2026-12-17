@@ -368,7 +368,7 @@ function initAccordion(root) {
 /* ---------- 进行 · Practice Kit（L4 / L6） ---------- */
 
 /** 进行列表页与练习页当前仅开放这些 id（占位，可后续在 JSON 扩展） */
-const DEFAULT_PROGRESSION_CATALOG_IDS = ['1564', '2516251'];
+const DEFAULT_PROGRESSION_CATALOG_IDS = ['1645', '1564', '4536251', '17654325'];
 
 function progressionCatalog(progData) {
   const ids = (progData && progData.featuredProgressionIds) || DEFAULT_PROGRESSION_CATALOG_IDS;
@@ -380,19 +380,42 @@ function progressionRootOf(tonic) {
   return handShapeTonicForAsset(tonic);
 }
 
-function progressionMeasureSymbol(measure, chordsData) {
+const MAJOR_SCALE_DEGREE_SEMI = { 1: 0, 2: 2, 3: 4, 4: 5, 5: 7, 6: 9, 7: 11 };
+
+function noteNameForScaleDegree(keyMajor, degreeNum, chordsData) {
+  if (!chordsData || !chordsData.tonicPc) return null;
+  const semi = MAJOR_SCALE_DEGREE_SEMI[degreeNum];
+  if (semi === undefined) return null;
+  const keyPc = chordsData.tonicPc[keyMajor];
+  if (keyPc === undefined) return null;
+  return majorTonicNameForPc((keyPc + semi) % 12, chordsData);
+}
+
+function progressionMeasureSymbol(measure, chordsData, keyMajor) {
   const chord = chordsData && findChord(chordsData.chords, measure.chordId);
   const tonic = String(measure.tonic);
   const rootName = progressionRootOf(tonic);
-  if (!chord) return tonic;
-  const suffix = SUFFIX_SYMBOL[chord.suffix];
-  const s = suffix === undefined ? chord.suffix : suffix;
-  if (/m$/.test(tonic)) {
-    if (chord.suffix === 'minor') return tonic;
-    if (chord.suffix === 'm7') return `${rootName}m7`;
-    if (chord.suffix === 'add9') return `${tonic}add9`;
+  let base = tonic;
+  if (!chord) {
+    base = tonic;
+  } else {
+    const suffix = SUFFIX_SYMBOL[chord.suffix];
+    const s = suffix === undefined ? chord.suffix : suffix;
+    if (/m$/.test(tonic)) {
+      if (chord.suffix === 'minor') base = tonic;
+      else if (chord.suffix === 'm7') base = `${rootName}m7`;
+      else if (chord.suffix === 'add9') base = `${tonic}add9`;
+      else base = `${rootName}${s}`;
+    } else {
+      base = `${rootName}${s}`;
+    }
   }
-  return `${rootName}${s}`;
+  const slashDeg = measure.slashBassScaleDegree;
+  if (slashDeg && keyMajor) {
+    const bass = noteNameForScaleDegree(keyMajor, slashDeg, chordsData);
+    if (bass) return `${base}/${bass}`;
+  }
+  return base;
 }
 
 function featuredCombo(prog) {
@@ -423,6 +446,13 @@ function resolveMeasureTonic(keyMajor, measure, chordsData) {
   return name;
 }
 
+/** 属七第一转位：低音为调内 7 级（与 17654325 第 2 拍一致） */
+function dom7Slash7LeftHand(keyMajor, chordsData) {
+  const bass = noteNameForScaleDegree(keyMajor, 7, chordsData);
+  if (!bass) return null;
+  return `${bass}–（属七第一转位 · 低音 ${bass}）`;
+}
+
 /** 节奏型图：每条进行一张（级数谱），不随练习调切换 */
 function resolveProgressionRhythmSvg(prog, combo) {
   const template = (combo && combo.rhythmSvgTemplate) || (prog && prog.rhythmSvgTemplate);
@@ -434,11 +464,18 @@ function resolveProgressionRhythmSvg(prog, combo) {
 
 function comboForPracticeKey(combo, keyMajor, chordsData) {
   if (!combo) return combo;
-  const measures = (combo.measures || []).map(m => ({
-    ...m,
-    tonic: resolveMeasureTonic(keyMajor, m, chordsData),
-  }));
-  const symbols = measures.map(m => progressionMeasureSymbol(m, chordsData));
+  const measures = (combo.measures || []).map(m => {
+    const tonic = resolveMeasureTonic(keyMajor, m, chordsData);
+    const slashLh = m.slashBassScaleDegree === 7
+      ? dom7Slash7LeftHand(keyMajor, chordsData)
+      : null;
+    const resolved = { ...m, tonic, leftHand: slashLh || m.leftHand };
+    return {
+      ...resolved,
+      displaySymbol: progressionMeasureSymbol(resolved, chordsData, keyMajor),
+    };
+  });
+  const symbols = measures.map(m => m.displaySymbol);
   return { ...combo, measures, symbols };
 }
 
@@ -470,7 +507,7 @@ function renderHandSlotMeasure(measure, chordsData) {
     <img src="${svgHandShapePath(folder, measure.tonic, measure.handShapeId)}"
          alt="" loading="lazy" onerror="imgFallback(this, '指法待补充')">
   ` : '<div class="placeholder sm">指法待补充</div>';
-  const sym = escapeHtml(progressionMeasureSymbol(measure, chordsData));
+  const sym = escapeHtml(measure.displaySymbol || progressionMeasureSymbol(measure, chordsData, null));
   return `
     <div class="hand-slot">
       <div class="hand-slot-symbol">${sym}</div>

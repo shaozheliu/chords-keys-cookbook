@@ -59,7 +59,7 @@
         {"phase": "视唱", "name": "唱级数 / 唱名", "detail": "边弹边唱 1-3-5-7", "type": "双手"},
         {"phase": "切换", "name": "手型一 ↔ 二 ↔ 三动态切换", "detail": "强化肌肉记忆", "type": "收缩 ↔ 中间 ↔ 扩张"}
       ],
-      "progressionId": "1564"
+      "progressionId": "1645"
     },
     {
       "chordId": "dom7",
@@ -71,7 +71,7 @@
         {"phase": "切换", "name": "属七 ↔ 属七挂四", "detail": "右手三音与四音互换，体会 V7 与 V7sus4", "type": "收缩型"},
         {"phase": "进行", "name": "ii–V turnaround", "detail": "2m7–5⁷–1maj7–6⁷–2m7–5⁷sus4–1maj7，见进行模块", "type": "收缩型为主"}
       ],
-      "progressionId": "2516251"
+      "progressionId": "4536251"
     },
     {
       "chordId": "m7",

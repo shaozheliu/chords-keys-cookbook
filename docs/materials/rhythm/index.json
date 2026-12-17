@@ -34,6 +34,21 @@
       "label": "2516251 turnaround（级数通用 · v2）",
       "scripts": ["gen_2516251_rhythm.py"],
       "outs": "2516251/rhythm.svg"
+    },
+    "1645": {
+      "label": "1645 · 练习1 节奏",
+      "scripts": ["gen_exercise1_progression_rhythm.py 1645"],
+      "outs": "1645/rhythm.svg"
+    },
+    "4536251": {
+      "label": "4536251 · 每小节一和弦",
+      "scripts": ["gen_exercise1_progression_rhythm.py 4536251"],
+      "outs": "4536251/rhythm.svg"
+    },
+    "17654325": {
+      "label": "17654325 · 每小节一和弦",
+      "scripts": ["gen_exercise1_progression_rhythm.py 17654325"],
+      "outs": "17654325/rhythm.svg"
     }
   }
 }

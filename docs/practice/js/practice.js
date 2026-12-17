@@ -2,7 +2,7 @@
    每日练习模块
    L4：五度圈 + 练习工作区（和弦 | 进行）
    - 和弦：F/C/G + 和弦类型 → 构成音 + 薄/厚手型图对照
-   - 进行：F/C/G + 1564 / 2516251 Practice Kit
+   - 进行：F/C/G + 1645 / 1564 / 4536251 / 17654325 Practice Kit
    ========================================================================== */
 
 (async function init() {
@@ -26,7 +26,7 @@
   let dayIndex = 0;
   let practiceIndex = 0;
   let practiceMode = 'chord';
-  let progressionId = progressions[0] ? progressions[0].id : '1564';
+  let progressionId = progressions[0] ? progressions[0].id : '1645';
   let drillTonic = 'C';
 
   const CIRCLE_MAJOR = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'Db', 'Ab', 'Eb', 'Bb', 'F'];

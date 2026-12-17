@@ -1,18 +1,95 @@
 {
-  "featuredProgressionIds": ["1564", "2516251"],
+  "featuredProgressionIds": ["1645", "1564", "4536251", "17654325"],
   "progressions": [
+    {
+      "id": "1645",
+      "code": "1645",
+      "name": "1645",
+      "tag": "叙述进行",
+      "key": "C大调",
+      "roman": "Imaj7–vi7–IV–V7",
+      "listChords": ["Cmaj7", "Am7", "F", "G7"],
+      "basicChords": ["C", "Am", "F", "G"],
+      "basicDegrees": ["I", "vi", "IV", "V"],
+      "description": "1–6–4–5 叙述循环；节奏型对齐练习1",
+      "intro": "主 maj7 铺底，六级小七下沉，下属大三清明，属七收束牵回主。",
+      "moodTags": ["叙述", "循环", "歌"],
+      "moodAnalysis": "vi7→IV 共享色彩音，IV–V7 制造再推进。",
+      "songs": [],
+      "rhythmSvgTemplate": "assets/images/rhythm/by-progression/1645/rhythm.svg",
+      "combos": [
+        {
+          "id": "main",
+          "title": "组合一 · 叙述 1645",
+          "tag": "主推",
+          "tagTone": "accent",
+          "featured": true,
+          "mood": "柔和叙述 → 属七收束",
+          "rhythmSvgTemplate": "assets/images/rhythm/by-progression/1645/rhythm.svg",
+          "note": "节奏型 1maj7 / 6m7 / 4 / 5⁷（练习1）。1maj7、4 用手型一；6m7、5⁷ 用手型二。",
+          "symbols": ["Cmaj7", "Am7", "F", "G7"],
+          "degrees": ["1maj7", "6m7", "4", "5⁷"],
+          "measures": [
+            {
+              "degree": "I",
+              "chordId": "maj7",
+              "tonic": "C",
+              "handShapeId": 1,
+              "leftHand": "C（3）",
+              "rightHand": "G–B–E（1–2–4）"
+            },
+            {
+              "degree": "vi",
+              "chordId": "m7",
+              "tonic": "Am",
+              "handShapeId": 2,
+              "leftHand": "A–E–A（5–2–1）",
+              "rightHand": "C–E–G–C（1–2–3–5）"
+            },
+            {
+              "degree": "IV",
+              "chordId": "major",
+              "tonic": "F",
+              "handShapeId": 1,
+              "leftHand": "F–C（5–2）",
+              "rightHand": "A–C–F（1–2–5）"
+            },
+            {
+              "degree": "V",
+              "chordId": "dom7",
+              "tonic": "G",
+              "handShapeId": 2,
+              "leftHand": "G–D–F（5–2–1）",
+              "rightHand": "G–B–D–G（1–2–3–5）"
+            }
+          ]
+        },
+        {
+          "id": "alt",
+          "title": "组合二 · 三和弦骨架",
+          "tag": "基础",
+          "tagTone": "ink",
+          "featured": false,
+          "mood": "清晰 · 稳",
+          "note": "C–Am–F–G 对照后再换回主推。",
+          "symbols": ["C", "Am", "F", "G"],
+          "degrees": ["I", "vi", "IV", "V"],
+          "measures": []
+        }
+      ]
+    },
     {
       "id": "1564",
       "code": "1564",
       "name": "1564",
       "tag": "色彩推进",
       "key": "C大调",
-      "roman": "I–V–vi–IV",
-      "listChords": ["Cadd9", "G", "Am7", "F"],
+      "roman": "Iadd9–V7–vi7–IV",
+      "listChords": ["Cadd9", "G7", "Am7", "F"],
       "basicChords": ["C", "G", "Am", "F"],
       "basicDegrees": ["I", "V", "vi", "IV"],
       "description": "1–5–6–4 色彩进行；节奏型对齐教材「练习1」",
-      "intro": "主音 add9 开场，五级大三扩张型推进，六级小七（手型二）下沉，下属大三收束。与练习1节奏型对照练。",
+      "intro": "主音 add9 开场，属七推进，六级小七下沉，下属大三收束。与练习1节奏型对照练。",
       "moodTags": ["明亮", "推进"],
       "moodAnalysis": "属七带来张力，小七制造下沉，IV 把乐句托回根音方向。",
       "songs": [],
@@ -26,9 +103,9 @@
           "featured": true,
           "mood": "明亮 · 推进",
           "rhythmSvgTemplate": "assets/images/rhythm/by-progression/1564/rhythm.svg",
-          "note": "节奏型 1add9 / 5/7 / 6m7（练习1）；1add9 与 4 用手型一，5 级大三用手型二，6m7 用手型二。",
-          "symbols": ["Cadd9", "G", "Am7", "F"],
-          "degrees": ["1add9", "5/7", "6m7", "4"],
+          "note": "节奏型 1add9 / 5⁷ / 6m7 / 4（练习1）；1add9 与 4 用手型一，5⁷ 与 6m7 用手型二。",
+          "symbols": ["Cadd9", "G7", "Am7", "F"],
+          "degrees": ["1add9", "5⁷", "6m7", "4"],
           "measures": [
             {
               "degree": "I",
@@ -40,10 +117,10 @@
             },
             {
               "degree": "V",
-              "chordId": "major",
+              "chordId": "dom7",
               "tonic": "G",
               "handShapeId": 2,
-              "leftHand": "G–D（5–2）",
+              "leftHand": "G–D–F（5–2–1）",
               "rightHand": "G–B–D–G（1–2–3–5）"
             },
             {
@@ -74,6 +151,217 @@
           "note": "与介绍层一致的三和弦版，对照后再换回色彩。",
           "symbols": ["C", "G", "Am", "F"],
           "degrees": ["I", "V", "vi", "IV"],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "id": "4536251",
+      "code": "4536251",
+      "name": "4536251",
+      "tag": "抒情长句",
+      "key": "C大调",
+      "roman": "IV7–V7–iii7–vi7–ii7–V7–Imaj7",
+      "listChords": ["Fmaj7", "G7", "Em7", "Am7", "Dm7", "G7", "Cmaj7"],
+      "basicChords": ["F", "G", "Em", "Am", "Dm", "G", "C"],
+      "basicDegrees": ["IV", "V", "iii", "vi", "ii", "V", "I"],
+      "description": "4–5–3–6–2–5–1 抒情进行；每和弦一小节",
+      "intro": "下属 maj7 起句，双属七推动，iii–vi 下沉，2m7–5⁷–1maj7 正格收束。",
+      "moodTags": ["抒情", "推进", "收束"],
+      "moodAnalysis": "前段属功能明确，末段 ii–V–I 落地。",
+      "songs": [],
+      "rhythmSvgTemplate": "assets/images/rhythm/by-progression/4536251/rhythm.svg",
+      "combos": [
+        {
+          "id": "main",
+          "title": "组合一 · 抒情 4536251",
+          "tag": "主推",
+          "tagTone": "accent",
+          "featured": true,
+          "mood": "抒情 → 正格收束",
+          "rhythmSvgTemplate": "assets/images/rhythm/by-progression/4536251/rhythm.svg",
+          "note": "每小节一和弦、八分子律动。4maj7、1maj7 手型一；3m7、6m7、2m7 手型一/二见槽位；两次 5⁷ 手型二。",
+          "symbols": ["Fmaj7", "G7", "Em7", "Am7", "Dm7", "G7", "Cmaj7"],
+          "degrees": ["4maj7", "5⁷", "3m7", "6m7", "2m7", "5⁷", "1maj7"],
+          "measures": [
+            {
+              "degree": "IV",
+              "chordId": "maj7",
+              "tonic": "F",
+              "handShapeId": 2,
+              "leftHand": "F–F（5–1）",
+              "rightHand": "A–C–E（1–2–4）"
+            },
+            {
+              "degree": "V",
+              "chordId": "dom7",
+              "tonic": "G",
+              "handShapeId": 2,
+              "leftHand": "G–D–F（5–2–1）",
+              "rightHand": "G–B–D–G（1–2–3–5）"
+            },
+            {
+              "degree": "iii",
+              "chordId": "m7",
+              "tonic": "Em",
+              "handShapeId": 1,
+              "leftHand": "E–B（3–1）",
+              "rightHand": "G–B–D（1–2–4）"
+            },
+            {
+              "degree": "vi",
+              "chordId": "m7",
+              "tonic": "Am",
+              "handShapeId": 2,
+              "leftHand": "A–E–A（5–2–1）",
+              "rightHand": "C–E–G–C（1–2–3–5）"
+            },
+            {
+              "degree": "ii",
+              "chordId": "m7",
+              "tonic": "Dm",
+              "handShapeId": 1,
+              "leftHand": "D–A（3–1）",
+              "rightHand": "C–F–A（1–2–4）"
+            },
+            {
+              "degree": "V",
+              "chordId": "dom7",
+              "tonic": "G",
+              "handShapeId": 2,
+              "leftHand": "G–D–F（5–2–1）",
+              "rightHand": "G–B–D–G（1–2–3–5）"
+            },
+            {
+              "degree": "I",
+              "chordId": "maj7",
+              "tonic": "C",
+              "handShapeId": 1,
+              "leftHand": "C（3）",
+              "rightHand": "G–B–E（1–2–4）"
+            }
+          ]
+        },
+        {
+          "id": "alt",
+          "title": "组合二 · 三和弦骨架",
+          "tag": "基础",
+          "tagTone": "ink",
+          "featured": false,
+          "mood": "清晰",
+          "note": "F–G–Em–Am–Dm–G–C 对照练习。",
+          "symbols": ["F", "G", "Em", "Am", "Dm", "G", "C"],
+          "degrees": ["IV", "V", "iii", "vi", "ii", "V", "I"],
+          "measures": []
+        }
+      ]
+    },
+    {
+      "id": "17654325",
+      "code": "17654325",
+      "name": "17654325",
+      "tag": "下行线条",
+      "key": "C大调",
+      "roman": "Imaj7–V7/7–vi7–V7–IVmaj7–iii7–ii7–V7",
+      "listChords": ["Cmaj7", "G7/B", "Am7", "G7", "Fmaj7", "Em7", "Dm7", "G7"],
+      "basicChords": ["C", "G", "Am", "G", "F", "Em", "Dm", "G"],
+      "basicDegrees": ["I", "V", "vi", "V", "IV", "iii", "ii", "V"],
+      "description": "1–7–6–5–4–3–2–5 下行级进；第 2 拍为属七第一转位（低音 7 级）",
+      "intro": "maj7 起句，低音 7 级承属七转位，六级小七后双属七框住中段，2m7–5⁷ 再推。",
+      "moodTags": ["线条", "抒情", "级进"],
+      "moodAnalysis": "低音级进为骨，七和弦铺色；末拍 5⁷ 略强作小终止。",
+      "songs": [],
+      "rhythmSvgTemplate": "assets/images/rhythm/by-progression/17654325/rhythm.svg",
+      "combos": [
+        {
+          "id": "main",
+          "title": "组合一 · 线条 17654325",
+          "tag": "主推",
+          "tagTone": "accent",
+          "featured": true,
+          "mood": "级进下行 → 属七推动",
+          "rhythmSvgTemplate": "assets/images/rhythm/by-progression/17654325/rhythm.svg",
+          "note": "第 2 小节：5⁷/7，左手低音为调内 7 级（属七第一转位）。其余每小节一和弦。",
+          "symbols": ["Cmaj7", "G7/B", "Am7", "G7", "Fmaj7", "Em7", "Dm7", "G7"],
+          "degrees": ["1maj7", "5⁷/7", "6m7", "5⁷", "4maj7", "3m7", "2m7", "5⁷"],
+          "measures": [
+            {
+              "degree": "I",
+              "chordId": "maj7",
+              "tonic": "C",
+              "handShapeId": 1,
+              "leftHand": "C（3）",
+              "rightHand": "G–B–E（1–2–4）"
+            },
+            {
+              "degree": "V",
+              "chordId": "dom7",
+              "tonic": "G",
+              "handShapeId": 2,
+              "slashBassScaleDegree": 7,
+              "leftHand": "B–D–F（7–2–1）",
+              "rightHand": "G–B–D–G（1–2–3–5）"
+            },
+            {
+              "degree": "vi",
+              "chordId": "m7",
+              "tonic": "Am",
+              "handShapeId": 2,
+              "leftHand": "A–E–A（5–2–1）",
+              "rightHand": "C–E–G–C（1–2–3–5）"
+            },
+            {
+              "degree": "V",
+              "chordId": "dom7",
+              "tonic": "G",
+              "handShapeId": 2,
+              "leftHand": "G–D–F（5–2–1）",
+              "rightHand": "G–B–D–G（1–2–3–5）"
+            },
+            {
+              "degree": "IV",
+              "chordId": "maj7",
+              "tonic": "F",
+              "handShapeId": 2,
+              "leftHand": "F–F（5–1）",
+              "rightHand": "A–C–E（1–2–4）"
+            },
+            {
+              "degree": "iii",
+              "chordId": "m7",
+              "tonic": "Em",
+              "handShapeId": 1,
+              "leftHand": "E–B（3–1）",
+              "rightHand": "G–B–D（1–2–4）"
+            },
+            {
+              "degree": "ii",
+              "chordId": "m7",
+              "tonic": "Dm",
+              "handShapeId": 1,
+              "leftHand": "D–A（3–1）",
+              "rightHand": "C–F–A（1–2–4）"
+            },
+            {
+              "degree": "V",
+              "chordId": "dom7",
+              "tonic": "G",
+              "handShapeId": 2,
+              "leftHand": "G–D–F（5–2–1）",
+              "rightHand": "G–B–D–G（1–2–3–5）"
+            }
+          ]
+        },
+        {
+          "id": "alt",
+          "title": "组合二 · 三和弦骨架",
+          "tag": "基础",
+          "tagTone": "ink",
+          "featured": false,
+          "mood": "清晰",
+          "note": "简化骨架对照；第 2 拍仍建议保持属七转位低音。",
+          "symbols": ["C", "G", "Am", "G", "F", "Em", "Dm", "G"],
+          "degrees": ["I", "V", "vi", "V", "IV", "iii", "ii", "V"],
           "measures": []
         }
       ]
