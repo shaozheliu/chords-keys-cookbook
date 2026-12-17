@@ -22,3 +22,5 @@ python scripts/handbook-rhythm-pattern/build_rhythm_patterns.py all
 源稿改 `by-progression/{id}/score.yaml`（`rhythm-score/1` + `layout: v2` + `rhythm_cells` 拍型 id），再跑上列命令。
 
 小节数 **> `bars_per_row`**（默认 4）时，SVG **自动换行**成多带谱表，不必挤在一行。可在 score 里写 `bars_per_row: 4` 调整每行小节数。
+
+句型命名与拍型组合见 `patterns/README.md`；附点 / 小切分等拍型在 `cells/canon.yaml` 注册，由 `rhythm_cells.py` 展开。

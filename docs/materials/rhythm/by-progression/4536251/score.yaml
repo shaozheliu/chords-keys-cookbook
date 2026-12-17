@@ -13,17 +13,15 @@ bars:
   - chords:
       - { beat: 1, text: "5⁷" }
     chord_holds: [2, 3, 4]
-    beats: [two-eighth, two-eighth, two-eighth, two-eighth]
-    ties: [[6, 8]]
+    beats: [two-eighth, two-sixteenth-eighth, two-eighth, two-eighth]
   - chords:
       - { beat: 1, text: "3m7" }
     chord_holds: [2, 3, 4]
     beats: [two-eighth, two-eighth, two-eighth, two-eighth]
-    ties: [[6, 8]]
   - chords:
       - { beat: 1, text: "6m7" }
     chord_holds: [2, 3, 4]
-    beats: [two-eighth, two-eighth, two-eighth, two-eighth]
+    beats: [two-eighth, eighth-two-sixteenth, two-eighth, two-eighth]
     ties: [[6, 8]]
   - chords:
       - { beat: 1, text: "2m7" }
@@ -33,10 +31,8 @@ bars:
   - chords:
       - { beat: 1, text: "5⁷" }
     chord_holds: [2, 3, 4]
-    beats: [two-eighth, two-eighth, two-eighth, two-eighth]
-    ties: [[6, 8]]
+    beats: [eighth-two-sixteenth, two-eighth, two-sixteenth-eighth, two-eighth]
   - chords:
       - { beat: 1, text: "1maj7" }
     chord_holds: [2, 3, 4]
-    beats: [two-eighth, two-eighth, two-eighth, two-eighth]
-    ties: [[6, 8]]
+    beats: [quarter, rest, rest, rest]

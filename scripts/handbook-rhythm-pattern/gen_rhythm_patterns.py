@@ -204,6 +204,7 @@ def _append_bar_strip(
     bar_top: float,
     chord_parts: list[str],
     notes: list[str],
+    articulation_dots: list[str],
     lines: list[str],
     tie_paths: list[str],
     rests: list[str],
@@ -253,6 +254,11 @@ def _append_bar_strip(
                 f'    <text x="{layout_v2.symbol_x_rhythm(gx, u)}" y="{ys["note"]:.1f}" '
                 f'font-family="Arial,sans-serif" font-size="18" fill="#333">—</text>'
             )
+        for u in spec.get("dots", []):
+            ax = layout_v2.symbol_x_rhythm(gx, u) + 7
+            articulation_dots.append(
+                f'    <circle cx="{ax:.1f}" cy="{ys["note"] - 5:.1f}" r="2.2" fill="#111"/>'
+            )
     barlines_x = layout_v2.barline_xs(LEFT, n_local)
     for bx in barlines_x:
         bar_lines.append(
@@ -285,6 +291,7 @@ def render_rhythm_score_v2(
                 "ties": bar.get("ties", []),
                 "rest_beats": merged["rest_beats"],
                 "rests": bar.get("rests", []),
+                "dots": merged.get("dots", []),
             }
         )
 
@@ -304,12 +311,15 @@ def render_rhythm_score_v2(
         '<g font-family="Arial,sans-serif" font-size="16" fill="#2c3e50">',
     ]
 
-    notes, lines, bar_lines, tie_paths, rests = [], [], [], [], []
+    notes, articulation_dots, lines, bar_lines, tie_paths, rests = [], [], [], [], [], []
     chord_parts: list[str] = []
 
     for row_i, chunk in enumerate(rows):
         bar_top = Y_BAR_TOP + row_i * ROW_STRIDE
-        _append_bar_strip(chunk, bar_top, chord_parts, notes, lines, tie_paths, rests, bar_lines)
+        _append_bar_strip(
+            chunk, bar_top, chord_parts, notes, articulation_dots,
+            lines, tie_paths, rests, bar_lines,
+        )
 
     parts.extend(chord_parts)
 
@@ -318,6 +328,10 @@ def render_rhythm_score_v2(
         "",
         '<g font-family="\'Courier New\',monospace" font-size="22" font-weight="bold" fill="#111" text-anchor="middle">',
         *notes,
+        "</g>",
+        "",
+        "<g>",
+        *articulation_dots,
         "</g>",
         "",
         '<g font-family="Arial,sans-serif" font-size="18" fill="#333" text-anchor="middle">',
