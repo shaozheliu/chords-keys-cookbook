@@ -1,4 +1,6 @@
 .DS_Store
+__pycache__/
+*.py[cod]
 
 # Cursor 本地配置（rules / skills / mcp 等不进库）
 .cursor/
