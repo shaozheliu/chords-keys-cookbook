@@ -23,7 +23,9 @@
 
 <g font-family="'Courier New',monospace" font-size="22" font-weight="bold" fill="#111" text-anchor="middle">
     <text x="87.0" y="124.0">X</text>
+    <text x="105.0" y="124.0">X</text>
     <text x="123.0" y="124.0">X</text>
+    <text x="141.0" y="124.0">X</text>
     <text x="175.0" y="124.0">X</text>
     <text x="211.0" y="124.0">X</text>
     <text x="263.0" y="124.0">X</text>
@@ -33,6 +35,7 @@
     <text x="459.0" y="124.0">X</text>
     <text x="495.0" y="124.0">X</text>
     <text x="547.0" y="124.0">X</text>
+    <text x="565.0" y="124.0">X</text>
     <text x="583.0" y="124.0">X</text>
     <text x="635.0" y="124.0">X</text>
     <text x="671.0" y="124.0">X</text>
@@ -51,21 +54,28 @@
     <text x="1291.0" y="124.0">X</text>
     <text x="1327.0" y="124.0">X</text>
     <text x="1379.0" y="124.0">X</text>
-    <text x="1415.0" y="124.0">X</text>
+    <text x="1397.0" y="124.0">X</text>
+    <text x="1433.0" y="124.0">X</text>
     <text x="1467.0" y="124.0">X</text>
     <text x="1503.0" y="124.0">X</text>
+</g>
+
+<g>
 </g>
 
 <g font-family="Arial,sans-serif" font-size="18" fill="#333" text-anchor="middle">
 </g>
 
 <g stroke="#111" stroke-width="2.5" stroke-linecap="round">
-    <line x1="77.0" y1="134.0" x2="133.0" y2="134.0"/>
+    <line x1="77.0" y1="134.0" x2="151.0" y2="134.0"/>
+    <line x1="77.0" y1="138.0" x2="151.0" y2="138.0"/>
     <line x1="165.0" y1="134.0" x2="221.0" y2="134.0"/>
     <line x1="253.0" y1="134.0" x2="309.0" y2="134.0"/>
     <line x1="341.0" y1="134.0" x2="397.0" y2="134.0"/>
     <line x1="449.0" y1="134.0" x2="505.0" y2="134.0"/>
-    <line x1="537.0" y1="134.0" x2="593.0" y2="134.0"/>
+    <line x1="537.0" y1="134.0" x2="575.0" y2="134.0"/>
+    <line x1="537.0" y1="138.0" x2="575.0" y2="138.0"/>
+    <line x1="573.0" y1="134.0" x2="593.0" y2="134.0"/>
     <line x1="625.0" y1="134.0" x2="681.0" y2="134.0"/>
     <line x1="713.0" y1="134.0" x2="769.0" y2="134.0"/>
     <line x1="821.0" y1="134.0" x2="877.0" y2="134.0"/>
@@ -74,7 +84,11 @@
     <line x1="1085.0" y1="134.0" x2="1141.0" y2="134.0"/>
     <line x1="1193.0" y1="134.0" x2="1249.0" y2="134.0"/>
     <line x1="1281.0" y1="134.0" x2="1337.0" y2="134.0"/>
-    <line x1="1369.0" y1="134.0" x2="1425.0" y2="134.0"/>
+    <line x1="1369.0" y1="134.0" x2="1389.0" y2="134.0"/>
+    <line x1="1369.0" y1="138.0" x2="1389.0" y2="138.0"/>
+    <line x1="1387.0" y1="134.0" x2="1407.0" y2="134.0"/>
+    <line x1="1423.0" y1="134.0" x2="1443.0" y2="134.0"/>
+    <line x1="1423.0" y1="138.0" x2="1443.0" y2="138.0"/>
     <line x1="1457.0" y1="134.0" x2="1513.0" y2="134.0"/>
 </g>
 
@@ -82,7 +96,6 @@
     <path d="M 211.0 110 Q 237.0 86 263.0 110" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
     <path d="M 583.0 110 Q 609.0 86 635.0 110" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
     <path d="M 955.0 110 Q 981.0 86 1007.0 110" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M 1327.0 110 Q 1353.0 86 1379.0 110" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
 </g>
 
 <g stroke="#64748b">

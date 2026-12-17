@@ -45,15 +45,21 @@
     <text x="1007.0" y="124.0">X</text>
     <text x="1043.0" y="124.0">X</text>
     <text x="1095.0" y="124.0">X</text>
+    <text x="1113.0" y="124.0">X</text>
     <text x="1131.0" y="124.0">X</text>
     <text x="1203.0" y="124.0">X</text>
     <text x="1239.0" y="124.0">X</text>
+    <text x="1257.0" y="124.0">X</text>
     <text x="1291.0" y="124.0">X</text>
     <text x="1327.0" y="124.0">X</text>
     <text x="1379.0" y="124.0">X</text>
     <text x="1415.0" y="124.0">X</text>
     <text x="1467.0" y="124.0">X</text>
+    <text x="1485.0" y="124.0">X</text>
     <text x="1503.0" y="124.0">X</text>
+</g>
+
+<g>
 </g>
 
 <g font-family="Arial,sans-serif" font-size="18" fill="#333" text-anchor="middle">
@@ -71,17 +77,21 @@
     <line x1="821.0" y1="134.0" x2="877.0" y2="134.0"/>
     <line x1="909.0" y1="134.0" x2="965.0" y2="134.0"/>
     <line x1="997.0" y1="134.0" x2="1053.0" y2="134.0"/>
-    <line x1="1085.0" y1="134.0" x2="1141.0" y2="134.0"/>
-    <line x1="1193.0" y1="134.0" x2="1249.0" y2="134.0"/>
+    <line x1="1085.0" y1="134.0" x2="1123.0" y2="134.0"/>
+    <line x1="1085.0" y1="138.0" x2="1123.0" y2="138.0"/>
+    <line x1="1121.0" y1="134.0" x2="1141.0" y2="134.0"/>
+    <line x1="1193.0" y1="134.0" x2="1231.0" y2="134.0"/>
+    <line x1="1229.0" y1="134.0" x2="1267.0" y2="134.0"/>
+    <line x1="1229.0" y1="138.0" x2="1267.0" y2="138.0"/>
     <line x1="1281.0" y1="134.0" x2="1337.0" y2="134.0"/>
     <line x1="1369.0" y1="134.0" x2="1425.0" y2="134.0"/>
-    <line x1="1457.0" y1="134.0" x2="1513.0" y2="134.0"/>
+    <line x1="1457.0" y1="134.0" x2="1495.0" y2="134.0"/>
+    <line x1="1457.0" y1="138.0" x2="1495.0" y2="138.0"/>
+    <line x1="1493.0" y1="134.0" x2="1513.0" y2="134.0"/>
 </g>
 
 <g>
     <path d="M 211.0 110 Q 237.0 86 263.0 110" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M 583.0 110 Q 609.0 86 635.0 110" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M 955.0 110 Q 981.0 86 1007.0 110" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
     <path d="M 1327.0 110 Q 1353.0 86 1379.0 110" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
 </g>
 
