@@ -1,129 +1,165 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1578 170" width="1578" height="170">
-<rect width="1578" height="170" fill="#ffffff"/>
-<text x="789.0" y="30" text-anchor="middle" font-family="PingFang SC, Arial, sans-serif" font-size="18" font-weight="bold" fill="#2c3e50">17654325 · 下行线条</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2906 170" width="2906" height="170">
+<rect width="2906" height="170" fill="#ffffff"/>
+<text x="1453.0" y="30" text-anchor="middle" font-family="PingFang SC, Arial, sans-serif" font-size="18" font-weight="600" fill="#1e293b">17654325 · 下行线条（4/4）</text>
 
-<g font-family="Arial,sans-serif" font-size="15" fill="#2c3e50">
-  <text x="153.0" y="72" text-anchor="middle" font-weight="bold">1maj7</text>
-  <text x="339.0" y="72" text-anchor="middle" font-weight="bold">5⁷/7</text>
-  <text x="525.0" y="72" text-anchor="middle" font-weight="bold">6m7</text>
-  <text x="711.0" y="72" text-anchor="middle" font-weight="bold">5⁷</text>
-  <text x="897.0" y="72" text-anchor="middle" font-weight="bold">4maj7</text>
-  <text x="1083.0" y="72" text-anchor="middle" font-weight="bold">3m7</text>
-  <text x="1269.0" y="72" text-anchor="middle" font-weight="bold">2m7</text>
-  <text x="1455.0" y="72" text-anchor="middle" font-weight="bold">5⁷</text>
+<g font-family="PingFang SC, Arial, sans-serif" font-size="16" fill="#334155">
+  <text x="70" y="72" font-weight="600">1maj7</text>
+  <text x="192.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="280.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="368.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="422" y="72" font-weight="600">5⁷/7</text>
+  <text x="544.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="632.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="720.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="774" y="72" font-weight="600">6m7</text>
+  <text x="896.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="984.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="1072.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="1126" y="72" font-weight="600">5⁷</text>
+  <text x="1248.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="1336.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="1424.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="1478" y="72" font-weight="600">4maj7</text>
+  <text x="1600.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="1688.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="1776.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="1830" y="72" font-weight="600">3m7</text>
+  <text x="1952.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="2040.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="2128.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="2182" y="72" font-weight="600">2m7</text>
+  <text x="2304.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="2392.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="2480.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="2534" y="72" font-weight="600">5⁷</text>
+  <text x="2656.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="2744.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
+  <text x="2832.0" y="72" text-anchor="middle" fill="#94a3b8">—</text>
 </g>
 
-<g font-family="'Courier New',monospace" font-size="22" font-weight="bold" fill="#111" text-anchor="middle">
-    <text x="87.0" y="124">X</text>
-    <text x="105.0" y="124">X</text>
-    <text x="123.0" y="124">X</text>
-    <text x="141.0" y="124">X</text>
-    <text x="159.0" y="124">X</text>
-    <text x="177.0" y="124">X</text>
-    <text x="195.0" y="124">X</text>
-    <text x="213.0" y="124">X</text>
-    <text x="273.0" y="124">X</text>
-    <text x="291.0" y="124">X</text>
-    <text x="309.0" y="124">X</text>
-    <text x="327.0" y="124">X</text>
-    <text x="345.0" y="124">X</text>
-    <text x="363.0" y="124">X</text>
-    <text x="381.0" y="124">X</text>
-    <text x="399.0" y="124">X</text>
-    <text x="459.0" y="124">X</text>
-    <text x="477.0" y="124">X</text>
-    <text x="495.0" y="124">X</text>
-    <text x="513.0" y="124">X</text>
-    <text x="531.0" y="124">X</text>
-    <text x="549.0" y="124">X</text>
-    <text x="567.0" y="124">X</text>
-    <text x="585.0" y="124">X</text>
-    <text x="645.0" y="124">X</text>
-    <text x="663.0" y="124">X</text>
-    <text x="681.0" y="124">X</text>
-    <text x="699.0" y="124">X</text>
-    <text x="717.0" y="124">X</text>
-    <text x="735.0" y="124">X</text>
-    <text x="753.0" y="124">X</text>
-    <text x="771.0" y="124">X</text>
-    <text x="831.0" y="124">X</text>
-    <text x="849.0" y="124">X</text>
-    <text x="867.0" y="124">X</text>
-    <text x="885.0" y="124">X</text>
-    <text x="903.0" y="124">X</text>
-    <text x="921.0" y="124">X</text>
-    <text x="939.0" y="124">X</text>
-    <text x="957.0" y="124">X</text>
-    <text x="1017.0" y="124">X</text>
-    <text x="1035.0" y="124">X</text>
-    <text x="1053.0" y="124">X</text>
-    <text x="1071.0" y="124">X</text>
-    <text x="1089.0" y="124">X</text>
-    <text x="1107.0" y="124">X</text>
-    <text x="1125.0" y="124">X</text>
-    <text x="1143.0" y="124">X</text>
-    <text x="1203.0" y="124">X</text>
-    <text x="1221.0" y="124">X</text>
-    <text x="1239.0" y="124">X</text>
-    <text x="1257.0" y="124">X</text>
-    <text x="1275.0" y="124">X</text>
-    <text x="1293.0" y="124">X</text>
-    <text x="1311.0" y="124">X</text>
-    <text x="1329.0" y="124">X</text>
-    <text x="1389.0" y="124">X</text>
-    <text x="1407.0" y="124">X</text>
-    <text x="1425.0" y="124">X</text>
-    <text x="1443.0" y="124">X</text>
-    <text x="1461.0" y="124">X</text>
-    <text x="1479.0" y="124">X</text>
-    <text x="1497.0" y="124">X</text>
-    <text x="1515.0" y="124">X</text>
+<g font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">
+  <text x="71.0" y="124">X</text>
+  <text x="115.0" y="124">X</text>
+  <text x="159.0" y="124">X</text>
+  <text x="203.0" y="124">X</text>
+  <text x="247.0" y="124">X</text>
+  <text x="291.0" y="124">X</text>
+  <text x="335.0" y="124">X</text>
+  <text x="379.0" y="124">X</text>
+  <text x="423.0" y="124">X</text>
+  <text x="467.0" y="124">X</text>
+  <text x="511.0" y="124">X</text>
+  <text x="555.0" y="124">X</text>
+  <text x="599.0" y="124">X</text>
+  <text x="643.0" y="124">X</text>
+  <text x="687.0" y="124">X</text>
+  <text x="731.0" y="124">X</text>
+  <text x="775.0" y="124">X</text>
+  <text x="819.0" y="124">X</text>
+  <text x="863.0" y="124">X</text>
+  <text x="907.0" y="124">X</text>
+  <text x="951.0" y="124">X</text>
+  <text x="995.0" y="124">X</text>
+  <text x="1039.0" y="124">X</text>
+  <text x="1083.0" y="124">X</text>
+  <text x="1127.0" y="124">X</text>
+  <text x="1171.0" y="124">X</text>
+  <text x="1215.0" y="124">X</text>
+  <text x="1259.0" y="124">X</text>
+  <text x="1303.0" y="124">X</text>
+  <text x="1347.0" y="124">X</text>
+  <text x="1391.0" y="124">X</text>
+  <text x="1435.0" y="124">X</text>
+  <text x="1479.0" y="124">X</text>
+  <text x="1523.0" y="124">X</text>
+  <text x="1567.0" y="124">X</text>
+  <text x="1611.0" y="124">X</text>
+  <text x="1655.0" y="124">X</text>
+  <text x="1699.0" y="124">X</text>
+  <text x="1743.0" y="124">X</text>
+  <text x="1787.0" y="124">X</text>
+  <text x="1831.0" y="124">X</text>
+  <text x="1875.0" y="124">X</text>
+  <text x="1919.0" y="124">X</text>
+  <text x="1963.0" y="124">X</text>
+  <text x="2007.0" y="124">X</text>
+  <text x="2051.0" y="124">X</text>
+  <text x="2095.0" y="124">X</text>
+  <text x="2139.0" y="124">X</text>
+  <text x="2183.0" y="124">X</text>
+  <text x="2227.0" y="124">X</text>
+  <text x="2271.0" y="124">X</text>
+  <text x="2315.0" y="124">X</text>
+  <text x="2359.0" y="124">X</text>
+  <text x="2403.0" y="124">X</text>
+  <text x="2447.0" y="124">X</text>
+  <text x="2491.0" y="124">X</text>
+  <text x="2535.0" y="124">X</text>
+  <text x="2579.0" y="124">X</text>
+  <text x="2623.0" y="124">X</text>
+  <text x="2667.0" y="124">X</text>
+  <text x="2711.0" y="124">X</text>
+  <text x="2755.0" y="124">X</text>
+  <text x="2799.0" y="124">X</text>
+  <text x="2843.0" y="124">X</text>
 </g>
 
 <g stroke="#111" stroke-width="2.5" stroke-linecap="round">
-        <line x1="77.0" y1="134" x2="151.0" y2="134"/>
-    <line x1="77.0" y1="138" x2="151.0" y2="138"/>
-    <line x1="167.0" y1="134" x2="223.0" y2="134"/>
-    <line x1="167.0" y1="138" x2="223.0" y2="138"/>
-    <line x1="263.0" y1="134" x2="337.0" y2="134"/>
-    <line x1="263.0" y1="138" x2="337.0" y2="138"/>
-    <line x1="353.0" y1="134" x2="409.0" y2="134"/>
-    <line x1="353.0" y1="138" x2="409.0" y2="138"/>
-    <line x1="449.0" y1="134" x2="523.0" y2="134"/>
-    <line x1="449.0" y1="138" x2="523.0" y2="138"/>
-    <line x1="539.0" y1="134" x2="595.0" y2="134"/>
-    <line x1="539.0" y1="138" x2="595.0" y2="138"/>
-    <line x1="635.0" y1="134" x2="709.0" y2="134"/>
-    <line x1="635.0" y1="138" x2="709.0" y2="138"/>
-    <line x1="725.0" y1="134" x2="781.0" y2="134"/>
-    <line x1="725.0" y1="138" x2="781.0" y2="138"/>
-    <line x1="821.0" y1="134" x2="895.0" y2="134"/>
-    <line x1="821.0" y1="138" x2="895.0" y2="138"/>
-    <line x1="911.0" y1="134" x2="967.0" y2="134"/>
-    <line x1="911.0" y1="138" x2="967.0" y2="138"/>
-    <line x1="1007.0" y1="134" x2="1081.0" y2="134"/>
-    <line x1="1007.0" y1="138" x2="1081.0" y2="138"/>
-    <line x1="1097.0" y1="134" x2="1153.0" y2="134"/>
-    <line x1="1097.0" y1="138" x2="1153.0" y2="138"/>
-    <line x1="1193.0" y1="134" x2="1267.0" y2="134"/>
-    <line x1="1193.0" y1="138" x2="1267.0" y2="138"/>
-    <line x1="1283.0" y1="134" x2="1339.0" y2="134"/>
-    <line x1="1283.0" y1="138" x2="1339.0" y2="138"/>
-    <line x1="1379.0" y1="134" x2="1453.0" y2="134"/>
-    <line x1="1379.0" y1="138" x2="1453.0" y2="138"/>
-    <line x1="1469.0" y1="134" x2="1525.0" y2="134"/>
-    <line x1="1469.0" y1="138" x2="1525.0" y2="138"/>
+  <line x1="62.0" y1="134" x2="124.0" y2="134"/>
+  <line x1="150.0" y1="134" x2="212.0" y2="134"/>
+  <line x1="238.0" y1="134" x2="300.0" y2="134"/>
+  <line x1="326.0" y1="134" x2="388.0" y2="134"/>
+  <line x1="414.0" y1="134" x2="476.0" y2="134"/>
+  <line x1="502.0" y1="134" x2="564.0" y2="134"/>
+  <line x1="590.0" y1="134" x2="652.0" y2="134"/>
+  <line x1="678.0" y1="134" x2="740.0" y2="134"/>
+  <line x1="766.0" y1="134" x2="828.0" y2="134"/>
+  <line x1="854.0" y1="134" x2="916.0" y2="134"/>
+  <line x1="942.0" y1="134" x2="1004.0" y2="134"/>
+  <line x1="1030.0" y1="134" x2="1092.0" y2="134"/>
+  <line x1="1118.0" y1="134" x2="1180.0" y2="134"/>
+  <line x1="1206.0" y1="134" x2="1268.0" y2="134"/>
+  <line x1="1294.0" y1="134" x2="1356.0" y2="134"/>
+  <line x1="1382.0" y1="134" x2="1444.0" y2="134"/>
+  <line x1="1470.0" y1="134" x2="1532.0" y2="134"/>
+  <line x1="1558.0" y1="134" x2="1620.0" y2="134"/>
+  <line x1="1646.0" y1="134" x2="1708.0" y2="134"/>
+  <line x1="1734.0" y1="134" x2="1796.0" y2="134"/>
+  <line x1="1822.0" y1="134" x2="1884.0" y2="134"/>
+  <line x1="1910.0" y1="134" x2="1972.0" y2="134"/>
+  <line x1="1998.0" y1="134" x2="2060.0" y2="134"/>
+  <line x1="2086.0" y1="134" x2="2148.0" y2="134"/>
+  <line x1="2174.0" y1="134" x2="2236.0" y2="134"/>
+  <line x1="2262.0" y1="134" x2="2324.0" y2="134"/>
+  <line x1="2350.0" y1="134" x2="2412.0" y2="134"/>
+  <line x1="2438.0" y1="134" x2="2500.0" y2="134"/>
+  <line x1="2526.0" y1="134" x2="2588.0" y2="134"/>
+  <line x1="2614.0" y1="134" x2="2676.0" y2="134"/>
+  <line x1="2702.0" y1="134" x2="2764.0" y2="134"/>
+  <line x1="2790.0" y1="134" x2="2852.0" y2="134"/>
 </g>
 
-<g stroke="#64748b">
-    <line x1="60" y1="52" x2="60" y2="146" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="1548" y1="52" x2="1548" y2="146" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="246" y1="52" x2="246" y2="146" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="432" y1="52" x2="432" y2="146" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="618" y1="52" x2="618" y2="146" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="804" y1="52" x2="804" y2="146" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="990" y1="52" x2="990" y2="146" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="1176" y1="52" x2="1176" y2="146" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="1362" y1="52" x2="1362" y2="146" stroke="#64748b" stroke-width="1.5"/>
+<g fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round">
+  <path d="M 203.0 108 Q 225.0 96 247.0 108"/>
+  <path d="M 555.0 108 Q 577.0 96 599.0 108"/>
+  <path d="M 907.0 108 Q 929.0 96 951.0 108"/>
+  <path d="M 1259.0 108 Q 1281.0 96 1303.0 108"/>
+  <path d="M 1611.0 108 Q 1633.0 96 1655.0 108"/>
+  <path d="M 1963.0 108 Q 1985.0 96 2007.0 108"/>
+  <path d="M 2315.0 108 Q 2337.0 96 2359.0 108"/>
+  <path d="M 2667.0 108 Q 2689.0 96 2711.0 108"/>
+</g>
+
+<g stroke="#0f172a">
+  <line x1="60" y1="48" x2="60" y2="148" stroke-width="1.5"/>
+  <line x1="412" y1="48" x2="412" y2="148" stroke-width="1.5"/>
+  <line x1="764" y1="48" x2="764" y2="148" stroke-width="1.5"/>
+  <line x1="1116" y1="48" x2="1116" y2="148" stroke-width="1.5"/>
+  <line x1="1468" y1="48" x2="1468" y2="148" stroke-width="1.5"/>
+  <line x1="1820" y1="48" x2="1820" y2="148" stroke-width="1.5"/>
+  <line x1="2172" y1="48" x2="2172" y2="148" stroke-width="1.5"/>
+  <line x1="2524" y1="48" x2="2524" y2="148" stroke-width="1.5"/>
+  <line x1="2876" y1="48" x2="2876" y2="148" stroke-width="1.5"/>
+  <line x1="2883" y1="48" x2="2883" y2="148" stroke-width="4"/>
 </g>
 </svg>

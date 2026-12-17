@@ -1,245 +1,164 @@
 #!/usr/bin/env python3
-"""Generate 4/4 exercise-1 style rhythm SVG (4 bars × 8 eighths, classic ties)."""
+"""
+级数节奏型 X 谱（4/4）：每和弦一小节，每小节 8 个八分音符 + 第 4–5 个音连音线。
+版式对齐 docs/assets/images/rhythm/by-progression/m7-turnaround/C-rhythm.svg
+"""
 
 from __future__ import annotations
 
 import argparse
+import html
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_ROOT = ROOT / "docs" / "assets" / "images" / "rhythm" / "by-progression"
 
+# layout v2 等效常量（与教材生成图一致）
 MARGIN_LEFT = 60
+BAR_W = 352
 MARGIN_RIGHT = 30
-BAR_W = 186
+HEIGHT = 170
+
 Y_TITLE = 30
 Y_CHORD = 72
 Y_X = 124
-Y_LINE = 134
+Y_BEAM = 134
+
+EIGHTH_INSET = 11
+EIGHTH_STEP = 44
+BEAM_PAD = 9
+
+COL_BG = "#ffffff"
+COL_TITLE = "#1e293b"
+COL_CHORD = "#334155"
+COL_MUTED = "#94a3b8"
+COL_X = "#0f172a"
+COL_BAR = "#0f172a"
+COL_TIE = "#c0392b"
 
 
-def bar_x0(bar_index: int) -> float:
+def bar_x0(bar_index: int) -> int:
     return MARGIN_LEFT + bar_index * BAR_W
 
 
-def chord_label_x(bar_index: int) -> float:
-    return bar_x0(bar_index) + BAR_W / 2 - 39
+def eighth_x(bar_index: int, slot: int) -> float:
+    return bar_x0(bar_index) + EIGHTH_INSET + slot * EIGHTH_STEP
 
 
-def eighth_slots(bar_index: int) -> list[float]:
-    x0 = bar_x0(bar_index) + 27
-    return [x0 + i * 18 for i in range(8)]
+def total_width(num_bars: int) -> int:
+    return bar_x0(num_bars) + MARGIN_RIGHT
 
 
-def exercise1_units() -> list[tuple[int, bool]]:
-    """(bar_index, is_rest) for each eighth in 4 bars."""
-    out: list[tuple[int, bool]] = []
-    for bar in range(4):
-        for i in range(8):
-            if bar == 3 and i >= 4:
-                out.append((bar, True))
-            else:
-                out.append((bar, False))
-    return out
+def beam_pair(bar_index: int, slot_even: int) -> tuple[float, float]:
+    """一道下划线连接相邻两个八分（slot_even 与 slot_even+1）。"""
+    x_a = eighth_x(bar_index, slot_even)
+    x_b = eighth_x(bar_index, slot_even + 1)
+    return x_a - BEAM_PAD, x_b + BEAM_PAD
 
 
-def tie_paths() -> str:
-    return """
-    <path d="M 141.0 110 Q 158.0 86 175.0 110" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M 317.0 110 Q 334.0 86 351.0 110" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
-"""
-
-
-def beam_lines() -> str:
-    lines = [
-        (77.0, 151.0),
-        (165.0, 239.0),
-        (253.0, 327.0),
-        (341.0, 415.0),
-        (449.0, 523.0),
-    ]
-    parts = []
-    for x1, x2 in lines:
-        parts.append(f'<line x1="{x1}" y1="{Y_LINE}" x2="{x2}" y2="{Y_LINE}"/>')
-        parts.append(f'<line x1="{x1}" y1="{Y_LINE + 4}" x2="{x2}" y2="{Y_LINE + 4}"/>')
-    return "\n    ".join(parts)
-
-
-def render_four_bar(title: str, chord_labels: list[str]) -> str:
-    if len(chord_labels) != 4:
-        raise ValueError("need exactly 4 chord labels")
-    width = MARGIN_LEFT + 4 * BAR_W + MARGIN_RIGHT
-    units = exercise1_units()
-    x_positions: list[float] = []
-    for bar in range(4):
-        x_positions.extend(eighth_slots(bar))
-
-    chord_row = []
-    for i, label in enumerate(chord_labels):
-        x = chord_label_x(i)
-        chord_row.append(
-            f'  <text x="{x:.1f}" y="{Y_CHORD}" text-anchor="middle" font-weight="bold">{label}</text>'
-        )
-
-    x_marks = []
-    rests = []
-    for idx, (bar, is_rest) in enumerate(units):
-        x = x_positions[idx]
-        if is_rest:
-            rests.append(
-                f'    <text x="{x:.1f}" y="{Y_X}" font-family="Arial,sans-serif" '
-                f'font-size="18" fill="#333">—</text>'
-            )
-        else:
-            x_marks.append(f'    <text x="{x:.1f}" y="{Y_X}">X</text>')
-
-    bar_lines = []
-    for b in range(4):
-        bx = bar_x0(b)
-        if b > 0:
-            bar_lines.append(
-                f'    <line x1="{bx:.0f}" y1="52" x2="{bx:.0f}" y2="146" '
-                f'stroke="#64748b" stroke-width="1.5"/>'
-            )
-    end_x = bar_x0(4)
-    bar_lines.append(
-        f'    <line x1="{MARGIN_LEFT}" y1="52" x2="{MARGIN_LEFT}" y2="146" '
-        f'stroke="#64748b" stroke-width="1.5"/>'
-    )
-    bar_lines.append(
-        f'    <line x1="{end_x:.0f}" y1="52" x2="{end_x:.0f}" y2="146" '
-        f'stroke="#64748b" stroke-width="1.5"/>'
+def tie_path(bar_index: int) -> str:
+    """第 4、5 个八分之间的红色连音弧线（跨拍 2& → 3）。"""
+    x1 = eighth_x(bar_index, 3)
+    x2 = eighth_x(bar_index, 4)
+    cx = (x1 + x2) / 2
+    return (
+        f'M {x1:.1f} 108 Q {cx:.1f} 96 {x2:.1f} 108'
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 170" width="{width}" height="170">
-<rect width="{width}" height="170" fill="#ffffff"/>
-<text x="{width / 2:.1f}" y="{Y_TITLE}" text-anchor="middle" font-family="PingFang SC, Arial, sans-serif" font-size="20" font-weight="bold" fill="#2c3e50">{title}</text>
 
-<g font-family="Arial,sans-serif" font-size="16" fill="#2c3e50">
-{chr(10).join(chord_row)}
-</g>
-
-<g font-family="'Courier New',monospace" font-size="22" font-weight="bold" fill="#111" text-anchor="middle">
-{chr(10).join(x_marks)}
-</g>
-
-<g font-family="Arial,sans-serif" font-size="18" fill="#333" text-anchor="middle">
-{chr(10).join(rests)}
-</g>
-
-<g stroke="#111" stroke-width="2.5" stroke-linecap="round">
-    {beam_lines()}
-</g>
-
-<g>
-{tie_paths()}
-</g>
-
-<g stroke="#64748b">
-{chr(10).join(bar_lines)}
-</g>
-</svg>
-"""
-
-
-def render_one_bar_eighths(title: str, chord_labels: list[str]) -> str:
-    """One chord per bar, 8 eighths each (bars 3+ use full 8; last bar optional shorthand)."""
+def render(title: str, chord_labels: list[str]) -> str:
     n = len(chord_labels)
-    width = MARGIN_LEFT + n * BAR_W + MARGIN_RIGHT
-    chord_row = []
-    for i, label in enumerate(chord_labels):
-        x = bar_x0(i) + BAR_W / 2
-        chord_row.append(
-            f'  <text x="{x:.1f}" y="{Y_CHORD}" text-anchor="middle" font-weight="bold">{label}</text>'
-        )
+    w = total_width(n)
 
-    x_marks = []
-    for bar in range(n):
-        for x in eighth_slots(bar):
-            x_marks.append(f'    <text x="{x:.1f}" y="{Y_X}">X</text>')
-
-    bar_lines = [
-        f'    <line x1="{MARGIN_LEFT}" y1="52" x2="{MARGIN_LEFT}" y2="146" stroke="#64748b" stroke-width="1.5"/>',
-        f'    <line x1="{bar_x0(n):.0f}" y1="52" x2="{bar_x0(n):.0f}" y2="146" stroke="#64748b" stroke-width="1.5"/>',
+    title_esc = html.escape(title)
+    parts: list[str] = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {HEIGHT}" width="{w}" height="{HEIGHT}">',
+        f'<rect width="{w}" height="{HEIGHT}" fill="{COL_BG}"/>',
+        f'<text x="{w / 2:.1f}" y="{Y_TITLE}" text-anchor="middle" '
+        f'font-family="PingFang SC, Arial, sans-serif" font-size="18" font-weight="600" fill="{COL_TITLE}">'
+        f"{title_esc}</text>",
+        "",
+        f'<g font-family="PingFang SC, Arial, sans-serif" font-size="16" fill="{COL_CHORD}">',
     ]
-    for b in range(1, n):
+
+    for b, label in enumerate(chord_labels):
         bx = bar_x0(b)
-        bar_lines.append(
-            f'    <line x1="{bx:.0f}" y1="52" x2="{bx:.0f}" y2="146" stroke="#64748b" stroke-width="1.5"/>'
+        parts.append(
+            f'  <text x="{bx + 10}" y="{Y_CHORD}" font-weight="600">'
+            f"{html.escape(label)}</text>"
         )
+        for k in (1, 2, 3):
+            cx = bx + 88 * k + 44
+            parts.append(
+                f'  <text x="{cx:.1f}" y="{Y_CHORD}" text-anchor="middle" fill="{COL_MUTED}">—</text>'
+            )
 
-    beam_parts = []
-    for bar in range(n):
-        x0 = bar_x0(bar) + 17
-        x1 = x0 + 74
-        beam_parts.append(f'<line x1="{x0:.1f}" y1="{Y_LINE}" x2="{x1:.1f}" y2="{Y_LINE}"/>')
-        beam_parts.append(
-            f'<line x1="{x0:.1f}" y1="{Y_LINE + 4}" x2="{x1:.1f}" y2="{Y_LINE + 4}"/>'
-        )
-        x0 = bar_x0(bar) + 107
-        x1 = x0 + 56
-        beam_parts.append(f'<line x1="{x0:.1f}" y1="{Y_LINE}" x2="{x1:.1f}" y2="{Y_LINE}"/>')
-        beam_parts.append(
-            f'<line x1="{x0:.1f}" y1="{Y_LINE + 4}" x2="{x1:.1f}" y2="{Y_LINE + 4}"/>'
-        )
+    parts.append("</g>")
+    parts.append("")
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 170" width="{width}" height="170">
-<rect width="{width}" height="170" fill="#ffffff"/>
-<text x="{width / 2:.1f}" y="{Y_TITLE}" text-anchor="middle" font-family="PingFang SC, Arial, sans-serif" font-size="18" font-weight="bold" fill="#2c3e50">{title}</text>
+    parts.append(
+        f'<g font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="700" '
+        f'fill="{COL_X}" text-anchor="middle">'
+    )
+    for b in range(n):
+        for s in range(8):
+            x = eighth_x(b, s)
+            parts.append(f'  <text x="{x:.1f}" y="{Y_X}">X</text>')
+    parts.append("</g>")
+    parts.append("")
 
-<g font-family="Arial,sans-serif" font-size="15" fill="#2c3e50">
-{chr(10).join(chord_row)}
-</g>
+    parts.append('<g stroke="#111" stroke-width="2.5" stroke-linecap="round">')
+    for b in range(n):
+        for s in (0, 2, 4, 6):
+            x1, x2 = beam_pair(b, s)
+            parts.append(f'  <line x1="{x1:.1f}" y1="{Y_BEAM}" x2="{x2:.1f}" y2="{Y_BEAM}"/>')
+    parts.append("</g>")
+    parts.append("")
 
-<g font-family="'Courier New',monospace" font-size="22" font-weight="bold" fill="#111" text-anchor="middle">
-{chr(10).join(x_marks)}
-</g>
+    parts.append(f'<g fill="none" stroke="{COL_TIE}" stroke-width="2.5" stroke-linecap="round">')
+    for b in range(n):
+        parts.append(f'  <path d="{tie_path(b)}"/>')
+    parts.append("</g>")
+    parts.append("")
 
-<g stroke="#111" stroke-width="2.5" stroke-linecap="round">
-    {chr(10).join('    ' + b for b in beam_parts)}
-</g>
+    parts.append(f'<g stroke="{COL_BAR}">')
+    parts.append(
+        f'  <line x1="{MARGIN_LEFT}" y1="48" x2="{MARGIN_LEFT}" y2="148" stroke-width="1.5"/>'
+    )
+    for b in range(1, n + 1):
+        x = bar_x0(b)
+        parts.append(f'  <line x1="{x}" y1="48" x2="{x}" y2="148" stroke-width="1.5"/>')
+    end = bar_x0(n)
+    parts.append(f'  <line x1="{end + 7}" y1="48" x2="{end + 7}" y2="148" stroke-width="4"/>')
+    parts.append("</g>")
+    parts.append("</svg>")
+    return "\n".join(parts)
 
-<g stroke="#64748b">
-{chr(10).join(bar_lines)}
-</g>
-</svg>
-"""
+
+CONFIGS = {
+    "1645": ("1645 · 叙述进行（4/4）", ["1maj7", "6m7", "4", "5⁷"]),
+    "1564": ("1564 · 色彩进行（4/4）", ["1add9", "5⁷", "6m7", "4"]),
+    "4536251": (
+        "4536251 · 抒情进行（4/4）",
+        ["4maj7", "5⁷", "3m7", "6m7", "2m7", "5⁷", "1maj7"],
+    ),
+    "17654325": (
+        "17654325 · 下行线条（4/4）",
+        ["1maj7", "5⁷/7", "6m7", "5⁷", "4maj7", "3m7", "2m7", "5⁷"],
+    ),
+}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("id", choices=["1645", "1564", "4536251", "17654325"])
+    parser.add_argument("id", choices=list(CONFIGS.keys()))
     args = parser.parse_args()
-
-    configs = {
-        "1645": (
-            "four",
-            "1645 · 叙述进行（练习1 节奏）",
-            ["1maj7", "6m7", "4", "5⁷"],
-        ),
-        "1564": (
-            "four",
-            "1564 · 色彩进行（练习1 节奏）",
-            ["1add9", "5⁷", "6m7", "4"],
-        ),
-        "4536251": (
-            "multi",
-            "4536251 · 抒情进行",
-            ["4maj7", "5⁷", "3m7", "6m7", "2m7", "5⁷", "1maj7"],
-        ),
-        "17654325": (
-            "multi",
-            "17654325 · 下行线条",
-            ["1maj7", "5⁷/7", "6m7", "5⁷", "4maj7", "3m7", "2m7", "5⁷"],
-        ),
-    }
-    kind, title, labels = configs[args.id]
-    svg = render_four_bar(title, labels) if kind == "four" else render_one_bar_eighths(title, labels)
+    title, labels = CONFIGS[args.id]
     dest = OUT_ROOT / args.id / "rhythm.svg"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(svg, encoding="utf-8")
-    print(f"wrote {dest}")
+    dest.write_text(render(title, labels), encoding="utf-8")
+    print(f"wrote {dest} ({len(labels)} bars, w={total_width(len(labels))})")
     return 0
 
 
