@@ -1,0 +1,883 @@
+{
+  "title": "富士山下",
+  "key": "F major",
+  "fifths": -1,
+  "style": "cookbook letter names",
+  "measures": [
+    {
+      "measure_index": 0,
+      "measure_number": "1",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": ""
+    },
+    {
+      "measure_index": 1,
+      "measure_number": "1",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": ""
+    },
+    {
+      "measure_index": 2,
+      "measure_number": "2",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": ""
+    },
+    {
+      "measure_index": 3,
+      "measure_number": "3",
+      "chords": [
+        {
+          "symbol": "Am",
+          "offset": 0,
+          "degree": "iii"
+        }
+      ],
+      "lyrics": ""
+    },
+    {
+      "measure_index": 4,
+      "measure_number": "4",
+      "chords": [
+        {
+          "symbol": "Bb",
+          "offset": 0,
+          "degree": "IV"
+        }
+      ],
+      "lyrics": ""
+    },
+    {
+      "measure_index": 5,
+      "measure_number": "5",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": ""
+    },
+    {
+      "measure_index": 6,
+      "measure_number": "6",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": ""
+    },
+    {
+      "measure_index": 7,
+      "measure_number": "7",
+      "chords": [
+        {
+          "symbol": "Am",
+          "offset": 0,
+          "degree": "iii"
+        }
+      ],
+      "lyrics": ""
+    },
+    {
+      "measure_index": 8,
+      "measure_number": "8",
+      "chords": [
+        {
+          "symbol": "F/Bb",
+          "offset": 0,
+          "degree": "I/4"
+        },
+        {
+          "symbol": "C",
+          "offset": 48,
+          "degree": "V"
+        }
+      ],
+      "lyrics": ""
+    },
+    {
+      "measure_index": 9,
+      "measure_number": "9",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": ""
+    },
+    {
+      "measure_index": 10,
+      "measure_number": "10",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "拦路雨偏似"
+    },
+    {
+      "measure_index": 11,
+      "measure_number": "11",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "雪花饮泣的你"
+    },
+    {
+      "measure_index": 12,
+      "measure_number": "12",
+      "chords": [
+        {
+          "symbol": "C/E",
+          "offset": 0,
+          "degree": "V/7"
+        }
+      ],
+      "lyrics": "冻吗这风褛我"
+    },
+    {
+      "measure_index": 13,
+      "measure_number": "13",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": "给你磨到有襟"
+    },
+    {
+      "measure_index": 14,
+      "measure_number": "14",
+      "chords": [
+        {
+          "symbol": "Am/C",
+          "offset": 0,
+          "degree": "iii/V"
+        }
+      ],
+      "lyrics": "花连掉了渍也"
+    },
+    {
+      "measure_index": 15,
+      "measure_number": "15",
+      "chords": [
+        {
+          "symbol": "Bb",
+          "offset": 0,
+          "degree": "IV"
+        }
+      ],
+      "lyrics": "不怕怎么始终"
+    },
+    {
+      "measure_index": 16,
+      "measure_number": "16",
+      "chords": [
+        {
+          "symbol": "F/A",
+          "offset": 0,
+          "degree": "I/3"
+        },
+        {
+          "symbol": "F",
+          "offset": 48,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "牵挂苦心选中"
+    },
+    {
+      "measure_index": 17,
+      "measure_number": "17",
+      "chords": [
+        {
+          "symbol": "Gm",
+          "offset": 0,
+          "degree": "ii"
+        }
+      ],
+      "lyrics": "今天想车你回"
+    },
+    {
+      "measure_index": 18,
+      "measure_number": "18",
+      "chords": [
+        {
+          "symbol": "C7",
+          "offset": 0,
+          "degree": "V7"
+        }
+      ],
+      "lyrics": "家原谅我不再"
+    },
+    {
+      "measure_index": 19,
+      "measure_number": "19",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "送花伤口应要"
+    },
+    {
+      "measure_index": 20,
+      "measure_number": "20",
+      "chords": [
+        {
+          "symbol": "C/E",
+          "offset": 0,
+          "degree": "V/7"
+        }
+      ],
+      "lyrics": "结疤花瓣铺满"
+    },
+    {
+      "measure_index": 21,
+      "measure_number": "21",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": "心里坟场才害"
+    },
+    {
+      "measure_index": 22,
+      "measure_number": "22",
+      "chords": [
+        {
+          "symbol": "Am",
+          "offset": 0,
+          "degree": "iii"
+        }
+      ],
+      "lyrics": "怕如若你非我"
+    },
+    {
+      "measure_index": 23,
+      "measure_number": "23",
+      "chords": [
+        {
+          "symbol": "Bb",
+          "offset": 0,
+          "degree": "IV"
+        }
+      ],
+      "lyrics": "不嫁彼此终必"
+    },
+    {
+      "measure_index": 24,
+      "measure_number": "24",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "火化一生一世"
+    },
+    {
+      "measure_index": 25,
+      "measure_number": "25",
+      "chords": [
+        {
+          "symbol": "G",
+          "offset": 0,
+          "degree": "V/ii"
+        },
+        {
+          "symbol": "Gm",
+          "offset": 48,
+          "degree": "ii"
+        }
+      ],
+      "lyrics": "等一天需要代"
+    },
+    {
+      "measure_index": 26,
+      "measure_number": "26",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "价谁都只得那"
+    },
+    {
+      "measure_index": 27,
+      "measure_number": "27",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": "双手靠拥抱亦难"
+    },
+    {
+      "measure_index": 28,
+      "measure_number": "28",
+      "chords": [
+        {
+          "symbol": "Am",
+          "offset": 0,
+          "degree": "iii"
+        }
+      ],
+      "lyrics": "任你拥有要拥有"
+    },
+    {
+      "measure_index": 29,
+      "measure_number": "29",
+      "chords": [
+        {
+          "symbol": "F/Bb",
+          "offset": 0,
+          "degree": "I/4"
+        }
+      ],
+      "lyrics": "必先懂失去怎"
+    },
+    {
+      "measure_index": 30,
+      "measure_number": "30",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "接受曾沿着"
+    },
+    {
+      "measure_index": 31,
+      "measure_number": "31",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": "雪路浪游为何为"
+    },
+    {
+      "measure_index": 32,
+      "measure_number": "32",
+      "chords": [
+        {
+          "symbol": "G",
+          "offset": 0,
+          "degree": "V/ii"
+        }
+      ],
+      "lyrics": "好事泪流谁能凭"
+    },
+    {
+      "measure_index": 33,
+      "measure_number": "33",
+      "chords": [
+        {
+          "symbol": "G/B",
+          "offset": 0,
+          "degree": "V/ii / #4"
+        }
+      ],
+      "lyrics": "爱意要富士山"
+    },
+    {
+      "measure_index": 34,
+      "measure_number": "34",
+      "chords": [
+        {
+          "symbol": "C7",
+          "offset": 0,
+          "degree": "V7"
+        }
+      ],
+      "lyrics": "私有何不把"
+    },
+    {
+      "measure_index": 35,
+      "measure_number": "35",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": "悲哀感觉假设是来"
+    },
+    {
+      "measure_index": 36,
+      "measure_number": "36",
+      "chords": [
+        {
+          "symbol": "Am",
+          "offset": 0,
+          "degree": "iii"
+        }
+      ],
+      "lyrics": "自你虚构试管里"
+    },
+    {
+      "measure_index": 37,
+      "measure_number": "37",
+      "chords": [
+        {
+          "symbol": "F/Bb",
+          "offset": 0,
+          "degree": "I/4"
+        }
+      ],
+      "lyrics": "找不到它染污"
+    },
+    {
+      "measure_index": 38,
+      "measure_number": "38",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "眼眸前尘硬"
+    },
+    {
+      "measure_index": 39,
+      "measure_number": "39",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": "化像石头随缘地"
+    },
+    {
+      "measure_index": 40,
+      "measure_number": "40",
+      "chords": [
+        {
+          "symbol": "G",
+          "offset": 0,
+          "degree": "V/ii"
+        },
+        {
+          "symbol": "G/B",
+          "offset": 48,
+          "degree": "V/ii / #4"
+        }
+      ],
+      "lyrics": "抛下便逃走"
+    },
+    {
+      "measure_index": 41,
+      "measure_number": "41",
+      "chords": [
+        {
+          "symbol": "G/B",
+          "offset": 0,
+          "degree": "V/ii / #4"
+        }
+      ],
+      "lyrics": "我绝不"
+    },
+    {
+      "measure_index": 42,
+      "measure_number": "42",
+      "chords": [
+        {
+          "symbol": "Bb",
+          "offset": 0,
+          "degree": "IV"
+        }
+      ],
+      "lyrics": "罕有往街里绕过"
+    },
+    {
+      "measure_index": 43,
+      "measure_number": "43",
+      "chords": [
+        {
+          "symbol": "C7",
+          "offset": 0,
+          "degree": "V7"
+        }
+      ],
+      "lyrics": "一周我便化乌"
+    },
+    {
+      "measure_index": 44,
+      "measure_number": "44",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "有"
+    },
+    {
+      "measure_index": 45,
+      "measure_number": "45",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "谁都只得那"
+    },
+    {
+      "measure_index": 46,
+      "measure_number": "46",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": "双手靠拥抱亦难"
+    },
+    {
+      "measure_index": 47,
+      "measure_number": "47",
+      "chords": [
+        {
+          "symbol": "Am",
+          "offset": 0,
+          "degree": "iii"
+        }
+      ],
+      "lyrics": "任你拥有要拥有"
+    },
+    {
+      "measure_index": 48,
+      "measure_number": "48",
+      "chords": [
+        {
+          "symbol": "Bb",
+          "offset": 0,
+          "degree": "IV"
+        },
+        {
+          "symbol": "C7",
+          "offset": 48,
+          "degree": "V7"
+        }
+      ],
+      "lyrics": "必先懂失去怎"
+    },
+    {
+      "measure_index": 49,
+      "measure_number": "49",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "接受曾沿着"
+    },
+    {
+      "measure_index": 50,
+      "measure_number": "50",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": "雪路浪游为何为"
+    },
+    {
+      "measure_index": 51,
+      "measure_number": "51",
+      "chords": [
+        {
+          "symbol": "G",
+          "offset": 0,
+          "degree": "V/ii"
+        }
+      ],
+      "lyrics": "好事泪流谁能凭"
+    },
+    {
+      "measure_index": 52,
+      "measure_number": "52",
+      "chords": [
+        {
+          "symbol": "G/B",
+          "offset": 0,
+          "degree": "V/ii / #4"
+        }
+      ],
+      "lyrics": "爱意要富士山"
+    },
+    {
+      "measure_index": 53,
+      "measure_number": "53",
+      "chords": [
+        {
+          "symbol": "C7",
+          "offset": 0,
+          "degree": "V7"
+        }
+      ],
+      "lyrics": "私有何不把"
+    },
+    {
+      "measure_index": 54,
+      "measure_number": "54",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": "悲哀感觉假设是来"
+    },
+    {
+      "measure_index": 55,
+      "measure_number": "55",
+      "chords": [
+        {
+          "symbol": "Am",
+          "offset": 0,
+          "degree": "iii"
+        }
+      ],
+      "lyrics": "自你虚构试管里"
+    },
+    {
+      "measure_index": 56,
+      "measure_number": "56",
+      "chords": [
+        {
+          "symbol": "Bb",
+          "offset": 0,
+          "degree": "IV"
+        },
+        {
+          "symbol": "C7",
+          "offset": 48,
+          "degree": "V7"
+        }
+      ],
+      "lyrics": "找不到它染污"
+    },
+    {
+      "measure_index": 57,
+      "measure_number": "57",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "眼眸前尘硬"
+    },
+    {
+      "measure_index": 58,
+      "measure_number": "58",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": "化像石头随缘地"
+    },
+    {
+      "measure_index": 59,
+      "measure_number": "59",
+      "chords": [
+        {
+          "symbol": "G",
+          "offset": 0,
+          "degree": "V/ii"
+        },
+        {
+          "symbol": "G/B",
+          "offset": 48,
+          "degree": "V/ii / #4"
+        }
+      ],
+      "lyrics": "抛下便逃走"
+    },
+    {
+      "measure_index": 60,
+      "measure_number": "60",
+      "chords": [
+        {
+          "symbol": "G/B",
+          "offset": 0,
+          "degree": "V/ii / #4"
+        }
+      ],
+      "lyrics": ""
+    },
+    {
+      "measure_index": 61,
+      "measure_number": "61",
+      "chords": [
+        {
+          "symbol": "Dm",
+          "offset": 0,
+          "degree": "vi"
+        }
+      ],
+      "lyrics": "我绝不"
+    },
+    {
+      "measure_index": 62,
+      "measure_number": "62",
+      "chords": [
+        {
+          "symbol": "Bb",
+          "offset": 0,
+          "degree": "IV"
+        }
+      ],
+      "lyrics": "罕有往街里绕过"
+    },
+    {
+      "measure_index": 63,
+      "measure_number": "63",
+      "chords": [
+        {
+          "symbol": "C7",
+          "offset": 0,
+          "degree": "V7"
+        }
+      ],
+      "lyrics": "一周我便化乌"
+    },
+    {
+      "measure_index": 64,
+      "measure_number": "64",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "有"
+    },
+    {
+      "measure_index": 65,
+      "measure_number": "65",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "你还嫌"
+    },
+    {
+      "measure_index": 66,
+      "measure_number": "66",
+      "chords": [
+        {
+          "symbol": "Bb",
+          "offset": 0,
+          "degree": "IV"
+        }
+      ],
+      "lyrics": "不够我把这陈年"
+    },
+    {
+      "measure_index": 67,
+      "measure_number": "67",
+      "chords": [
+        {
+          "symbol": "C7",
+          "offset": 0,
+          "degree": "V7"
+        }
+      ],
+      "lyrics": "风褛送赠你解"
+    },
+    {
+      "measure_index": 68,
+      "measure_number": "68",
+      "chords": [
+        {
+          "symbol": "F",
+          "offset": 0,
+          "degree": "I"
+        }
+      ],
+      "lyrics": "咒"
+    },
+    {
+      "measure_index": 69,
+      "measure_number": "69",
+      "chords": [
+        {
+          "symbol": "C",
+          "offset": 0,
+          "degree": "V"
+        }
+      ],
+      "lyrics": ""
+    }
+  ]
+}

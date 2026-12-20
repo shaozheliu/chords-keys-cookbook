@@ -1,0 +1,16 @@
+{
+  "id": "fu-shi-shan-xia",
+  "title": "富士山下",
+  "sourceId": "978975",
+  "sourceFile": "978975-2024031115173765eeb0118b328 (1).ccmz",
+  "key": "F大调",
+  "timeSignature": "4/4",
+  "tempo": "♩= 60",
+  "conversion": {
+    "method": "public-site",
+    "url": "https://bszapp.github.io/ccmz-to-midi/",
+    "output": "xml",
+    "download": "富士山下.musicxml"
+  },
+  "status": "clef-reviewed-and-chord-marked"
+}
