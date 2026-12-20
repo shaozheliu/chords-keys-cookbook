@@ -86,22 +86,24 @@ const LIST_TAGS = new Set([
   "pdir",
 ]);
 
-const WRAPPER_TAGS = new Set([
-  "part",
-  "measure",
-  "note",
-  "elem",
-  "clef",
-  "line",
-  "lineStaff",
-  "group",
-  "dir",
-  "lyric",
-  "beam",
-  "art",
-  "pair",
-  "pdir",
-]);
+const XML_NAME = "__xmlName";
+
+const CONTAINER_CHILD: Record<string, string> = {
+  parts: "part",
+  measures: "measure",
+  notes: "note",
+  elems: "elem",
+  clefs: "clef",
+  lines: "line",
+  lineStaves: "lineStaff",
+  groups: "group",
+  dirs: "dir",
+  lyrics: "lyric",
+  beams: "beam",
+  arts: "art",
+  pairs: "pair",
+  pdirs: "pdir",
+};
 
 function decodeWrapper(buf: Buffer): { type: number; zip: Buffer } {
   if (buf.length < 2) throw new Error("CCMZ file is too small");
@@ -245,9 +247,11 @@ function xmlNodeToValue(node: XmlNode): unknown {
   if (node.children.length === 0) {
     const text = node.text.trim();
     if (Object.keys(attrs).length === 0) return text ? coerceScalar(text) : "";
-    return text ? { ...attrs, "#text": coerceScalar(text) } : { ...attrs };
+    return text
+      ? { [XML_NAME]: node.name, ...attrs, "#text": coerceScalar(text) }
+      : { [XML_NAME]: node.name, ...attrs };
   }
-  const obj: Record<string, unknown> = { ...attrs };
+  const obj: Record<string, unknown> = { [XML_NAME]: node.name, ...attrs };
   for (const [name, nodes] of childGroups) {
     const values = nodes.map((child) => xmlNodeToValue(child));
     obj[name] = LIST_TAGS.has(name) || values.length > 1 ? values : values[0];
@@ -270,13 +274,19 @@ function flattenXmlValue(value: unknown): unknown {
   }
   const rec = asRecord(value);
   if (!rec) return value;
+  const xmlName = typeof rec[XML_NAME] === "string" ? rec[XML_NAME] : "";
   const out: Record<string, unknown> = {};
   for (const [key, child] of Object.entries(rec)) {
+    if (key === XML_NAME) continue;
     out[key] = flattenXmlValue(child);
   }
-  const keys = Object.keys(out);
-  if (keys.length === 1 && WRAPPER_TAGS.has(keys[0]!) && Array.isArray(out[keys[0]!])) {
-    return out[keys[0]!];
+  const childTag = CONTAINER_CHILD[xmlName];
+  if (childTag) {
+    const keys = Object.keys(out);
+    if (keys.length === 1 && keys[0] === childTag) {
+      const child = out[childTag];
+      return Array.isArray(child) ? child : [child];
+    }
   }
   if (Array.isArray(out.line) && out.line.length === 1 && typeof out.line[0] !== "object") {
     out.line = out.line[0];

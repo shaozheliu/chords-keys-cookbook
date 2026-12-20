@@ -272,7 +272,7 @@ export function harmonyXml(chord: ParsedChord, staff: number): string {
         <root>
           <root-step>${chord.rootStep}</root-step>${alterXml(chord.rootAlter, "root-alter")}
         </root>
-        <kind text="${escapeXml(chord.symbol)}">${chord.kind}</kind>${degreesXml(chord.degrees)}${bass}
+        <kind text="${escapeXml(chord.symbol)}">${chord.kind}</kind>${bass}${degreesXml(chord.degrees)}
         <staff>${staff}</staff>
       </harmony>
 `;
