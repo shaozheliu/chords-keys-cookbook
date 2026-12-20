@@ -9,6 +9,7 @@ const CONVERTER_REPO = "https://github.com/bszapp/ccmz-to-midi.git";
 // Pin the branch-2 HEAD used when this agent was scaffolded.
 export const CONVERTER_COMMIT = "018ad2ad57639962ae48cf5e7d341525559b2a0e";
 const SETUP_LOCK_WAIT_MS = 180_000;
+const OWNERLESS_LOCK_STALE_MS = 60_000;
 
 function defaultConverterCacheDir(): string {
   return path.join(os.homedir(), ".cache", "staff-score-prep", "ccmz-to-midi");
@@ -92,15 +93,20 @@ async function readLockOwner(lockDir: string): Promise<LockOwner | null> {
   }
 }
 
+async function lockAgeMs(lockDir: string): Promise<number | null> {
+  try {
+    const info = await stat(lockDir);
+    return Date.now() - info.mtimeMs;
+  } catch {
+    return null;
+  }
+}
+
 async function lockIsStale(lockDir: string): Promise<{ stale: boolean; token: string | null }> {
   const owner = await readLockOwner(lockDir);
   if (owner) return { stale: !pidAlive(owner.pid), token: owner.token };
-  try {
-    const info = await stat(lockDir);
-    return { stale: Date.now() - info.mtimeMs > 10_000, token: null };
-  } catch {
-    return { stale: false, token: null };
-  }
+  const age = await lockAgeMs(lockDir);
+  return { stale: age !== null && age > OWNERLESS_LOCK_STALE_MS, token: null };
 }
 
 async function moveLockAside(lockDir: string, suffix: string): Promise<string | null> {
@@ -110,6 +116,15 @@ async function moveLockAside(lockDir: string, suffix: string): Promise<string | 
     return moved;
   } catch {
     return null;
+  }
+}
+
+async function restoreMovedLock(moved: string, lockDir: string): Promise<void> {
+  try {
+    await rename(moved, lockDir);
+  } catch {
+    // Another waiter already created a new lock. Leave the moved live lock
+    // in place rather than deleting a holder that still thinks it owns setup.
   }
 }
 
@@ -123,17 +138,17 @@ async function stealStaleLock(lockDir: string, expectedToken: string | null): Pr
   const stolen = await moveLockAside(lockDir, `stale.${randomUUID()}`);
   if (!stolen) return;
   const movedOwner = await readLockOwner(stolen);
-  const stolenOurs =
-    expectedToken !== null
-      ? movedOwner?.token === expectedToken
-      : movedOwner === null;
-  if (!stolenOurs) {
-    try {
-      await rename(stolen, lockDir);
-    } catch {
-      // Another waiter already created a new lock at the original path.
+  if (expectedToken !== null) {
+    if (!movedOwner || movedOwner.token !== expectedToken || pidAlive(movedOwner.pid)) {
+      await restoreMovedLock(stolen, lockDir);
+      return;
     }
-    return;
+  } else {
+    const age = await lockAgeMs(stolen);
+    if (movedOwner || age === null || age <= OWNERLESS_LOCK_STALE_MS) {
+      await restoreMovedLock(stolen, lockDir);
+      return;
+    }
   }
   await rm(stolen, { recursive: true, force: true });
 }
@@ -145,14 +160,28 @@ async function releaseConverterLock(lockDir: string, token: string): Promise<voi
   if (!released) return;
   const movedOwner = await readLockOwner(released);
   if (movedOwner?.token !== token) {
-    try {
-      await rename(released, lockDir);
-    } catch {
-      // The lock path was reused; leave the moved directory for the new holder.
-    }
+    await restoreMovedLock(released, lockDir);
     return;
   }
   await rm(released, { recursive: true, force: true });
+}
+
+async function tryAcquireLock(lockDir: string, token: string): Promise<boolean> {
+  const staging = `${lockDir}.acquire.${token}`;
+  await mkdir(staging);
+  try {
+    await writeFile(
+      path.join(staging, "owner.json"),
+      `${JSON.stringify({ pid: process.pid, token })}\n`,
+      "utf8",
+    );
+    await rename(staging, lockDir);
+    return true;
+  } catch (error) {
+    await rm(staging, { recursive: true, force: true });
+    if (await exists(lockDir)) return false;
+    throw error;
+  }
 }
 
 async function withConverterLock<T>(dir: string, fn: () => Promise<T>): Promise<T> {
@@ -161,32 +190,16 @@ async function withConverterLock<T>(dir: string, fn: () => Promise<T>): Promise<
   const token = randomUUID();
   const started = Date.now();
   while (true) {
-    try {
-      await mkdir(lockDir);
-      try {
-        await writeFile(
-          path.join(lockDir, "owner.json"),
-          `${JSON.stringify({ pid: process.pid, token })}\n`,
-          "utf8",
-        );
-      } catch (error) {
-        await rm(lockDir, { recursive: true, force: true });
-        throw error;
-      }
-      break;
-    } catch (error) {
-      const code = error && typeof error === "object" && "code" in error ? error.code : "";
-      if (code !== "EEXIST") throw error;
-      const state = await lockIsStale(lockDir);
-      if (state.stale) {
-        await stealStaleLock(lockDir, state.token);
-        continue;
-      }
-      if (Date.now() - started > SETUP_LOCK_WAIT_MS) {
-        throw new Error(`Timed out waiting for converter setup lock ${lockDir}`);
-      }
-      await sleep(150);
+    if (await tryAcquireLock(lockDir, token)) break;
+    const state = await lockIsStale(lockDir);
+    if (state.stale) {
+      await stealStaleLock(lockDir, state.token);
+      continue;
     }
+    if (Date.now() - started > SETUP_LOCK_WAIT_MS) {
+      throw new Error(`Timed out waiting for converter setup lock ${lockDir}`);
+    }
+    await sleep(150);
   }
   try {
     return await fn();
