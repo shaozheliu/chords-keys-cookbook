@@ -30,33 +30,21 @@
     {
       "part": "P2",
       "staff": 2,
-      "issue": "clef-change-unreadable",
+      "issue": "intro-clef-change",
       "measures": "2-4",
-      "readable_before": false,
-      "action": "removed mid-score treble change and the later return to bass",
-      "reason": "After the treble change, the left hand still plays A3 and Bb3, four and three ledger lines below the treble staff. Those notes stay readable on bass, and the high notes D5 and E5 stay within three ledger lines above the bass staff.",
-      "removed": [
+      "readable_before": true,
+      "action": "kept original treble change and the later return to bass",
+      "reason": "After D3 and A3, the left hand rises through D4, F4, A4, Bb4, D5 and E5. On treble, A3 and Bb3 sit about two ledger lines below the staff, while those high notes stay on or just above the staff. The same notes on bass climb to five or more ledger lines above, so the original treble change is the more readable staff.",
+      "kept": [
         {
           "measure_index": 2,
           "measure_number": "2",
-          "removed": [
-            [
-              "2",
-              "G",
-              "2"
-            ]
-          ]
+          "clef": ["2", "G", "2"]
         },
         {
           "measure_index": 5,
           "measure_number": "5",
-          "removed": [
-            [
-              "2",
-              "F",
-              "4"
-            ]
-          ]
+          "clef": ["2", "F", "4"]
         }
       ]
     },
@@ -73,6 +61,7 @@
   "left_unchanged": [
     "Duplicate measure number 1 from the converter, a split pickup, was left as converted.",
     "Piano measure index 0 has only a half-note on the right hand; no notes were invented.",
+    "The original left-hand treble change in measure 2 and the return to bass in measure 5 were kept.",
     "Later left-hand treble changes at measures 41 and 65 were kept."
   ]
 }

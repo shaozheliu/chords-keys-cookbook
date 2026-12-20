@@ -410,7 +410,7 @@
         {
           "symbol": "G",
           "offset": 0,
-          "degree": "V/ii"
+          "degree": "V/V"
         }
       ],
       "lyrics": "好事泪流谁能凭"
@@ -422,7 +422,7 @@
         {
           "symbol": "G/B",
           "offset": 0,
-          "degree": "V/ii / #4"
+          "degree": "V/V / #4"
         }
       ],
       "lyrics": "爱意要富士山"
@@ -506,12 +506,12 @@
         {
           "symbol": "G",
           "offset": 0,
-          "degree": "V/ii"
+          "degree": "V/V"
         },
         {
           "symbol": "G/B",
           "offset": 48,
-          "degree": "V/ii / #4"
+          "degree": "V/V / #4"
         }
       ],
       "lyrics": "抛下便逃走"
@@ -523,7 +523,7 @@
         {
           "symbol": "G/B",
           "offset": 0,
-          "degree": "V/ii / #4"
+          "degree": "V/V / #4"
         }
       ],
       "lyrics": "我绝不"
@@ -648,7 +648,7 @@
         {
           "symbol": "G",
           "offset": 0,
-          "degree": "V/ii"
+          "degree": "V/V"
         }
       ],
       "lyrics": "好事泪流谁能凭"
@@ -660,7 +660,7 @@
         {
           "symbol": "G/B",
           "offset": 0,
-          "degree": "V/ii / #4"
+          "degree": "V/V / #4"
         }
       ],
       "lyrics": "爱意要富士山"
@@ -749,12 +749,12 @@
         {
           "symbol": "G",
           "offset": 0,
-          "degree": "V/ii"
+          "degree": "V/V"
         },
         {
           "symbol": "G/B",
           "offset": 48,
-          "degree": "V/ii / #4"
+          "degree": "V/V / #4"
         }
       ],
       "lyrics": "抛下便逃走"
@@ -766,7 +766,7 @@
         {
           "symbol": "G/B",
           "offset": 0,
-          "degree": "V/ii / #4"
+          "degree": "V/V / #4"
         }
       ],
       "lyrics": ""

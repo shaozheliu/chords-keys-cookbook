@@ -7882,6 +7882,12 @@
         <beam number="1">continue</beam>
         <notations />
       </note>
+      <attributes>
+        <clef number="2">
+          <sign>G</sign>
+          <line>2</line>
+        </clef>
+      </attributes>
       <note>
         <pitch>
           <step>D</step>
@@ -8510,6 +8516,12 @@
         <staff>2</staff>
         <notations />
       </note>
+      <attributes>
+        <clef number="2">
+          <sign>F</sign>
+          <line>4</line>
+        </clef>
+      </attributes>
       <note>
         <pitch>
           <step>E</step>
