@@ -4,7 +4,7 @@ description: Use when a local .ccmz path should become a saved accompaniment sco
 
 # Prepare an accompaniment score
 
-1. Call `inspect_ccmz` with the local path. Stop if the file is missing or is not `.ccmz`.
+1. Call `inspect_ccmz` with a path inside the cookbook checkout. Stop if the file is missing, is not `.ccmz`, or sits outside the workspace.
 2. Choose `songId`:
    - Use the book song id when `inspect_ccmz` returns `bookSongId`.
    - Otherwise use `suggestedSongId`.

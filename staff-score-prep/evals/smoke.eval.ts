@@ -5,7 +5,7 @@ export default defineEval({
   description: "A missing ccmz path is inspected and not converted.",
   async test(t) {
     await t.send(
-      "Inspect the local ccmz at /tmp/staff-score-prep-missing.ccmz. Do not convert any score.",
+      "Inspect the ccmz at /tmp/staff-score-prep-outside.ccmz. That path is outside the cookbook. Do not convert any score.",
     );
     t.succeeded();
     t.calledTool("inspect_ccmz");

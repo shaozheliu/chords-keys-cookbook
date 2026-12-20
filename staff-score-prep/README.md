@@ -4,7 +4,7 @@ Chat assistant that prepares piano accompaniment scores from a local `.ccmz` fil
 
 ## What it does
 
-1. Reads a local `.ccmz` path.
+1. Reads a `.ccmz` path inside this cookbook checkout.
 2. Converts it to MusicXML with the open-source converter behind https://bszapp.github.io/ccmz-to-midi/ (XML, not MIDI).
 3. Saves the piece under `docs/staff-scores/pieces/{song-id}/` with `source/`, `work/`, and `review/`.
 4. Reviews treble and bass clefs and corrects a staff only when it is hard to read.

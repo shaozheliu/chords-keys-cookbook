@@ -1,11 +1,12 @@
 import { spawn } from "node:child_process";
-import { mkdir, access, writeFile, readFile } from "node:fs/promises";
+import { mkdir, access, writeFile, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { agentRoot } from "./paths.js";
 
 const CONVERTER_REPO = "https://github.com/bszapp/ccmz-to-midi.git";
-const CONVERTER_BRANCH = "2";
+// Pin the branch-2 HEAD used when this agent was scaffolded.
+export const CONVERTER_COMMIT = "018ad2ad57639962ae48cf5e7d341525559b2a0e";
 
 export function converterCacheDir(): string {
   return (
@@ -45,35 +46,92 @@ async function exists(filePath: string): Promise<boolean> {
   }
 }
 
+async function checkoutCommit(dir: string): Promise<string | null> {
+  if (!(await exists(path.join(dir, ".git")))) return null;
+  const result = await run("git", ["rev-parse", "HEAD"], dir);
+  if (result.code !== 0) return null;
+  return result.stdout.trim();
+}
+
+async function clonePinnedConverter(dir: string): Promise<void> {
+  await rm(dir, { recursive: true, force: true });
+  try {
+    await mkdir(dir, { recursive: true });
+    const init = await run("git", ["init"], dir);
+    if (init.code !== 0) {
+      throw new Error(`Failed to init converter cache: ${init.stderr || init.stdout}`);
+    }
+    const remote = await run("git", ["remote", "add", "origin", CONVERTER_REPO], dir);
+    if (remote.code !== 0) {
+      throw new Error(`Failed to add converter remote: ${remote.stderr || remote.stdout}`);
+    }
+    const fetched = await run(
+      "git",
+      ["fetch", "--depth", "1", "origin", CONVERTER_COMMIT],
+      dir,
+    );
+    if (fetched.code !== 0) {
+      throw new Error(
+        `Failed to fetch pinned ccmz-to-midi commit: ${fetched.stderr || fetched.stdout}`,
+      );
+    }
+    const checkedOut = await run("git", ["checkout", "--detach", "FETCH_HEAD"], dir);
+    if (checkedOut.code !== 0) {
+      throw new Error(
+        `Failed to checkout pinned converter commit: ${checkedOut.stderr || checkedOut.stdout}`,
+      );
+    }
+    const sha = await checkoutCommit(dir);
+    if (sha !== CONVERTER_COMMIT) {
+      throw new Error(
+        `Converter checkout ${sha ?? "unknown"} does not match pin ${CONVERTER_COMMIT}`,
+      );
+    }
+  } catch (error) {
+    await rm(dir, { recursive: true, force: true });
+    throw error;
+  }
+}
+
 export async function ensureConverter(): Promise<string> {
   const dir = converterCacheDir();
   const marker = path.join(dir, "src", "ccxml", "app.ts");
-  if (!(await exists(marker))) {
+  const lockfile = path.join(dir, "package-lock.json");
+  const sha = await checkoutCommit(dir);
+  if (!(await exists(marker)) || !(await exists(lockfile)) || sha !== CONVERTER_COMMIT) {
     await mkdir(path.dirname(dir), { recursive: true });
-    const cloned = await run(
-      "git",
-      ["clone", "--depth", "1", "--branch", CONVERTER_BRANCH, CONVERTER_REPO, dir],
-      path.dirname(dir),
-    );
-    if (cloned.code !== 0) {
-      throw new Error(
-        `Failed to clone ccmz-to-midi: ${cloned.stderr || cloned.stdout}`,
-      );
-    }
+    await clonePinnedConverter(dir);
+  }
+  if (!(await exists(lockfile))) {
+    throw new Error("Pinned converter checkout is missing package-lock.json");
   }
   const jszip = path.join(dir, "node_modules", "jszip");
   const xmlbuilder = path.join(dir, "node_modules", "xmlbuilder2");
-  if (!(await exists(jszip)) || !(await exists(xmlbuilder))) {
-    const installed = await run(
+  const stamp = path.join(dir, "node_modules", ".staff-score-prep-install");
+  const installedPin = (await exists(stamp)) ? (await readFile(stamp, "utf8")).trim() : "";
+  if (!(await exists(jszip)) || !(await exists(xmlbuilder)) || installedPin !== CONVERTER_COMMIT) {
+    // Runtime conversion needs jszip and xmlbuilder2 only. Skip lifecycle
+    // scripts so a compromised postinstall cannot run on the host.
+    // Prefer npm ci. The pinned upstream lockfile is out of sync with
+    // package.json, so fall back to npm install, which still reads that lockfile.
+    let installed = await run(
       "npm",
-      ["install", "--omit=dev", "--no-fund", "--no-audit"],
+      ["ci", "--omit=dev", "--ignore-scripts", "--no-fund", "--no-audit"],
       dir,
     );
+    if (installed.code !== 0) {
+      installed = await run(
+        "npm",
+        ["install", "--omit=dev", "--ignore-scripts", "--no-fund", "--no-audit"],
+        dir,
+      );
+    }
     if (installed.code !== 0) {
       throw new Error(
         `Failed to install converter dependencies: ${installed.stderr || installed.stdout}`,
       );
     }
+    await writeFile(stamp, `${CONVERTER_COMMIT}\n`, "utf8");
   }
   return dir;
 }

@@ -1,8 +1,5 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { defineAgent } from "@grok/agent-sdk";
-
-const cookbookRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+import { cookbookRoot } from "./lib/paths.js";
 
 export default defineAgent({
   name: "staff-score-prep",
@@ -13,6 +10,6 @@ export default defineAgent({
     params: [{ id: "reasoning_effort", value: "high" }],
   },
   local: {
-    workspaceDir: cookbookRoot,
+    workspaceDir: cookbookRoot(),
   },
 });

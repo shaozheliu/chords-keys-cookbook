@@ -1,6 +1,7 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { readCcmzScore } from "./ccmz.js";
 
 const ccmzPath = process.argv[2];
 const outputPath = process.argv[3];
@@ -19,20 +20,16 @@ const onLog = (message: string) => {
   logs.push(message);
 };
 
-const ccmzScoreMod = await import(
-  pathToFileURL(path.join(converterDir, "src/utils/ccmzScore.ts")).href
-);
 const xmlMod = await import(
   pathToFileURL(path.join(converterDir, "src/ccxml/app.ts")).href
 );
 
-const buf = await readFile(ccmzPath);
-const file = new File([buf], path.basename(ccmzPath));
-const { score, time } = await ccmzScoreMod.ccmzScore(file, onLog);
+const { score, fileTime, scoreFormat, wrapperType } = await readCcmzScore(ccmzPath);
+logs.push(`Parsed CCMZ wrapper type ${wrapperType} score as ${scoreFormat}`);
 const xml: string = await xmlMod.default(
   score,
   {
-    date: String(time ?? "").split(" ")[0] || "1970-01-01",
+    date: String(fileTime ?? "").split(" ")[0] || "1970-01-01",
     enableShift: true,
     fontScale: 0.65,
   },

@@ -66,15 +66,23 @@ export async function saveRawConversion(opts: {
   const dir = await ensurePieceLayout(opts.songId);
   const convertedPath = path.join(dir, "source", "converted.musicxml");
   const originalPath = path.join(dir, "source", "original.ccmz");
-  if (await exists(convertedPath)) {
-    return { dir, alreadyPresent: true, convertedPath, originalPath };
-  }
+  const convertedExists = await exists(convertedPath);
   if (!(await exists(originalPath))) {
     await copyFile(opts.ccmzPath, originalPath);
   }
-  await writeFile(convertedPath, opts.musicXml, "utf8");
-  await writeMeta(opts.songId, opts.meta);
-  return { dir, alreadyPresent: false, convertedPath, originalPath };
+  if (!convertedExists) {
+    await writeFile(convertedPath, opts.musicXml, "utf8");
+  }
+  const metaPath = path.join(dir, "meta.json");
+  if (!(await exists(metaPath))) {
+    await writeMeta(opts.songId, opts.meta);
+  }
+  return {
+    dir,
+    alreadyPresent: convertedExists,
+    convertedPath,
+    originalPath,
+  };
 }
 
 export function workPath(songId: string, name: "clefs.musicxml" | "accompaniment.musicxml"): string {

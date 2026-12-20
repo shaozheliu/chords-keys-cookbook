@@ -174,28 +174,41 @@ export function inspectMusicXml(xml: string): MusicXmlInspect {
   };
 }
 
+export type ChordDegree = {
+  value: number;
+  alter: number;
+  type: "add" | "subtract" | "alter";
+};
+
 export type ParsedChord = {
   symbol: string;
   rootStep: string;
   rootAlter: number;
   kind: string;
+  degrees: ChordDegree[];
   bassStep: string | null;
   bassAlter: number | null;
 };
 
-const KIND_MAP: Record<string, string> = {
-  "": "major",
-  m: "minor",
-  min: "minor",
-  maj7: "major-seventh",
-  m7: "minor-seventh",
-  "7": "dominant",
-  sus2: "suspended-second",
-  sus4: "suspended-fourth",
-  "7sus4": "dominant",
-  add9: "major",
-  "6": "major-sixth",
-  m6: "minor-sixth",
+const KIND_MAP: Record<string, { kind: string; degrees: ChordDegree[] }> = {
+  "": { kind: "major", degrees: [] },
+  m: { kind: "minor", degrees: [] },
+  min: { kind: "minor", degrees: [] },
+  maj7: { kind: "major-seventh", degrees: [] },
+  m7: { kind: "minor-seventh", degrees: [] },
+  "7": { kind: "dominant", degrees: [] },
+  sus2: { kind: "suspended-second", degrees: [] },
+  sus4: { kind: "suspended-fourth", degrees: [] },
+  "7sus4": {
+    kind: "suspended-fourth",
+    degrees: [{ value: 7, alter: -1, type: "add" }],
+  },
+  add9: {
+    kind: "major",
+    degrees: [{ value: 9, alter: 0, type: "add" }],
+  },
+  "6": { kind: "major-sixth", degrees: [] },
+  m6: { kind: "minor-sixth", degrees: [] },
 };
 
 export function parseBookChord(symbol: string): ParsedChord {
@@ -209,12 +222,13 @@ export function parseBookChord(symbol: string): ParsedChord {
     );
   }
   const quality = match[3] ?? "";
-  const kind = KIND_MAP[quality] ?? "other";
+  const mapped = KIND_MAP[quality] ?? { kind: "other", degrees: [] };
   return {
     symbol: trimmed,
     rootStep: match[1]!,
     rootAlter: match[2] === "#" ? 1 : match[2] === "b" ? -1 : 0,
-    kind,
+    kind: mapped.kind,
+    degrees: mapped.degrees,
     bassStep: match[4] ?? null,
     bassAlter: match[5] === "#" ? 1 : match[5] === "b" ? -1 : match[4] ? 0 : null,
   };
@@ -223,6 +237,27 @@ export function parseBookChord(symbol: string): ParsedChord {
 function alterXml(alter: number, tag: "root-alter" | "bass-alter"): string {
   if (!alter) return "";
   return `\n        <${tag}>${alter}</${tag}>`;
+}
+
+function escapeXml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function degreesXml(degrees: ChordDegree[]): string {
+  return degrees
+    .map(
+      (degree) => `
+        <degree>
+          <degree-value>${degree.value}</degree-value>
+          <degree-alter>${degree.alter}</degree-alter>
+          <degree-type>${degree.type}</degree-type>
+        </degree>`,
+    )
+    .join("");
 }
 
 export function harmonyXml(chord: ParsedChord, staff: number): string {
@@ -237,10 +272,34 @@ export function harmonyXml(chord: ParsedChord, staff: number): string {
         <root>
           <root-step>${chord.rootStep}</root-step>${alterXml(chord.rootAlter, "root-alter")}
         </root>
-        <kind text="${chord.symbol}">${chord.kind}</kind>${bass}
+        <kind text="${escapeXml(chord.symbol)}">${chord.kind}</kind>${degreesXml(chord.degrees)}${bass}
         <staff>${staff}</staff>
       </harmony>
 `;
+}
+
+function clefStaff(attrs: string): number {
+  return Number(attr(`<clef ${attrs}>`, "number") ?? "1");
+}
+
+function rewriteClef(clefXml: string, staff: number, sign: string, line: number): string {
+  const open = clefXml.match(/^<clef\b[^>]*>/)?.[0] ?? `<clef number="${staff}">`;
+  let nextOpen = open;
+  if (!/\bnumber="/.test(nextOpen)) {
+    nextOpen = nextOpen.replace(/<clef\b/, `<clef number="${staff}"`);
+  }
+  let body = clefXml.slice(open.length, clefXml.lastIndexOf("</clef>"));
+  if (/<sign>[\s\S]*?<\/sign>/.test(body)) {
+    body = body.replace(/<sign>[\s\S]*?<\/sign>/, `<sign>${sign}</sign>`);
+  } else {
+    body = `\n          <sign>${sign}</sign>${body}`;
+  }
+  if (/<line>[\s\S]*?<\/line>/.test(body)) {
+    body = body.replace(/<line>[\s\S]*?<\/line>/, `<line>${line}</line>`);
+  } else {
+    body = `${body}\n          <line>${line}</line>\n        `;
+  }
+  return `${nextOpen}${body}</clef>`;
 }
 
 export function applyClefChanges(
@@ -252,25 +311,35 @@ export function applyClefChanges(
     const partRe = new RegExp(
       `(<part id="${change.partId}">)([\\s\\S]*?)(</part>)`,
     );
+    if (!partRe.test(next)) {
+      throw new Error(`Clef change part ${change.partId} was not found`);
+    }
+    let written = 0;
     next = next.replace(partRe, (_all, open: string, body: string, close: string) => {
       const updated = body.replace(
         /<measure\b([^>]*)>([\s\S]*?)<\/measure>/g,
         (measureAll: string, attrs: string, measureBody: string) => {
           const number = attr(`<measure ${attrs}>`, "number");
           if (change.measure && number !== change.measure) return measureAll;
-          const clefRe = new RegExp(
-            `<clef number="${change.staff}">\\s*<sign>[^<]*</sign>\\s*<line>[^<]*</line>\\s*</clef>`,
-          );
-          if (!clefRe.test(measureBody)) return measureAll;
           const replaced = measureBody.replace(
-            clefRe,
-            `<clef number="${change.staff}">\n          <sign>${change.sign}</sign>\n          <line>${change.line}</line>\n        </clef>`,
+            /<clef\b([^>]*)>([\s\S]*?)<\/clef>/g,
+            (clefAll: string, clefAttrs: string) => {
+              if (clefStaff(clefAttrs ?? "") !== change.staff) return clefAll;
+              written += 1;
+              return rewriteClef(clefAll, change.staff, change.sign, change.line);
+            },
           );
           return `<measure${attrs}>${replaced}</measure>`;
         },
       );
       return `${open}${updated}${close}`;
     });
+    if (written === 0) {
+      throw new Error(
+        `Clef change for part ${change.partId} staff ${change.staff}` +
+          `${change.measure ? ` measure ${change.measure}` : ""} was not written`,
+      );
+    }
   }
   return next;
 }
