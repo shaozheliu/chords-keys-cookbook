@@ -19,13 +19,14 @@
 | [`app/`](./app/) | 公共 `app.js` / `app.css` |
 | [`data/`](./data/) | 四个 JSON 索引 |
 | [`materials/`](./materials/) | 节奏 YAML、维护说明（非线上 URL） |
-| [`assets/images/`](./assets/images/) | 节奏 / 手型 / 卡片 SVG |
+| [`assets/images/`](./assets/images/) | 节奏 / 手型 / 卡片 / 曲目 SVG |
 
 资源路径约定：
 
 - 卡片：`assets/images/cards/{slug}-{list|hero}.svg`
 - 手型：`assets/images/hands/by-tonic/{调}/{色彩}/shape-{id}.svg`
-- 节奏：`assets/images/rhythm/by-progression/{进行id}/…`
+- 节奏：`assets/images/rhythm/by-progression/{进行id}/rhythm.svg`
+- 曲目：`assets/images/songs/`
 
 ## 本地预览
 

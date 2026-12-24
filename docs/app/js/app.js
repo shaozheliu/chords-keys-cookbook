@@ -1,7 +1,7 @@
 /* ==========================================================================
    和弦 Keys Cookbook — 公共前端模块
    提供：数据加载、URL 参数、SVG 路径拼接、和弦符号与组成音、
-        导航栏 / 页脚 / 卡片 / 折叠面板等共享渲染能力。
+        导航栏 / 页脚 / 卡片等共享渲染能力。
    ========================================================================== */
 
 const DATA_BASE = '../data/';
@@ -22,12 +22,13 @@ function homeHref() {
   return isRootPage() ? './' : '../';
 }
 
-/** 模块导航：首页 / 和弦 / 练习 / 进行（对齐 Figma L0–L6） */
+/** 模块导航：首页 / 和弦 / 练习 / 进行 / 曲目 */
 const NAV_DEFS = [
   { id: 'home', label: '首页', path: null },
   { id: 'chords', label: '和弦', path: 'chords/' },
   { id: 'practice', label: '练习', path: 'practice/' },
   { id: 'progressions', label: '进行', path: 'progressions/' },
+  { id: 'songs', label: '曲目', path: 'songs/' },
 ];
 
 function navItems() {
@@ -139,7 +140,6 @@ const HAND_FOLDER_TO_KIND = {
   'sus4-chords': 'sus4',
   'add9-chords': 'add9',
   'maj6-chords': 'maj6',
-  'maj69-chords': 'maj69',
 };
 
 /**
@@ -170,7 +170,7 @@ function svgHandShapePath(folder, tonic, shapeId) {
 function chordSlug(chord, tonic, tonicSlugMap) {
   if (!chord || !tonic) return '';
   const tonicSlug = (tonicSlugMap || {})[tonic] || String(tonic).toLowerCase();
-  const sep = (chord.suffix === 'major' || chord.suffix === 'minor') ? '-' : '';
+  const sep = (chord.suffix === 'major' || chord.suffix === 'minor' || chord.suffix === '7sus4') ? '-' : '';
   return `${tonicSlug}${sep}${chord.suffix}`;
 }
 
@@ -353,22 +353,10 @@ function imgFallback(el, text) {
   if (el && el.parentElement) el.parentElement.replaceChild(box, el);
 }
 
-/** 折叠面板：点击 [data-acc-head] 切换所在 [data-acc-item] 的 open 状态 */
-function initAccordion(root) {
-  (root || document).querySelectorAll('[data-acc-head]').forEach(head => {
-    head.addEventListener('click', () => {
-      const item = head.closest('[data-acc-item]');
-      if (!item) return;
-      const open = item.classList.toggle('open');
-      head.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-}
-
 /* ---------- 进行 · Practice Kit（L4 / L6） ---------- */
 
-/** 进行列表页与练习页当前仅开放这些 id（占位，可后续在 JSON 扩展） */
-const DEFAULT_PROGRESSION_CATALOG_IDS = ['1645', '1564', '4536251', '17654325'];
+/** 进行列表页与练习页默认目录 */
+const DEFAULT_PROGRESSION_CATALOG_IDS = ['1645', '1564', '4536251', '17654325', '2516251'];
 
 function progressionCatalog(progData) {
   const ids = (progData && progData.featuredProgressionIds) || DEFAULT_PROGRESSION_CATALOG_IDS;
@@ -477,11 +465,6 @@ function comboForPracticeKey(combo, keyMajor, chordsData) {
   });
   const symbols = measures.map(m => m.displaySymbol);
   return { ...combo, measures, symbols };
-}
-
-function progressionRhythmSvg(prog, combo) {
-  if (!prog) return '';
-  return resolveProgressionRhythmSvg(prog, combo);
 }
 
 function renderKeySwitcherCompact(activeTonic, tonics) {

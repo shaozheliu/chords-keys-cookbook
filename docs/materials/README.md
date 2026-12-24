@@ -7,6 +7,5 @@
 | [`rhythm/`](./rhythm/) | 节奏型 X 谱：按和弦进行分的 YAML 与构建索引 |
 | [`hands/`](./hands/) | 手型说明与约定（图在 `assets/images/hands/`） |
 | [`cards/`](./cards/) | 和弦库卡片键盘图说明（图在 `assets/images/cards/`） |
-| [`theory/`](./theory/) | 理论文章储备（正文暂在 `../1-基础篇`～`../4-实战篇`） |
 
-维护顺序：改素材 → 跑 `scripts/` 或 rhythm skill 构建 → 更新 `data/*.json`（若路径或 id 变化）→ 本地 `python -m http.server --directory docs` 预览。
+维护顺序：改素材 → 跑 `scripts/` 构建 → 更新 `data/*.json`（若路径或 id 变化）→ 本地 `python -m http.server --directory docs` 预览。

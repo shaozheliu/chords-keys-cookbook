@@ -18,8 +18,6 @@ FROM_SCORE = (
     "2516251",
 )
 
-ALL_ORDER = ["exercise-1", *FROM_SCORE]
-
 
 def _run(script: str, *args: str) -> None:
     cmd = [PYTHON, str(SKILL_SCRIPTS / script), *args]
@@ -30,25 +28,22 @@ def main() -> None:
     if len(sys.argv) < 2:
         print(
             "Usage: build_rhythm_patterns.py <target|all>\n"
-            "Targets: " + ", ".join(ALL_ORDER),
+            "Targets: " + ", ".join(FROM_SCORE),
             file=sys.stderr,
         )
         sys.exit(1)
 
     arg = sys.argv[1].strip().lower()
     if arg == "all":
-        keys = ALL_ORDER
-    elif arg in ALL_ORDER:
+        keys = FROM_SCORE
+    elif arg in FROM_SCORE:
         keys = [arg]
     else:
         print(f"Unknown target: {arg}", file=sys.stderr)
         sys.exit(1)
 
     for key in keys:
-        if key == "exercise-1":
-            _run("gen_rhythm_patterns.py", "exercise-1")
-        else:
-            _run("gen_progression_from_score.py", key)
+        _run("gen_progression_from_score.py", key)
 
 
 if __name__ == "__main__":

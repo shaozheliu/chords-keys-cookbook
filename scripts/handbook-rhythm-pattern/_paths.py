@@ -12,9 +12,7 @@ def repo_root() -> Path:
             return candidate
         if (candidate / "docs" / "assets" / "images" / "rhythm").is_dir():
             return candidate
-        if (candidate / "docs" / "staff-scores").is_dir():
-            return candidate
-    raise RuntimeError("could not find repo root (docs/…/rhythm-patterns or staff-scores)")
+    raise RuntimeError("could not find repo root (docs/materials/rhythm)")
 
 
 def out_dir() -> Path:

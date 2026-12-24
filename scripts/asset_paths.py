@@ -25,7 +25,6 @@ HAND_IMAGE_FOLDER_TO_KIND: dict[str, str] = {
     "sus4-chords": "sus4",
     "add9-chords": "add9",
     "maj6-chords": "maj6",
-    "maj69-chords": "maj69",
 }
 
 

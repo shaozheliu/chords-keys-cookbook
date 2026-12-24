@@ -8,12 +8,6 @@
   "skillMirror": ".cursor/skills/handbook-rhythm-pattern/scripts",
   "buildCommand": "python scripts/handbook-rhythm-pattern/build_rhythm_patterns.py all",
   "examples": {
-    "exercise-1": {
-      "title": "练习1",
-      "out": "exercise-1/demo.svg",
-      "buildTarget": "exercise-1",
-      "source": "docs/materials/rhythm/by-progression/exercise-1/score.yaml"
-    },
     "2516251": {
       "title": "2516251",
       "out": "2516251/rhythm.svg",
@@ -46,11 +40,6 @@
     }
   },
   "buildTargets": {
-    "exercise-1": {
-      "label": "教材示例 · 练习1（2 小节）",
-      "scripts": ["build_rhythm_patterns.py exercise-1"],
-      "outs": ["exercise-1/demo.svg"]
-    },
     "1564": {
       "label": "1564 · 每和弦一小节（score.yaml）",
       "scripts": ["build_rhythm_patterns.py 1564"],

@@ -68,15 +68,6 @@
       `;
     }).join('');
 
-    const accompRows = song.accompaniment.map(item => `
-      <tr>
-        <td><strong>${escapeHtml(item.section)}</strong></td>
-        <td>${escapeHtml(item.texture)}</td>
-        <td>${escapeHtml(item.handShape)}</td>
-        <td>${escapeHtml(item.mood)}</td>
-      </tr>
-    `).join('');
-
     const sheetBlock = (song.chartSvg || song.leadSheetSvg) ? `
       <section class="panel">
         <h2 class="block-title">谱面</h2>
@@ -113,9 +104,9 @@
     `).join('');
 
     root.innerHTML = `
-      <p class="crumb">曲目</p>
+      <p class="crumb"><a href="../">首页</a> / 曲目</p>
       <h1>经典曲目拆解</h1>
-      <p class="lead">把一首歌拆成和弦进行分析、段落织体、伴奏手法和练习要点四层，照着练就能完整弹下来。</p>
+      <p class="lead">把一首歌拆成和弦进行分析、段落织体和练习要点，照着练就能完整弹下来。</p>
 
       <div class="card-grid wide" style="margin-bottom:40px">${cards}</div>
 
@@ -151,18 +142,6 @@
           <section>
             <h2 class="block-title">段落拆解</h2>
             ${breakdownBlocks}
-          </section>
-
-          <section>
-            <h2 class="block-title">伴奏手法</h2>
-            <div class="table-wrap">
-              <table class="table">
-                <thead>
-                  <tr><th>段落</th><th>织体</th><th>手型</th><th>情绪</th></tr>
-                </thead>
-                <tbody>${accompRows}</tbody>
-              </table>
-            </div>
           </section>
 
           ${sheetBlock}
