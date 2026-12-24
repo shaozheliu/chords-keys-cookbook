@@ -29,6 +29,7 @@
   let practiceIndex = 0;
   let practiceMode = 'chord';
   let progressionId = progressions[0] ? progressions[0].id : '1645';
+  let texturePatternId = 'T2';
   let drillTonic = 'C';
 
   const CIRCLE_MAJOR = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'Db', 'Ab', 'Eb', 'Bb', 'F'];
@@ -179,16 +180,10 @@
       return renderWorkspaceShell('<p class="note">进行练习数据待补充。</p>', dayTonics);
     }
     const combo = featuredCombo(prog);
-    const progChips = progressions.map(p => `
-      <button type="button" class="${p.id === progressionId ? 'active' : ''}" data-progression-id="${escapeHtml(p.id)}">
-        ${escapeHtml(p.code)}
-      </button>
-    `).join('');
-
     const body = `
       <p class="note" style="margin:0 0 8px">侧重点：和弦怎么接。全程用四分柱式，先求走完不停。</p>
       <p class="note practice-pass">过关：一条进行能连贯走两遍，换和弦时右手尽量少移动。</p>
-      <div class="practice-filters">${progChips}</div>
+      ${renderFilterPanel('进行', renderProgressionChips())}
       ${renderPracticeKit(prog, combo, chordsData, {
         tonicLabel: `${drillTonic} 大调`,
         practiceKey: drillTonic,
@@ -221,6 +216,40 @@
     return renderWorkspaceShell(body, dayTonics);
   }
 
+  function renderProgressionChips() {
+    return progressions.map(p => `
+      <button type="button" class="${p.id === progressionId ? 'active' : ''}" data-progression-id="${escapeHtml(p.id)}">
+        ${escapeHtml(p.code)}
+      </button>
+    `).join('');
+  }
+
+  function renderFilterPanel(label, chipsHtml) {
+    return `
+      <div class="practice-filter-panel">
+        <div class="practice-filter-row">
+          <span class="practice-filter-label">${escapeHtml(label)}</span>
+          <div class="practice-filters">${chipsHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function recommendedPatternIds(progId) {
+    return new Set(
+      (textureData.scores || [])
+        .filter(s => s.scope === 'progression' && s.progressionId === progId)
+        .map(s => s.patternId)
+    );
+  }
+
+  function resolveTextureScore(progId, patternId) {
+    const scores = textureData.scores || [];
+    return scores.find(s => s.scope === 'progression' && s.progressionId === progId && s.patternId === patternId)
+      || scores.find(s => s.scope === 'universal' && s.patternId === patternId)
+      || null;
+  }
+
   function renderTextureCard(score) {
     const pattern = (textureData.patterns || []).find(p => p.id === score.patternId);
     const name = pattern ? pattern.name : score.patternId;
@@ -248,24 +277,34 @@
       return renderWorkspaceShell('<p class="note">织体数据加载失败。</p>', dayTonics);
     }
     const prog = progressions.find(p => p.id === progressionId) || progressions[0];
-    const progChips = progressions.map(p => `
-      <button type="button" class="${p.id === progressionId ? 'active' : ''}" data-progression-id="${escapeHtml(p.id)}">
-        ${escapeHtml(p.code)}
+    const patterns = textureData.patterns || [];
+    if (!patterns.some(p => p.id === texturePatternId)) {
+      texturePatternId = patterns[0] ? patterns[0].id : 'T2';
+    }
+    const recommended = recommendedPatternIds(prog && prog.id);
+    const textureChips = patterns.map(p => `
+      <button type="button" class="${p.id === texturePatternId ? 'active' : ''}${recommended.has(p.id) ? ' is-recommended' : ''}" data-texture-pattern="${escapeHtml(p.id)}">
+        ${escapeHtml(p.id)} ${escapeHtml(p.name)}
       </button>
     `).join('');
-    const recommended = (textureData.scores || []).filter(s =>
-      s.scope === 'progression' && s.progressionId === (prog && prog.id)
-    );
-    const universals = (textureData.scores || []).filter(s => s.scope === 'universal');
+    const score = resolveTextureScore(prog && prog.id, texturePatternId);
+    const usingUniversal = score && score.scope === 'universal' && prog && prog.id !== '1645';
     const body = `
       <p class="note" style="margin:0 0 8px">${escapeHtml(textureData.focus || '')} ${escapeHtml(textureData.order || '')}</p>
       <p class="note practice-pass">过关：${escapeHtml(textureData.pass || '')}</p>
-      <div class="practice-filters">${progChips}</div>
-      <h2 class="texture-heading">${escapeHtml(prog ? prog.code : '')} 推荐织体</h2>
-      <div class="texture-list">${recommended.map(renderTextureCard).join('')}</div>
-      <h2 class="texture-heading">八种通用结构</h2>
-      <p class="note">谱先按 C 大调写好，其他调只平移手型。都写在 1645 上，方便对照同一种进行、不同弹法。</p>
-      <div class="texture-list">${universals.map(renderTextureCard).join('')}</div>
+      <div class="practice-filter-panel">
+        <div class="practice-filter-row">
+          <span class="practice-filter-label">进行</span>
+          <div class="practice-filters">${renderProgressionChips()}</div>
+        </div>
+        <div class="practice-filter-row">
+          <span class="practice-filter-label">织体</span>
+          <div class="practice-filters">${textureChips}</div>
+        </div>
+      </div>
+      <p class="texture-current">${escapeHtml(prog ? prog.code : '')} · ${escapeHtml(texturePatternId)} ${escapeHtml((patterns.find(p => p.id === texturePatternId) || {}).name || '')}${recommended.has(texturePatternId) ? ' · 本进行推荐' : ''}</p>
+      ${usingUniversal ? '<p class="note">这条进行还没有单独谱，先用通用结构对照。谱写在 C 大调 1645 上，换进行时左右手跟着和弦走。</p>' : ''}
+      <div class="texture-list">${score ? renderTextureCard(score) : '<p class="note">这条织体的谱待补充。</p>'}</div>
     `;
     return renderWorkspaceShell(body, dayTonics);
   }
@@ -339,6 +378,13 @@
     root.querySelectorAll('[data-progression-id]').forEach(btn => {
       btn.addEventListener('click', () => {
         progressionId = btn.dataset.progressionId;
+        refresh();
+      });
+    });
+
+    root.querySelectorAll('[data-texture-pattern]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        texturePatternId = btn.dataset.texturePattern;
         refresh();
       });
     });

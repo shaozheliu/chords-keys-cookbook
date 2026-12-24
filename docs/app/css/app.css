@@ -910,11 +910,41 @@ h1 {
   color: #fff;
 }
 
+.practice-filter-panel {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: #fafafa;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.practice-filter-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.practice-filter-label {
+  padding-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .practice-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.texture-current {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .practice-filters button {
@@ -933,6 +963,11 @@ h1 {
   background: var(--ink);
   border-color: var(--ink);
   color: #fff;
+}
+
+.practice-filters button.is-recommended:not(.active) {
+  border-color: #86efac;
+  background: #f0fdf4;
 }
 
 .practice-pass {
@@ -1001,6 +1036,15 @@ h1 {
 }
 
 @media (max-width: 720px) {
+  .practice-filter-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .practice-filter-label {
+    padding-top: 0;
+  }
+
   .texture-score {
     width: 680px;
     max-width: none;
