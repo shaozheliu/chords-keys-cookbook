@@ -7,6 +7,10 @@ Also writes the page index docs/data/textures.json (no raw pitches).
 from __future__ import annotations
 
 import json
+import re
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 
 from music21 import bar, chord, clef, harmony, instrument, key, layout, metadata, meter, note, stream, tempo
@@ -164,6 +168,7 @@ def page_index(catalog):
             "role": item["role"],
             "title": item["title"],
             "file": f"assets/scores/textures/{item['file']}",
+            "image": f"assets/scores/textures/{Path(item['file']).stem}.svg",
             "note": item["note"],
             "feel": pattern["feel"],
             "left": pattern["left"],
@@ -178,9 +183,44 @@ def page_index(catalog):
     }
 
 
+def find_musescore():
+    candidates = [
+        shutil.which("mscore"),
+        shutil.which("musescore"),
+        "/Applications/MuseScore 4.app/Contents/MacOS/mscore",
+    ]
+    for candidate in candidates:
+        if candidate and Path(candidate).exists():
+            return candidate
+    return None
+
+
+def render_preview(musicxml_path: Path, mscore: str) -> Path:
+    xml = musicxml_path.read_text(encoding="utf-8")
+    xml = re.sub(r"<work-title>.*?</work-title>", "<work-title></work-title>", xml)
+    xml = re.sub(r"<movement-title>.*?</movement-title>", "<movement-title></movement-title>", xml)
+    xml = re.sub(r'<creator type="composer">.*?</creator>', "", xml)
+    svg_path = musicxml_path.with_suffix(".svg")
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_xml = Path(tmp) / musicxml_path.name
+        tmp_xml.write_text(xml, encoding="utf-8")
+        export_base = Path(tmp) / musicxml_path.stem
+        subprocess.run(
+            [mscore, "-T", "8", "-o", str(export_base.with_suffix(".svg")), str(tmp_xml)],
+            check=True,
+            capture_output=True,
+        )
+        exported = Path(tmp) / f"{musicxml_path.stem}-1.svg"
+        if not exported.exists():
+            exported = export_base.with_suffix(".svg")
+        shutil.copyfile(exported, svg_path)
+    return svg_path
+
+
 def main():
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    mscore = find_musescore()
     for item in catalog["scores"]:
         score = build_score(item)
         path = OUT_DIR / item["file"]
@@ -192,6 +232,11 @@ def main():
         )
         path.write_text(xml, encoding="utf-8")
         print(path.relative_to(ROOT))
+        if mscore:
+            preview = render_preview(path, mscore)
+            print(preview.relative_to(ROOT))
+    if not mscore:
+        print("MuseScore not found; skipped SVG previews")
     PAGE.write_text(json.dumps(page_index(catalog), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(PAGE.relative_to(ROOT))
 

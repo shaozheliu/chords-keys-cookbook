@@ -945,14 +945,14 @@ h1 {
 }
 
 .texture-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 12px;
-  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-bottom: 28px;
 }
 
 .texture-card {
-  padding: 14px 16px;
+  padding: 16px 18px 14px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -960,36 +960,51 @@ h1 {
 
 .texture-card-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
 }
 
 .texture-card-title {
-  margin: 8px 0 4px;
-  font-weight: 600;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
 }
 
-.texture-hands {
-  display: grid;
-  gap: 6px;
-  margin: 10px 0;
+.texture-hands-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 10px 0 12px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-.texture-hands div {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 8px;
-}
-
-.texture-hands dt {
-  margin: 0;
+.texture-hands-line span {
   color: var(--muted);
   font-weight: 700;
 }
 
-.texture-hands dd {
-  margin: 0;
+.texture-score-wrap {
+  overflow-x: auto;
+  margin: 0 0 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.texture-score {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+@media (max-width: 720px) {
+  .texture-score {
+    width: 680px;
+    max-width: none;
+  }
 }
 
 .chord-practice-panel {

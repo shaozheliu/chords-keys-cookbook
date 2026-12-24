@@ -22,21 +22,21 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P8db7e1961e49e6cfd55ee11905c3de18">
+    <score-part id="P7ffab777c0a240005d6c188e2eb23506">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I4c92072bea1d9db2fad27ec2edbcba3d">
+      <score-instrument id="Iec6402e1a3cabc9e78fade642a6d6aeb">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I4c92072bea1d9db2fad27ec2edbcba3d">
+      <midi-instrument id="Iec6402e1a3cabc9e78fade642a6d6aeb">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P8db7e1961e49e6cfd55ee11905c3de18">
+  <part id="P7ffab777c0a240005d6c188e2eb23506">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>

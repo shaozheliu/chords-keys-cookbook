@@ -224,19 +224,21 @@
   function renderTextureCard(score) {
     const pattern = (textureData.patterns || []).find(p => p.id === score.patternId);
     const name = pattern ? pattern.name : score.patternId;
+    const image = score.image
+      ? `<div class="texture-score-wrap"><img class="texture-score" src="../${escapeHtml(score.image)}" alt="${escapeHtml(score.title)}" loading="lazy"></div>`
+      : '';
     return `
       <article class="texture-card">
         <div class="texture-card-head">
-          <strong>${escapeHtml(score.role)} · ${escapeHtml(name)}</strong>
-          <a class="chip" href="../${escapeHtml(score.file)}">打开谱</a>
+          <div>
+            <strong>${escapeHtml(score.role)} · ${escapeHtml(name)}</strong>
+            <p class="texture-card-title">${escapeHtml(score.title)}</p>
+          </div>
+          <a class="chip" href="../${escapeHtml(score.file)}">下载谱</a>
         </div>
-        <p class="texture-card-title">${escapeHtml(score.title)}</p>
-        <p class="note">${escapeHtml(score.note || '')}</p>
-        <dl class="texture-hands">
-          <div><dt>左</dt><dd>${escapeHtml(score.left || '')}</dd></div>
-          <div><dt>右</dt><dd>${escapeHtml(score.right || '')}</dd></div>
-        </dl>
-        <p class="note">${escapeHtml(score.feel || '')}</p>
+        <p class="texture-hands-line"><span>左</span>${escapeHtml(score.left || '')}<span>右</span>${escapeHtml(score.right || '')}</p>
+        ${image}
+        <p class="note">${escapeHtml(score.note || score.feel || '')}</p>
       </article>
     `;
   }
@@ -262,7 +264,7 @@
       <h2 class="texture-heading">${escapeHtml(prog ? prog.code : '')} 推荐织体</h2>
       <div class="texture-list">${recommended.map(renderTextureCard).join('')}</div>
       <h2 class="texture-heading">八种通用结构</h2>
-      <p class="note">谱先按 C 大调写好，其他调只平移手型。都写在 1645 上，方便对照同一种进行、不同弹法。用 MuseScore 打开。</p>
+      <p class="note">谱先按 C 大调写好，其他调只平移手型。都写在 1645 上，方便对照同一种进行、不同弹法。</p>
       <div class="texture-list">${universals.map(renderTextureCard).join('')}</div>
     `;
     return renderWorkspaceShell(body, dayTonics);

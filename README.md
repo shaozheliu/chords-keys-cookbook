@@ -45,7 +45,7 @@ chords-keys-handbook/
     ├── data/                         # chords / practice / progressions / songs / textures
     ├── materials/rhythm/             # 节奏 YAML、拍型表、index.json
     ├── materials/textures/           # 织体源稿 catalog.json
-    ├── assets/scores/textures/       # 织体 MusicXML
+    ├── assets/scores/textures/       # 织体 MusicXML 与裁切后的谱面 SVG
     └── assets/images/
         ├── rhythm/by-progression/{id}/rhythm.svg
         ├── hands/by-tonic/{调}/{色彩}/shape-{n}.svg
