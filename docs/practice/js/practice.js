@@ -30,6 +30,7 @@
   let practiceMode = 'chord';
   let progressionId = progressions[0] ? progressions[0].id : '1645';
   let texturePatternId = 'T2';
+  let textureLayer = 'basic';
   let drillTonic = 'C';
 
   const CIRCLE_MAJOR = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'Db', 'Ab', 'Eb', 'Bb', 'F'];
@@ -235,19 +236,38 @@
     `;
   }
 
+  function scoreLayer(score) {
+    return score.layer || 'basic';
+  }
+
   function recommendedPatternIds(progId) {
     return new Set(
       (textureData.scores || [])
-        .filter(s => s.scope === 'progression' && s.progressionId === progId)
+        .filter(s => scoreLayer(s) === 'basic' && s.scope === 'progression' && s.progressionId === progId)
         .map(s => s.patternId)
     );
   }
 
-  function resolveTextureScore(progId, patternId) {
-    const scores = textureData.scores || [];
+  function resolveTextureScore(progId, patternId, layer) {
+    const scores = (textureData.scores || []).filter(s => scoreLayer(s) === layer);
+    if (layer === 'ornament') {
+      return scores.find(s => s.patternId === patternId && s.progressionId === '1645') || null;
+    }
     return scores.find(s => s.scope === 'progression' && s.progressionId === progId && s.patternId === patternId)
       || scores.find(s => s.scope === 'universal' && s.patternId === patternId)
       || null;
+  }
+
+  function renderOrnamentWhy(why) {
+    if (!why) return '';
+    return `
+      <dl class="texture-why">
+        <div><dt>基础在做什么</dt><dd>${escapeHtml(why.basic || '')}</dd></div>
+        <div><dt>为什么要加这朵花</dt><dd>${escapeHtml(why.why || '')}</dd></div>
+        <div><dt>乐理依据</dt><dd>${escapeHtml(why.theory || '')}</dd></div>
+        <div><dt>练习时听什么</dt><dd>${escapeHtml(why.listen || '')}</dd></div>
+      </dl>
+    `;
   }
 
   function renderTextureCard(score) {
@@ -265,6 +285,7 @@
           </div>
           <a class="chip" href="../${escapeHtml(score.file)}">下载谱</a>
         </div>
+        ${renderOrnamentWhy(score.why)}
         <p class="texture-hands-line"><span>左</span>${escapeHtml(score.left || '')}<span>右</span>${escapeHtml(score.right || '')}</p>
         ${image}
         <p class="note">${escapeHtml(score.note || score.feel || '')}</p>
@@ -287,8 +308,16 @@
         ${escapeHtml(p.id)} ${escapeHtml(p.name)}
       </button>
     `).join('');
-    const score = resolveTextureScore(prog && prog.id, texturePatternId);
-    const usingUniversal = score && score.scope === 'universal' && prog && prog.id !== '1645';
+    const score = resolveTextureScore(prog && prog.id, texturePatternId, textureLayer);
+    const usingUniversal = textureLayer === 'basic' && score && score.scope === 'universal' && prog && prog.id !== '1645';
+    const ornamentMissing = textureLayer === 'ornament' && !score;
+    const ornamentOnOtherProg = textureLayer === 'ornament' && score && prog && prog.id !== '1645';
+    const layerChips = [
+      ['basic', '基础'],
+      ['ornament', '加花'],
+    ].map(([id, label]) => `
+      <button type="button" class="${textureLayer === id ? 'active' : ''}" data-texture-layer="${id}">${label}</button>
+    `).join('');
     const body = `
       <p class="note" style="margin:0 0 8px">${escapeHtml(textureData.focus || '')} ${escapeHtml(textureData.order || '')}</p>
       <p class="note practice-pass">过关：${escapeHtml(textureData.pass || '')}</p>
@@ -301,10 +330,16 @@
           <span class="practice-filter-label">织体</span>
           <div class="practice-filters">${textureChips}</div>
         </div>
+        <div class="practice-filter-row">
+          <span class="practice-filter-label">层次</span>
+          <div class="practice-filters">${layerChips}</div>
+        </div>
       </div>
-      <p class="texture-current">${escapeHtml(prog ? prog.code : '')} · ${escapeHtml(texturePatternId)} ${escapeHtml((patterns.find(p => p.id === texturePatternId) || {}).name || '')}${recommended.has(texturePatternId) ? ' · 本进行推荐' : ''}</p>
+      <p class="texture-current">${escapeHtml(prog ? prog.code : '')} · ${escapeHtml(texturePatternId)} ${escapeHtml((patterns.find(p => p.id === texturePatternId) || {}).name || '')} · ${textureLayer === 'ornament' ? '加花' : '基础'}${textureLayer === 'basic' && recommended.has(texturePatternId) ? ' · 本进行推荐' : ''}</p>
       ${usingUniversal ? '<p class="note">这条进行还没有单独谱，先用通用结构对照。谱写在 C 大调 1645 上，换进行时左右手跟着和弦走。</p>' : ''}
-      <div class="texture-list">${score ? renderTextureCard(score) : '<p class="note">这条织体的谱待补充。</p>'}</div>
+      ${ornamentOnOtherProg ? '<p class="note">第一批加花先写在 C 大调 1645 上。先对照这张谱，听清加花怎么叠在基础织体上。</p>' : ''}
+      ${ornamentMissing ? '<p class="note">这种织体的加花待补充。先练基础谱。</p>' : ''}
+      <div class="texture-list">${score ? renderTextureCard(score) : (ornamentMissing ? '' : '<p class="note">这条织体的谱待补充。</p>')}</div>
     `;
     return renderWorkspaceShell(body, dayTonics);
   }
@@ -385,6 +420,13 @@
     root.querySelectorAll('[data-texture-pattern]').forEach(btn => {
       btn.addEventListener('click', () => {
         texturePatternId = btn.dataset.texturePattern;
+        refresh();
+      });
+    });
+
+    root.querySelectorAll('[data-texture-layer]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        textureLayer = btn.dataset.textureLayer;
         refresh();
       });
     });

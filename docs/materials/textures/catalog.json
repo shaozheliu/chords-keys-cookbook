@@ -65,6 +65,7 @@
   "scores": [
     {
       "id": "universal-T1",
+      "layer": "basic",
       "scope": "universal",
       "progressionId": "1645",
       "patternId": "T1",
@@ -82,6 +83,7 @@
     },
     {
       "id": "universal-T2",
+      "layer": "basic",
       "scope": "universal",
       "progressionId": "1645",
       "patternId": "T2",
@@ -99,6 +101,7 @@
     },
     {
       "id": "universal-T3",
+      "layer": "basic",
       "scope": "universal",
       "progressionId": "1645",
       "patternId": "T3",
@@ -116,6 +119,7 @@
     },
     {
       "id": "universal-T4",
+      "layer": "basic",
       "scope": "universal",
       "progressionId": "1645",
       "patternId": "T4",
@@ -133,6 +137,7 @@
     },
     {
       "id": "universal-T5",
+      "layer": "basic",
       "scope": "universal",
       "progressionId": "1645",
       "patternId": "T5",
@@ -150,6 +155,7 @@
     },
     {
       "id": "universal-T6",
+      "layer": "basic",
       "scope": "universal",
       "progressionId": "1645",
       "patternId": "T6",
@@ -167,6 +173,7 @@
     },
     {
       "id": "universal-T7",
+      "layer": "basic",
       "scope": "universal",
       "progressionId": "1645",
       "patternId": "T7",
@@ -184,6 +191,7 @@
     },
     {
       "id": "universal-T8",
+      "layer": "basic",
       "scope": "universal",
       "progressionId": "1645",
       "patternId": "T8",
@@ -201,6 +209,7 @@
     },
     {
       "id": "1645-steady",
+      "layer": "basic",
       "scope": "progression",
       "progressionId": "1645",
       "patternId": "T2",
@@ -218,6 +227,7 @@
     },
     {
       "id": "1645-flow",
+      "layer": "basic",
       "scope": "progression",
       "progressionId": "1645",
       "patternId": "T4",
@@ -235,6 +245,7 @@
     },
     {
       "id": "1645-drive",
+      "layer": "basic",
       "scope": "progression",
       "progressionId": "1645",
       "patternId": "T3",
@@ -252,6 +263,7 @@
     },
     {
       "id": "1564-steady",
+      "layer": "basic",
       "scope": "progression",
       "progressionId": "1564",
       "patternId": "T6",
@@ -269,6 +281,7 @@
     },
     {
       "id": "1564-drive",
+      "layer": "basic",
       "scope": "progression",
       "progressionId": "1564",
       "patternId": "T3",
@@ -286,6 +299,7 @@
     },
     {
       "id": "4536251-mixed",
+      "layer": "basic",
       "scope": "progression",
       "progressionId": "4536251",
       "patternId": "T5",
@@ -306,6 +320,7 @@
     },
     {
       "id": "17654325-walk-block",
+      "layer": "basic",
       "scope": "progression",
       "progressionId": "17654325",
       "patternId": "T2",
@@ -327,6 +342,7 @@
     },
     {
       "id": "17654325-walk-broken",
+      "layer": "basic",
       "scope": "progression",
       "progressionId": "17654325",
       "patternId": "T4",
@@ -348,6 +364,7 @@
     },
     {
       "id": "17654325-open",
+      "layer": "basic",
       "scope": "progression",
       "progressionId": "17654325",
       "patternId": "T8",
@@ -369,6 +386,7 @@
     },
     {
       "id": "2516251-turnaround",
+      "layer": "basic",
       "scope": "progression",
       "progressionId": "2516251",
       "patternId": "T6",
@@ -391,6 +409,1425 @@
           { "symbol": "G7sus4", "beats": 2, "kind": "half2", "lh": ["G2"], "rh": ["G3", "C4", "D4", "G4"] }
         ],
         [{ "symbol": "Cmaj7", "beats": 4, "kind": "whole", "lh": ["C3"], "rh": ["G4", "B4", "E5"] }]
+      ]
+    },
+    {
+      "id": "1645-T2-ornament",
+      "scope": "progression",
+      "layer": "ornament",
+      "progressionId": "1645",
+      "patternId": "T2",
+      "role": "加花",
+      "title": "1645 四分柱式 · 声部连接",
+      "subtitle": "C大调 1645 / 共同音不动，其余音级进",
+      "file": "1645-T2-ornament.musicxml",
+      "note": "节奏仍是四分柱式，只改换和弦时右手怎么走。",
+      "left": "与基础 T2 相同：C 只弹根音；Am7、F、G7 用手册左手。",
+      "right": "Cmaj7 G–B–E；Am7 G–C–E；F A–C–F；G7 G–B–F。每拍仍按一次。",
+      "why": {
+        "basic": "左右手每拍一起按，节奏清楚。基础谱换和弦时右手整块换手型，听起来像四个分开的和弦。",
+        "why": "加花不改四分节奏，只让换和弦时共同音留在原位，其余音就近走到下一个和弦音。",
+        "theory": "共同音保留，其余声部级进。这是通行的声部连接，也和手册「换和弦时右手尽量少移动」一致。这里没有和弦外音。",
+        "listen": "听换和弦那一下：右手是滑过去，还是整块跳过去。"
+      },
+      "measures": [
+        [
+          {
+            "symbol": "Cmaj7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 4,
+                "pitches": [
+                  "C3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "E5"
+                ]
+              },
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "E5"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "E5"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "E5"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "Am7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 4,
+                "pitches": [
+                  "A2",
+                  "E3",
+                  "A3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "C5",
+                  "E5"
+                ]
+              },
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "C5",
+                  "E5"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "C5",
+                  "E5"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "C5",
+                  "E5"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "F",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 4,
+                "pitches": [
+                  "F2",
+                  "C3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0,
+                "dur": 1,
+                "pitches": [
+                  "A4",
+                  "C5",
+                  "F5"
+                ]
+              },
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "A4",
+                  "C5",
+                  "F5"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 1,
+                "pitches": [
+                  "A4",
+                  "C5",
+                  "F5"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "A4",
+                  "C5",
+                  "F5"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "G7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 4,
+                "pitches": [
+                  "G2",
+                  "D3",
+                  "F3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "F5"
+                ]
+              },
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "F5"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "F5"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "F5"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "1645-T4-ornament",
+      "scope": "progression",
+      "layer": "ornament",
+      "progressionId": "1645",
+      "patternId": "T4",
+      "role": "加花",
+      "title": "1645 上行分解 · 小节末经过音",
+      "subtitle": "C大调 1645 / 第 4 拍后半用经过音接到下一和弦",
+      "file": "1645-T4-ornament.musicxml",
+      "note": "前七个八分仍是和弦音，最后一个八分是经过音。",
+      "left": "左手保持本和弦低音，与基础 T4 相同。",
+      "right": "八分分解。每小节最后一个八分：C→Am 用 D，Am→F 用 B，F→G7 用 E，G7→C 用 A。",
+      "why": {
+        "basic": "右手八分分解从低到高再回来，已经在流动。基础谱每小节重新起一遍，小节线处容易断开。",
+        "why": "在每小节最后一个弱拍八分，用一个经过音把本和弦送到下一和弦最近的音。",
+        "theory": "经过音夹在两个和弦音之间，同向级进，放在弱拍。D、B、E、A 都不是前后两个和弦的共同装饰音乱加，而是分别连接 E→C、C→A、F→D、B→G。",
+        "listen": "听第 4 拍后半：这个音是不是把这一小节送到下一小节，而不是停在本和弦里。"
+      },
+      "measures": [
+        [
+          {
+            "symbol": "Cmaj7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 4,
+                "pitches": [
+                  "C3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0.0,
+                "dur": 0.5,
+                "pitches": [
+                  "G4"
+                ]
+              },
+              {
+                "offset": 0.5,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              },
+              {
+                "offset": 1.0,
+                "dur": 0.5,
+                "pitches": [
+                  "E5"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              },
+              {
+                "offset": 2.0,
+                "dur": 0.5,
+                "pitches": [
+                  "G4"
+                ]
+              },
+              {
+                "offset": 2.5,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              },
+              {
+                "offset": 3.0,
+                "dur": 0.5,
+                "pitches": [
+                  "E5"
+                ]
+              },
+              {
+                "offset": 3.5,
+                "dur": 0.5,
+                "pitches": [
+                  "D5"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "Am7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 4,
+                "pitches": [
+                  "A2",
+                  "E3",
+                  "A3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0.0,
+                "dur": 0.5,
+                "pitches": [
+                  "C5"
+                ]
+              },
+              {
+                "offset": 0.5,
+                "dur": 0.5,
+                "pitches": [
+                  "E5"
+                ]
+              },
+              {
+                "offset": 1.0,
+                "dur": 0.5,
+                "pitches": [
+                  "G5"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "dur": 0.5,
+                "pitches": [
+                  "C5"
+                ]
+              },
+              {
+                "offset": 2.0,
+                "dur": 0.5,
+                "pitches": [
+                  "C5"
+                ]
+              },
+              {
+                "offset": 2.5,
+                "dur": 0.5,
+                "pitches": [
+                  "E5"
+                ]
+              },
+              {
+                "offset": 3.0,
+                "dur": 0.5,
+                "pitches": [
+                  "C5"
+                ]
+              },
+              {
+                "offset": 3.5,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "F",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 4,
+                "pitches": [
+                  "F2",
+                  "C3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0.0,
+                "dur": 0.5,
+                "pitches": [
+                  "A4"
+                ]
+              },
+              {
+                "offset": 0.5,
+                "dur": 0.5,
+                "pitches": [
+                  "C5"
+                ]
+              },
+              {
+                "offset": 1.0,
+                "dur": 0.5,
+                "pitches": [
+                  "F5"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "dur": 0.5,
+                "pitches": [
+                  "C5"
+                ]
+              },
+              {
+                "offset": 2.0,
+                "dur": 0.5,
+                "pitches": [
+                  "A4"
+                ]
+              },
+              {
+                "offset": 2.5,
+                "dur": 0.5,
+                "pitches": [
+                  "C5"
+                ]
+              },
+              {
+                "offset": 3.0,
+                "dur": 0.5,
+                "pitches": [
+                  "F5"
+                ]
+              },
+              {
+                "offset": 3.5,
+                "dur": 0.5,
+                "pitches": [
+                  "E5"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "G7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 4,
+                "pitches": [
+                  "G2",
+                  "D3",
+                  "F3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0.0,
+                "dur": 0.5,
+                "pitches": [
+                  "D5"
+                ]
+              },
+              {
+                "offset": 0.5,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              },
+              {
+                "offset": 1.0,
+                "dur": 0.5,
+                "pitches": [
+                  "G4"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              },
+              {
+                "offset": 2.0,
+                "dur": 0.5,
+                "pitches": [
+                  "D5"
+                ]
+              },
+              {
+                "offset": 2.5,
+                "dur": 0.5,
+                "pitches": [
+                  "F5"
+                ]
+              },
+              {
+                "offset": 3.0,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              },
+              {
+                "offset": 3.5,
+                "dur": 0.5,
+                "pitches": [
+                  "A4"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "1645-T5-ornament",
+      "scope": "progression",
+      "layer": "ornament",
+      "progressionId": "1645",
+      "patternId": "T5",
+      "role": "加花",
+      "title": "1645 流行琶音 · 加九",
+      "subtitle": "C大调 1645 / 琶音骨架不变，其中一个音换成大九度",
+      "file": "1645-T5-ornament.musicxml",
+      "note": "波浪还在。九音从旁边的和弦音级进进入，再级进离开。",
+      "left": "左手保持本和弦低音，与基础 T5 相同。",
+      "right": "仍按八分琶音走。Cmaj7 用 D 代替低音位置的 G；Am7 用 B 代替 E；F 用 G 代替 C；G7 用 A 代替 B。",
+      "why": {
+        "basic": "右手高–低–中–低，已经有波浪，但四个音都是和弦音，色彩比较固定。",
+        "why": "琶音节奏和起伏不变，只把其中一个和弦音换成该和弦的大九度，让颜色柔一点。",
+        "theory": "大九度是和弦允许的色彩音。手册已有 add9。属七只用大九度 A，不用变化九音。九音都放在能从前后音级进到达的位置：C 的 D 夹在 E 与 B 之间，Am 的 B 夹在 C 与 C 之间，F 的 G 夹在 A 与 A 之间，G7 的 A 夹在 G 与 G 之间。",
+        "listen": "听波浪还在不在，以及多出来的那一层颜色有没有改变和弦本身。"
+      },
+      "measures": [
+        [
+          {
+            "symbol": "Cmaj7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 4,
+                "pitches": [
+                  "C3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0.0,
+                "dur": 0.5,
+                "pitches": [
+                  "E5"
+                ]
+              },
+              {
+                "offset": 0.5,
+                "dur": 0.5,
+                "pitches": [
+                  "D5"
+                ]
+              },
+              {
+                "offset": 1.0,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "dur": 0.5,
+                "pitches": [
+                  "D5"
+                ]
+              },
+              {
+                "offset": 2.0,
+                "dur": 0.5,
+                "pitches": [
+                  "E5"
+                ]
+              },
+              {
+                "offset": 2.5,
+                "dur": 0.5,
+                "pitches": [
+                  "D5"
+                ]
+              },
+              {
+                "offset": 3.0,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              },
+              {
+                "offset": 3.5,
+                "dur": 0.5,
+                "pitches": [
+                  "D5"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "Am7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 4,
+                "pitches": [
+                  "A2",
+                  "E3",
+                  "A3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0.0,
+                "dur": 0.5,
+                "pitches": [
+                  "C5"
+                ]
+              },
+              {
+                "offset": 0.5,
+                "dur": 0.5,
+                "pitches": [
+                  "C4"
+                ]
+              },
+              {
+                "offset": 1.0,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "dur": 0.5,
+                "pitches": [
+                  "C4"
+                ]
+              },
+              {
+                "offset": 2.0,
+                "dur": 0.5,
+                "pitches": [
+                  "C5"
+                ]
+              },
+              {
+                "offset": 2.5,
+                "dur": 0.5,
+                "pitches": [
+                  "C4"
+                ]
+              },
+              {
+                "offset": 3.0,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              },
+              {
+                "offset": 3.5,
+                "dur": 0.5,
+                "pitches": [
+                  "C4"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "F",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 4,
+                "pitches": [
+                  "F2",
+                  "C3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0.0,
+                "dur": 0.5,
+                "pitches": [
+                  "F5"
+                ]
+              },
+              {
+                "offset": 0.5,
+                "dur": 0.5,
+                "pitches": [
+                  "A4"
+                ]
+              },
+              {
+                "offset": 1.0,
+                "dur": 0.5,
+                "pitches": [
+                  "G4"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "dur": 0.5,
+                "pitches": [
+                  "A4"
+                ]
+              },
+              {
+                "offset": 2.0,
+                "dur": 0.5,
+                "pitches": [
+                  "F5"
+                ]
+              },
+              {
+                "offset": 2.5,
+                "dur": 0.5,
+                "pitches": [
+                  "A4"
+                ]
+              },
+              {
+                "offset": 3.0,
+                "dur": 0.5,
+                "pitches": [
+                  "G4"
+                ]
+              },
+              {
+                "offset": 3.5,
+                "dur": 0.5,
+                "pitches": [
+                  "A4"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "G7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 4,
+                "pitches": [
+                  "G2",
+                  "D3",
+                  "F3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0.0,
+                "dur": 0.5,
+                "pitches": [
+                  "G5"
+                ]
+              },
+              {
+                "offset": 0.5,
+                "dur": 0.5,
+                "pitches": [
+                  "G4"
+                ]
+              },
+              {
+                "offset": 1.0,
+                "dur": 0.5,
+                "pitches": [
+                  "A4"
+                ]
+              },
+              {
+                "offset": 1.5,
+                "dur": 0.5,
+                "pitches": [
+                  "G4"
+                ]
+              },
+              {
+                "offset": 2.0,
+                "dur": 0.5,
+                "pitches": [
+                  "G5"
+                ]
+              },
+              {
+                "offset": 2.5,
+                "dur": 0.5,
+                "pitches": [
+                  "G4"
+                ]
+              },
+              {
+                "offset": 3.0,
+                "dur": 0.5,
+                "pitches": [
+                  "A4"
+                ]
+              },
+              {
+                "offset": 3.5,
+                "dur": 0.5,
+                "pitches": [
+                  "G4"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "1645-T6-ornament",
+      "scope": "progression",
+      "layer": "ornament",
+      "progressionId": "1645",
+      "patternId": "T6",
+      "role": "加花",
+      "title": "1645 半分解 · 邻音",
+      "subtitle": "C大调 1645 / 弱拍邻音离开，再回到同一个和弦音",
+      "file": "1645-T6-ornament.musicxml",
+      "note": "左手仍是根音–五音。邻音只出现在弱拍。",
+      "left": "第 1 拍根音，第 3 拍五音：C–G，A–E，F–C，G–D。",
+      "right": "仍是单音与柱式交替。C 小节第 4 拍后半 E 到 D，Am 第 1 拍回到 E。Am 第 4 拍后半 C 到 B，F 第 1 拍回到 C。F 与 G7 没有共同音，所以 F、G7 的邻音在本小节内回来。",
+      "why": {
+        "basic": "左手根音–五音托住，右手单音与柱式交替，是最常用的伴奏骨架。基础谱第 4 拍容易直接收住。",
+        "why": "在弱拍用邻音轻轻离开一个和弦音，再回到同一个音，小节末就有离开和回来，而不是突然停住。",
+        "theory": "邻音离开一个音再回到同一个音，放在弱拍。C 到 Am、Am 到 F 有共同音 E 和 C，所以第 4 拍后半离开，下一小节第一拍回来。F 与 G7 没有共同音，若把 F 的音拖到下一小节，会和 G7 冲突，因此这两小节的邻音在本小节内回来。",
+        "listen": "听小节末有没有轻轻离开再回来。换到 G7 时，右手有没有先回到 F 自己的音，再进入 G7。"
+      },
+      "measures": [
+        [
+          {
+            "symbol": "Cmaj7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 2,
+                "pitches": [
+                  "C3"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 2,
+                "pitches": [
+                  "G3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0,
+                "dur": 1,
+                "pitches": [
+                  "G4"
+                ]
+              },
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "E5"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 1,
+                "pitches": [
+                  "B4"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 0.5,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "E5"
+                ]
+              },
+              {
+                "offset": 3.5,
+                "dur": 0.5,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "D5"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "Am7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 2,
+                "pitches": [
+                  "A2"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 2,
+                "pitches": [
+                  "E3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0,
+                "dur": 1,
+                "pitches": [
+                  "E5"
+                ]
+              },
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "C5",
+                  "E5",
+                  "G5"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 1,
+                "pitches": [
+                  "E5"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 0.5,
+                "pitches": [
+                  "C5",
+                  "E5",
+                  "G5"
+                ]
+              },
+              {
+                "offset": 3.5,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "F",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 2,
+                "pitches": [
+                  "F2"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 2,
+                "pitches": [
+                  "C3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0,
+                "dur": 1,
+                "pitches": [
+                  "C5"
+                ]
+              },
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "A4",
+                  "C5",
+                  "F5"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 0.5,
+                "pitches": [
+                  "A4"
+                ]
+              },
+              {
+                "offset": 2.5,
+                "dur": 0.5,
+                "pitches": [
+                  "G4"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "A4",
+                  "C5",
+                  "F5"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "G7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 2,
+                "pitches": [
+                  "G2"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 2,
+                "pitches": [
+                  "D3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 0,
+                "dur": 1,
+                "pitches": [
+                  "G4"
+                ]
+              },
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "F5"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 0.5,
+                "pitches": [
+                  "B4"
+                ]
+              },
+              {
+                "offset": 2.5,
+                "dur": 0.5,
+                "pitches": [
+                  "C5"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "F5"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "1645-T7-ornament",
+      "scope": "progression",
+      "layer": "ornament",
+      "progressionId": "1645",
+      "patternId": "T7",
+      "role": "加花",
+      "title": "1645 反拍和弦 · 声部连接",
+      "subtitle": "C大调 1645 / 反拍仍在第 2、4 拍，右手按共同音连接",
+      "file": "1645-T7-ornament.musicxml",
+      "note": "左手仍每拍根音。不加 walking bass。",
+      "left": "每拍根音：C、A、F、G。",
+      "right": "第 2、4 拍点柱式。Cmaj7 G–B–E；Am7 G–C–E；F A–C–F；G7 G–B–F。",
+      "why": {
+        "basic": "左手每拍根音，右手第 2、4 拍点柱式，轻快，像刷弦。基础谱换和弦时右手若整块跳，反拍会断成几截。",
+        "why": "反拍位置不变，只让右手换和弦时共同音留下、其余音级进，刷弦就能接着走。",
+        "theory": "共同音保留，其余声部级进。强拍仍由左手根音标明和弦。第一批不加半音趋近，也不加 walking bass。",
+        "listen": "听反拍还在不在第 2、4 拍，以及换和弦时右手有没有接着走，而不是重新砸一块。"
+      },
+      "measures": [
+        [
+          {
+            "symbol": "Cmaj7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 1,
+                "pitches": [
+                  "C3"
+                ]
+              },
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "C3"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 1,
+                "pitches": [
+                  "C3"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "C3"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "E5"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "E5"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "Am7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 1,
+                "pitches": [
+                  "A2"
+                ]
+              },
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "A2"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 1,
+                "pitches": [
+                  "A2"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "A2"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "C5",
+                  "E5"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "C5",
+                  "E5"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "F",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 1,
+                "pitches": [
+                  "F2"
+                ]
+              },
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "F2"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 1,
+                "pitches": [
+                  "F2"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "F2"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "A4",
+                  "C5",
+                  "F5"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "A4",
+                  "C5",
+                  "F5"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "symbol": "G7",
+            "beats": 4,
+            "kind": "notes",
+            "lh": [
+              {
+                "offset": 0,
+                "dur": 1,
+                "pitches": [
+                  "G2"
+                ]
+              },
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "G2"
+                ]
+              },
+              {
+                "offset": 2,
+                "dur": 1,
+                "pitches": [
+                  "G2"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "G2"
+                ]
+              }
+            ],
+            "rh": [
+              {
+                "offset": 1,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "F5"
+                ]
+              },
+              {
+                "offset": 3,
+                "dur": 1,
+                "pitches": [
+                  "G4",
+                  "B4",
+                  "F5"
+                ]
+              }
+            ]
+          }
+        ]
       ]
     }
   ]

@@ -1007,6 +1007,31 @@ h1 {
   font-weight: 500;
 }
 
+.texture-why {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+
+.texture-why div {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  gap: 8px 12px;
+}
+
+.texture-why dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.texture-why dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
 .texture-hands-line {
   display: flex;
   flex-wrap: wrap;
@@ -1043,6 +1068,11 @@ h1 {
 
   .practice-filter-label {
     padding-top: 0;
+  }
+
+  .texture-why div {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 
   .texture-score {

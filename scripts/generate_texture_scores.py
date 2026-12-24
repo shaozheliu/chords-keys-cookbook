@@ -14,6 +14,7 @@ import tempfile
 from pathlib import Path
 
 from music21 import bar, chord, clef, harmony, instrument, key, layout, metadata, meter, note, stream, tempo
+from music21.note import Rest
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "docs/materials/textures/catalog.json"
@@ -114,7 +115,35 @@ def write_event(rm, lm, event, start):
             put_pitches(rm, rh, start + i, 1.0)
         return end
 
+    if kind == "notes":
+        write_timed_hand(rm, event.get("rh") or [], start, beats)
+        write_timed_hand(lm, event.get("lh") or [], start, beats)
+        return end
+
     raise ValueError(f"unknown kind {kind}")
+
+
+def write_timed_hand(measure, events, start, beats):
+    cursor = 0.0
+    for item in sorted(events, key=lambda entry: entry["offset"]):
+        offset = float(item["offset"])
+        dur = float(item["dur"])
+        if offset > cursor + 0.001:
+            rest = Rest()
+            rest.quarterLength = offset - cursor
+            measure.insert(start + cursor, rest)
+        pitches = item.get("pitches") or []
+        if pitches:
+            put_pitches(measure, pitches, start + offset, dur)
+        else:
+            rest = Rest()
+            rest.quarterLength = dur
+            measure.insert(start + offset, rest)
+        cursor = offset + dur
+    if cursor < beats - 0.001:
+        rest = Rest()
+        rest.quarterLength = beats - cursor
+        measure.insert(start + cursor, rest)
 
 
 def build_score(item):
@@ -163,6 +192,7 @@ def page_index(catalog):
         scores.append({
             "id": item["id"],
             "scope": item["scope"],
+            "layer": item.get("layer") or "basic",
             "progressionId": item["progressionId"],
             "patternId": item["patternId"],
             "role": item["role"],
@@ -171,8 +201,9 @@ def page_index(catalog):
             "image": f"assets/scores/textures/{Path(item['file']).stem}.svg",
             "note": item["note"],
             "feel": pattern["feel"],
-            "left": pattern["left"],
-            "right": pattern["right"],
+            "left": item.get("left") or pattern["left"],
+            "right": item.get("right") or pattern["right"],
+            **({"why": item["why"]} if item.get("why") else {}),
         })
     return {
         "focus": catalog["focus"],
