@@ -1,0 +1,299 @@
+{
+  "focus": "同一条进行换弹法。左右手怎么分工，音是叠在一起还是拆开。",
+  "pass": "指定织体能弹完整条进行；听到「换」，下一小节第一拍就能换过去。",
+  "order": "先练和弦，再练进行，最后练织体。进行没接稳之前，不换织体。",
+  "patterns": [
+    {
+      "id": "T1",
+      "name": "全小节柱式",
+      "feel": "每小节只响一次，用来把和弦听清楚。",
+      "left": "根音全音符。",
+      "right": "手型全音符。"
+    },
+    {
+      "id": "T2",
+      "name": "四分柱式",
+      "feel": "每拍一起按一次。第一拍稍重。进行练习也用这种弹法。",
+      "left": "根音，或根音加五音，每拍一次。",
+      "right": "手型每拍一次。"
+    },
+    {
+      "id": "T3",
+      "name": "二八柱式",
+      "feel": "八分音符推进。音还是叠在一起。",
+      "left": "与右手同时，八分音符。",
+      "right": "手型八分音符。"
+    },
+    {
+      "id": "T4",
+      "name": "上行分解",
+      "feel": "流动、适合叙述。要踩延音踏板。",
+      "left": "根音或低音和弦保持。",
+      "right": "八分音符，从低到高再回到中音。"
+    },
+    {
+      "id": "T5",
+      "name": "流行琶音",
+      "feel": "抒情、波浪。",
+      "left": "根音或低音和弦保持。",
+      "right": "八分音符，高–低–中–低。"
+    },
+    {
+      "id": "T6",
+      "name": "半分解",
+      "feel": "最常用。低音托住，上面又有柱式。",
+      "left": "第 1 拍根音，第 3 拍五音。",
+      "right": "单音与柱式交替。"
+    },
+    {
+      "id": "T7",
+      "name": "低音加反拍和弦",
+      "feel": "轻快，像刷弦。",
+      "left": "每拍根音。",
+      "right": "第 2 拍和第 4 拍点柱式。"
+    },
+    {
+      "id": "T8",
+      "name": "开放低音加厚柱式",
+      "feel": "声音更宽，用来把情绪抬起来。",
+      "left": "八分音符走根音–五音–高八度–五音。",
+      "right": "厚手型，每拍柱式。"
+    }
+  ],
+  "scores": [
+    {
+      "id": "universal-T1",
+      "scope": "universal",
+      "progressionId": "1645",
+      "patternId": "T1",
+      "role": "通用",
+      "title": "T1 全小节柱式",
+      "file": "assets/scores/textures/universal-T1-whole-block.musicxml",
+      "note": "先听清四个和弦，再加快。",
+      "feel": "每小节只响一次，用来把和弦听清楚。",
+      "left": "根音全音符。",
+      "right": "手型全音符。"
+    },
+    {
+      "id": "universal-T2",
+      "scope": "universal",
+      "progressionId": "1645",
+      "patternId": "T2",
+      "role": "通用",
+      "title": "T2 四分柱式",
+      "file": "assets/scores/textures/universal-T2-quarter-block.musicxml",
+      "note": "进行练习的默认弹法。",
+      "feel": "每拍一起按一次。第一拍稍重。进行练习也用这种弹法。",
+      "left": "根音，或根音加五音，每拍一次。",
+      "right": "手型每拍一次。"
+    },
+    {
+      "id": "universal-T3",
+      "scope": "universal",
+      "progressionId": "1645",
+      "patternId": "T3",
+      "role": "通用",
+      "title": "T3 二八柱式",
+      "file": "assets/scores/textures/universal-T3-eighth-block.musicxml",
+      "note": "推进，但音还是叠在一起。",
+      "feel": "八分音符推进。音还是叠在一起。",
+      "left": "与右手同时，八分音符。",
+      "right": "手型八分音符。"
+    },
+    {
+      "id": "universal-T4",
+      "scope": "universal",
+      "progressionId": "1645",
+      "patternId": "T4",
+      "role": "通用",
+      "title": "T4 上行分解",
+      "file": "assets/scores/textures/universal-T4-broken.musicxml",
+      "note": "主歌叙述。踩延音踏板。",
+      "feel": "流动、适合叙述。要踩延音踏板。",
+      "left": "根音或低音和弦保持。",
+      "right": "八分音符，从低到高再回到中音。"
+    },
+    {
+      "id": "universal-T5",
+      "scope": "universal",
+      "progressionId": "1645",
+      "patternId": "T5",
+      "role": "通用",
+      "title": "T5 流行琶音",
+      "file": "assets/scores/textures/universal-T5-pop-arpeggio.musicxml",
+      "note": "抒情主歌。",
+      "feel": "抒情、波浪。",
+      "left": "根音或低音和弦保持。",
+      "right": "八分音符，高–低–中–低。"
+    },
+    {
+      "id": "universal-T6",
+      "scope": "universal",
+      "progressionId": "1645",
+      "patternId": "T6",
+      "role": "通用",
+      "title": "T6 半分解",
+      "file": "assets/scores/textures/universal-T6-half-broken.musicxml",
+      "note": "低音托住，右手有柱式。",
+      "feel": "最常用。低音托住，上面又有柱式。",
+      "left": "第 1 拍根音，第 3 拍五音。",
+      "right": "单音与柱式交替。"
+    },
+    {
+      "id": "universal-T7",
+      "scope": "universal",
+      "progressionId": "1645",
+      "patternId": "T7",
+      "role": "通用",
+      "title": "T7 低音加反拍和弦",
+      "file": "assets/scores/textures/universal-T7-offbeat.musicxml",
+      "note": "轻快。右手只在反拍点和弦。",
+      "feel": "轻快，像刷弦。",
+      "left": "每拍根音。",
+      "right": "第 2 拍和第 4 拍点柱式。"
+    },
+    {
+      "id": "universal-T8",
+      "scope": "universal",
+      "progressionId": "1645",
+      "patternId": "T8",
+      "role": "通用",
+      "title": "T8 开放低音加厚柱式",
+      "file": "assets/scores/textures/universal-T8-open-bass.musicxml",
+      "note": "副歌加厚。",
+      "feel": "声音更宽，用来把情绪抬起来。",
+      "left": "八分音符走根音–五音–高八度–五音。",
+      "right": "厚手型，每拍柱式。"
+    },
+    {
+      "id": "1645-steady",
+      "scope": "progression",
+      "progressionId": "1645",
+      "patternId": "T2",
+      "role": "稳",
+      "title": "1645 四分柱式",
+      "file": "assets/scores/textures/1645-T2-quarter-block.musicxml",
+      "note": "主歌之前，先用四分柱式走完。",
+      "feel": "每拍一起按一次。第一拍稍重。进行练习也用这种弹法。",
+      "left": "根音，或根音加五音，每拍一次。",
+      "right": "手型每拍一次。"
+    },
+    {
+      "id": "1645-flow",
+      "scope": "progression",
+      "progressionId": "1645",
+      "patternId": "T4",
+      "role": "流动",
+      "title": "1645 上行分解",
+      "file": "assets/scores/textures/1645-T4-broken.musicxml",
+      "note": "同一条进行，从柱式换成分解。",
+      "feel": "流动、适合叙述。要踩延音踏板。",
+      "left": "根音或低音和弦保持。",
+      "right": "八分音符，从低到高再回到中音。"
+    },
+    {
+      "id": "1645-drive",
+      "scope": "progression",
+      "progressionId": "1645",
+      "patternId": "T3",
+      "role": "加厚",
+      "title": "1645 二八柱式",
+      "file": "assets/scores/textures/1645-T3-eighth-block.musicxml",
+      "note": "句尾若要更密，仍保持柱式，只加密节奏。",
+      "feel": "八分音符推进。音还是叠在一起。",
+      "left": "与右手同时，八分音符。",
+      "right": "手型八分音符。"
+    },
+    {
+      "id": "1564-steady",
+      "scope": "progression",
+      "progressionId": "1564",
+      "patternId": "T6",
+      "role": "稳",
+      "title": "1564 半分解",
+      "file": "assets/scores/textures/1564-T6-half-broken.musicxml",
+      "note": "第一拍把低音听清楚。",
+      "feel": "最常用。低音托住，上面又有柱式。",
+      "left": "第 1 拍根音，第 3 拍五音。",
+      "right": "单音与柱式交替。"
+    },
+    {
+      "id": "1564-drive",
+      "scope": "progression",
+      "progressionId": "1564",
+      "patternId": "T3",
+      "role": "推进",
+      "title": "1564 二八柱式",
+      "file": "assets/scores/textures/1564-T3-eighth-block.musicxml",
+      "note": "从半分解切到二八柱式。",
+      "feel": "八分音符推进。音还是叠在一起。",
+      "left": "与右手同时，八分音符。",
+      "right": "手型八分音符。"
+    },
+    {
+      "id": "4536251-mixed",
+      "scope": "progression",
+      "progressionId": "4536251",
+      "patternId": "T5",
+      "role": "分段",
+      "title": "4536251 琶音到收束",
+      "file": "assets/scores/textures/4536251-mixed.musicxml",
+      "note": "前 4 小节 T5，第 5–6 小节 T6，最后一小节 T1。",
+      "feel": "抒情、波浪。",
+      "left": "根音或低音和弦保持。",
+      "right": "八分音符，高–低–中–低。"
+    },
+    {
+      "id": "17654325-walk-block",
+      "scope": "progression",
+      "progressionId": "17654325",
+      "patternId": "T2",
+      "role": "左手级进",
+      "title": "17654325 左手下行加薄柱式",
+      "file": "assets/scores/textures/17654325-walking-block.musicxml",
+      "note": "第 2 小节左手弹 B，不弹回 G。",
+      "feel": "每拍一起按一次。第一拍稍重。进行练习也用这种弹法。",
+      "left": "根音，或根音加五音，每拍一次。",
+      "right": "手型每拍一次。"
+    },
+    {
+      "id": "17654325-walk-broken",
+      "scope": "progression",
+      "progressionId": "17654325",
+      "patternId": "T4",
+      "role": "分解",
+      "title": "17654325 左手下行加上行分解",
+      "file": "assets/scores/textures/17654325-walking-broken.musicxml",
+      "note": "左手稳了再把右手改成分解。",
+      "feel": "流动、适合叙述。要踩延音踏板。",
+      "left": "根音或低音和弦保持。",
+      "right": "八分音符，从低到高再回到中音。"
+    },
+    {
+      "id": "17654325-open",
+      "scope": "progression",
+      "progressionId": "17654325",
+      "patternId": "T8",
+      "role": "加厚",
+      "title": "17654325 开放低音",
+      "file": "assets/scores/textures/17654325-T8-open-bass.musicxml",
+      "note": "低音按和弦根音走宽，右手保持柱式。",
+      "feel": "声音更宽，用来把情绪抬起来。",
+      "left": "八分音符走根音–五音–高八度–五音。",
+      "right": "厚手型，每拍柱式。"
+    },
+    {
+      "id": "2516251-turnaround",
+      "scope": "progression",
+      "progressionId": "2516251",
+      "patternId": "T6",
+      "role": "收束",
+      "title": "2516251 半分解到停住",
+      "file": "assets/scores/textures/2516251-turnaround.musicxml",
+      "note": "练收束。挂四先悬住，再落到 Cmaj7。",
+      "feel": "最常用。低音托住，上面又有柱式。",
+      "left": "第 1 拍根音，第 3 拍五音。",
+      "right": "单音与柱式交替。"
+    }
+  ]
+}

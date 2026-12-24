@@ -1,8 +1,9 @@
 /* ==========================================================================
    每日练习模块
-   L4：五度圈 + 练习工作区（和弦 | 进行）
-   - 和弦：F/C/G + 和弦类型 → 构成音 + 薄/厚手型图对照
-   - 进行：F/C/G + 1645 / 1564 / 4536251 / 17654325 Practice Kit
+   L4：五度圈 + 练习工作区（和弦 | 进行 | 织体）
+   - 和弦：构成音 + 薄/厚手型
+   - 进行：固定四分柱式，只练连接与按拍指法
+   - 织体：同一条进行换弹法，打开 MusicXML
    ========================================================================== */
 
 (async function init() {
@@ -10,10 +11,11 @@
   renderFooter();
 
   const root = document.getElementById('app');
-  const [practice, chordsData, progData] = await Promise.all([
+  const [practice, chordsData, progData, textureData] = await Promise.all([
     fetchJSON('practice.json'),
     fetchJSON('chords.json'),
     fetchJSON('progressions.json'),
+    fetchJSON('textures.json'),
   ]);
 
   if (!practice || !chordsData) {
@@ -141,11 +143,16 @@
   }
 
   function renderModeTabs() {
-    const chordActive = practiceMode === 'chord';
+    const modes = [
+      ['chord', '和弦练习'],
+      ['progression', '进行练习'],
+      ['texture', '织体练习'],
+    ];
     return `
       <div class="practice-mode-tabs">
-        <button type="button" class="${chordActive ? 'active' : ''}" data-practice-mode="chord">和弦练习</button>
-        <button type="button" class="${chordActive ? '' : 'active'}" data-practice-mode="progression">进行练习</button>
+        ${modes.map(([id, label]) => `
+          <button type="button" class="${practiceMode === id ? 'active' : ''}" data-practice-mode="${id}">${label}</button>
+        `).join('')}
       </div>
     `;
   }
@@ -179,11 +186,13 @@
     `).join('');
 
     const body = `
-      <p class="note" style="margin:0 0 16px">练习调与当日调组一致；展示节奏型与按拍指法小图（不含四拍手位总览长图）。</p>
+      <p class="note" style="margin:0 0 8px">侧重点：和弦怎么接。全程用四分柱式，先求走完不停。</p>
+      <p class="note practice-pass">过关：一条进行能连贯走两遍，换和弦时右手尽量少移动。</p>
       <div class="practice-filters">${progChips}</div>
       ${renderPracticeKit(prog, combo, chordsData, {
         tonicLabel: `${drillTonic} 大调`,
         practiceKey: drillTonic,
+        showRhythm: false,
       })}
       <div class="chips" style="margin-top:16px">
         <a class="chip" href="../progressions/detail.html#id=${encodeURIComponent(prog.id)}">查看 ${escapeHtml(prog.code)} 进行详情</a>
@@ -204,9 +213,57 @@
     }).join('');
 
     const body = `
-      <p class="note" style="margin:0 0 16px">对照构成音与薄 / 厚手型（大七另有「中」）。练习调与当日调组一致，点选 F / C / G 等即切换该调的和弦内容。</p>
+      <p class="note" style="margin:0 0 8px">侧重点：这一个和弦是什么，手怎么放。不接下一个和弦，也不换节奏。</p>
+      <p class="note practice-pass">过关：不看图，也能在当日调里摆出薄、厚两种按法。大七另有「中」。</p>
       <div class="practice-filters">${typeChips}</div>
       ${renderChordPracticePanel(chord, drillTonic, chordsData, linkedProg)}
+    `;
+    return renderWorkspaceShell(body, dayTonics);
+  }
+
+  function renderTextureCard(score) {
+    const pattern = (textureData.patterns || []).find(p => p.id === score.patternId);
+    const name = pattern ? pattern.name : score.patternId;
+    return `
+      <article class="texture-card">
+        <div class="texture-card-head">
+          <strong>${escapeHtml(score.role)} · ${escapeHtml(name)}</strong>
+          <a class="chip" href="../${escapeHtml(score.file)}">打开谱</a>
+        </div>
+        <p class="texture-card-title">${escapeHtml(score.title)}</p>
+        <p class="note">${escapeHtml(score.note || '')}</p>
+        <dl class="texture-hands">
+          <div><dt>左</dt><dd>${escapeHtml(score.left || '')}</dd></div>
+          <div><dt>右</dt><dd>${escapeHtml(score.right || '')}</dd></div>
+        </dl>
+        <p class="note">${escapeHtml(score.feel || '')}</p>
+      </article>
+    `;
+  }
+
+  function renderTextureWorkspace(dayTonics) {
+    if (!textureData) {
+      return renderWorkspaceShell('<p class="note">织体数据加载失败。</p>', dayTonics);
+    }
+    const prog = progressions.find(p => p.id === progressionId) || progressions[0];
+    const progChips = progressions.map(p => `
+      <button type="button" class="${p.id === progressionId ? 'active' : ''}" data-progression-id="${escapeHtml(p.id)}">
+        ${escapeHtml(p.code)}
+      </button>
+    `).join('');
+    const recommended = (textureData.scores || []).filter(s =>
+      s.scope === 'progression' && s.progressionId === (prog && prog.id)
+    );
+    const universals = (textureData.scores || []).filter(s => s.scope === 'universal');
+    const body = `
+      <p class="note" style="margin:0 0 8px">${escapeHtml(textureData.focus || '')} ${escapeHtml(textureData.order || '')}</p>
+      <p class="note practice-pass">过关：${escapeHtml(textureData.pass || '')}</p>
+      <div class="practice-filters">${progChips}</div>
+      <h2 class="texture-heading">${escapeHtml(prog ? prog.code : '')} 推荐织体</h2>
+      <div class="texture-list">${recommended.map(renderTextureCard).join('')}</div>
+      <h2 class="texture-heading">八种通用结构</h2>
+      <p class="note">谱先按 C 大调写好，其他调只平移手型。都写在 1645 上，方便对照同一种进行、不同弹法。用 MuseScore 打开。</p>
+      <div class="texture-list">${universals.map(renderTextureCard).join('')}</div>
     `;
     return renderWorkspaceShell(body, dayTonics);
   }
@@ -225,12 +282,14 @@
 
     const body = practiceMode === 'progression'
       ? renderProgressionWorkspace(dayTonics)
-      : renderChordWorkspace(dayTonics);
+      : practiceMode === 'texture'
+        ? renderTextureWorkspace(dayTonics)
+        : renderChordWorkspace(dayTonics);
 
     root.innerHTML = `
       <p class="crumb"><a href="../">首页</a> / 练习</p>
       <h1>每日练习</h1>
-      <p class="lead">选定日期与调，直接在页面查看构成音与手型图；和弦与进行两类练习在下方工作区切换。</p>
+      <p class="lead">先和弦，再进行，最后织体。三块各练一件事：手怎么放、和弦怎么接、同一条进行怎么换弹法。</p>
 
       <div class="chips">${dayChips}</div>
 
@@ -242,7 +301,7 @@
           <div class="fifths-meta">
             <h2>${escapeHtml(group.day)} · 今日练习调</h2>
             <p class="note">${escapeHtml(group.note)}</p>
-            <p class="fifths-hint">高亮为当日调组。下方工作区按钮与之一致，点选即可切换和弦 / 进行内容。</p>
+            <p class="fifths-hint">高亮为当日调组。下方可切换和弦、进行、织体，调按钮与当日调组一致。</p>
           </div>
         </div>
       </section>

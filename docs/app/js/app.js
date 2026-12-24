@@ -528,7 +528,7 @@ function bindPracticeKeySwitcher(root, onChange) {
 }
 
 /**
- * @param {{ showHead?: boolean, tonicLabel?: string, practiceKey?: string, showHandSlots?: boolean }} [opts]
+ * @param {{ showHead?: boolean, tonicLabel?: string, practiceKey?: string, showHandSlots?: boolean, showRhythm?: boolean }} [opts]
  */
 function renderPracticeKit(prog, combo, chordsData, opts) {
   if (!prog || !combo) {
@@ -537,15 +537,16 @@ function renderPracticeKit(prog, combo, chordsData, opts) {
   const options = opts || {};
   const practiceKey = options.practiceKey || prog.key?.replace(/大调$/, '') || 'C';
   const kitCombo = comboForPracticeKey(combo, practiceKey, chordsData);
+  const showRhythm = options.showRhythm !== false;
   const rhythmUrl = resolveProgressionRhythmSvg(prog, combo);
-  const rhythm = `
+  const rhythm = showRhythm ? `
     <div class="practice-kit-rhythm">
       <div class="practice-kit-subhead">节奏型 · 固定弹法</div>
       <figure class="figure practice-kit-figure">
         <img src="${rhythmUrl}" alt="${escapeHtml(`${prog.code} 节奏型`)}" width="834" height="170" loading="lazy">
       </figure>
     </div>
-  `;
+  ` : '';
 
   const showHands = options.showHandSlots !== false;
   const measures = kitCombo.measures || [];

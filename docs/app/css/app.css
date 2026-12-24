@@ -935,6 +935,63 @@ h1 {
   color: #fff;
 }
 
+.practice-pass {
+  margin: 0 0 16px;
+}
+
+.texture-heading {
+  margin: 8px 0 12px;
+  font-size: 18px;
+}
+
+.texture-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.texture-card {
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.texture-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.texture-card-title {
+  margin: 8px 0 4px;
+  font-weight: 600;
+}
+
+.texture-hands {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.texture-hands div {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+}
+
+.texture-hands dt {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.texture-hands dd {
+  margin: 0;
+}
+
 .chord-practice-panel {
   display: flex;
   flex-direction: column;

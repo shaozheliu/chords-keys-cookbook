@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Build texture MusicXML from docs/materials/textures/catalog.json.
+
+Also writes the page index docs/data/textures.json (no raw pitches).
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from music21 import bar, chord, clef, harmony, instrument, key, layout, metadata, meter, note, stream, tempo
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = ROOT / "docs/materials/textures/catalog.json"
+OUT_DIR = ROOT / "docs/assets/scores/textures"
+PAGE = ROOT / "docs/data/textures.json"
+
+
+def put_pitches(measure, pitches, offset, ql):
+    if len(pitches) == 1:
+        n = note.Note(pitches[0])
+        n.quarterLength = ql
+        measure.insert(offset, n)
+        return
+    c = chord.Chord(pitches)
+    c.quarterLength = ql
+    measure.insert(offset, c)
+
+
+def cycle_notes(pitches, beats, step):
+    count = int(beats / step)
+    if len(pitches) == 3:
+        a, b, c = pitches
+        pattern = [a, b, c, b]
+    else:
+        a, b, c, d = pitches[:4]
+        pattern = [a, b, c, d]
+    return [pattern[i % len(pattern)] for i in range(count)]
+
+
+def arp_notes(pitches, beats, step):
+    count = int(beats / step)
+    high, low, mid = pitches[-1], pitches[0], pitches[1]
+    pattern = [high, low, mid, low]
+    return [pattern[i % 4] for i in range(count)]
+
+
+def open_bass(root, beats):
+    base = note.Note(root)
+    fifth = base.transpose(7)
+    octave = base.transpose(12)
+    pattern = [base.nameWithOctave, fifth.nameWithOctave, octave.nameWithOctave, fifth.nameWithOctave]
+    count = int(beats / 0.5)
+    return [pattern[i % 4] for i in range(count)]
+
+
+def write_event(rm, lm, event, start):
+    kind = event["kind"]
+    beats = event["beats"]
+    lh = event["lh"]
+    rh = event["rh"]
+    end = start + beats
+
+    if kind in {"whole", "quarter", "eighth"}:
+        ql = {"whole": beats, "quarter": 1.0, "eighth": 0.5}[kind]
+        hits = int(beats / ql)
+        for i in range(hits):
+            offset = start + i * ql
+            put_pitches(rm, rh, offset, ql)
+            put_pitches(lm, lh, offset, ql)
+        return end
+
+    if kind in {"broken", "arpeggio"}:
+        put_pitches(lm, lh, start, beats)
+        seq = cycle_notes(rh, beats, 0.5) if kind == "broken" else arp_notes(rh, beats, 0.5)
+        for i, pitch in enumerate(seq):
+            put_pitches(rm, [pitch], start + i * 0.5, 0.5)
+        return end
+
+    if kind == "half":
+        fifth = event.get("lhFifth") or lh[0]
+        put_pitches(lm, [lh[0]], start, beats / 2)
+        put_pitches(lm, [fifth], start + beats / 2, beats / 2)
+        put_pitches(rm, [rh[0]], start, 1.0)
+        put_pitches(rm, rh, start + 1.0, 1.0)
+        put_pitches(rm, [rh[1]], start + 2.0, 1.0)
+        put_pitches(rm, rh, start + 3.0, 1.0)
+        return end
+
+    if kind == "half2":
+        put_pitches(lm, [lh[0]], start, beats)
+        put_pitches(rm, [rh[0]], start, 1.0)
+        put_pitches(rm, rh, start + 1.0, 1.0)
+        return end
+
+    if kind == "offbeat":
+        for i in range(int(beats)):
+            put_pitches(lm, [lh[0]], start + i, 1.0)
+        put_pitches(rm, rh, start + 1.0, 1.0)
+        if beats >= 4:
+            put_pitches(rm, rh, start + 3.0, 1.0)
+        return end
+
+    if kind == "open":
+        seq = open_bass(lh[0], beats)
+        for i, pitch in enumerate(seq):
+            put_pitches(lm, [pitch], start + i * 0.5, 0.5)
+        for i in range(int(beats)):
+            put_pitches(rm, rh, start + i, 1.0)
+        return end
+
+    raise ValueError(f"unknown kind {kind}")
+
+
+def build_score(item):
+    score = stream.Score()
+    score.metadata = metadata.Metadata()
+    score.metadata.title = item["title"]
+    score.metadata.movementName = item["subtitle"]
+    score.metadata.composer = "手册样例"
+    rh = stream.PartStaff()
+    lh = stream.PartStaff()
+    piano = instrument.Piano()
+    piano.partName = "Piano"
+    rh.insert(0, piano)
+    lh.insert(0, instrument.Piano())
+    for number, events in enumerate(item["measures"], start=1):
+        rm = stream.Measure(number=number)
+        lm = stream.Measure(number=number)
+        if number == 1:
+            for part, staff_clef in ((rm, clef.TrebleClef()), (lm, clef.BassClef())):
+                part.insert(0.0, key.Key("C"))
+                part.insert(0.0, meter.TimeSignature("4/4"))
+                part.insert(0.0, staff_clef)
+        cursor = 0.0
+        for event in events:
+            rm.insert(cursor, harmony.ChordSymbol(event["symbol"]))
+            cursor = write_event(rm, lm, event, cursor)
+        if abs(cursor - 4.0) > 0.01:
+            raise ValueError(f"{item['id']} measure {number} lasts {cursor}")
+        rh.append(rm)
+        lh.append(lm)
+    score.insert(0, rh)
+    score.insert(0, lh)
+    score.insert(0, layout.StaffGroup([rh, lh], name="Piano", symbol="brace", barTogether=True))
+    rh.measure(1).insert(0.0, tempo.MetronomeMark(number=72, text="Andante"))
+    last = len(item["measures"])
+    for part in (rh, lh):
+        part.measure(last).rightBarline = bar.Barline("final")
+    return score
+
+
+def page_index(catalog):
+    patterns = {p["id"]: p for p in catalog["patterns"]}
+    scores = []
+    for item in catalog["scores"]:
+        pattern = patterns[item["patternId"]]
+        scores.append({
+            "id": item["id"],
+            "scope": item["scope"],
+            "progressionId": item["progressionId"],
+            "patternId": item["patternId"],
+            "role": item["role"],
+            "title": item["title"],
+            "file": f"assets/scores/textures/{item['file']}",
+            "note": item["note"],
+            "feel": pattern["feel"],
+            "left": pattern["left"],
+            "right": pattern["right"],
+        })
+    return {
+        "focus": catalog["focus"],
+        "pass": catalog["pass"],
+        "order": catalog["order"],
+        "patterns": catalog["patterns"],
+        "scores": scores,
+    }
+
+
+def main():
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for item in catalog["scores"]:
+        score = build_score(item)
+        path = OUT_DIR / item["file"]
+        score.write("musicxml", fp=str(path))
+        xml = path.read_text(encoding="utf-8")
+        xml = xml.replace(
+            "<kind>suspended-fourth-seventh</kind>",
+            '<kind text="7sus4">suspended-fourth-seventh</kind>',
+        )
+        path.write_text(xml, encoding="utf-8")
+        print(path.relative_to(ROOT))
+    PAGE.write_text(json.dumps(page_index(catalog), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(PAGE.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

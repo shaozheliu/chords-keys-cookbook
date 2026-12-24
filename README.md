@@ -13,11 +13,11 @@
 | 模块 | 入口 | 说明 |
 |------|------|------|
 | **和弦库** | `docs/chords/` | 和弦类型 × 12 调：卡片键盘图 + 手型详解 |
-| **每日练习** | `docs/practice/` | 五度圈轮动；和弦练习与进行练习（节奏型 + 按拍手型） |
+| **每日练习** | `docs/practice/` | 五度圈轮动；和弦、进行、织体三块练习 |
 | **和弦进行** | `docs/progressions/` | 进行介绍、组合与 Practice Kit（节奏型 + 按拍手型） |
 | **曲目拆解** | `docs/songs/` | 两首样板曲：级数、段落织体、谱面 |
 
-进行练习只保留 **节奏型 X 谱** 与 **`measures[]` 引用的手型小图**。
+进行练习只保留 **`measures[]` 引用的手型小图**，弹法固定为四分柱式。织体练习看 MusicXML。进行详情页仍保留节奏型 X 谱。
 
 ---
 
@@ -42,8 +42,10 @@ chords-keys-handbook/
     ├── app/                          # 公共 JS / CSS
     ├── chords/ practice/
     │   progressions/ songs/
-    ├── data/                         # chords / practice / progressions / songs
+    ├── data/                         # chords / practice / progressions / songs / textures
     ├── materials/rhythm/             # 节奏 YAML、拍型表、index.json
+    ├── materials/textures/           # 织体源稿 catalog.json
+    ├── assets/scores/textures/       # 织体 MusicXML
     └── assets/images/
         ├── rhythm/by-progression/{id}/rhythm.svg
         ├── hands/by-tonic/{调}/{色彩}/shape-{n}.svg
@@ -57,8 +59,8 @@ chords-keys-handbook/
 |----|------|--------|
 | 表现 | `app/`、各模块 HTML/JS | 页面与交互 |
 | 索引 | `data/*.json` | id、文案、图片模板、`measures` 手型引用 |
-| 素材 | `materials/rhythm/` | 节奏 YAML、拍型表 |
-| 产物 | `assets/images/` | 浏览器实际请求的 SVG |
+| 素材 | `materials/rhythm/`、`materials/textures/` | 节奏 YAML、织体源稿 |
+| 产物 | `assets/images/`、`assets/scores/textures/` | 节奏 SVG、织体 MusicXML |
 | 工具 | `scripts/` | 生成手型、卡片、节奏、曲目图 |
 
 ### 图片命名
