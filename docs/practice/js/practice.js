@@ -211,7 +211,7 @@
     const body = `
       <p class="note" style="margin:0 0 8px">侧重点：这一个和弦是什么，手怎么放。不接下一个和弦，也不换节奏。</p>
       <p class="note practice-pass">过关：不看图，也能在当日调里摆出薄、厚两种按法。大七另有「中」。</p>
-      <div class="practice-filters">${typeChips}</div>
+      ${renderFilterPanel('和弦', typeChips)}
       ${renderChordPracticePanel(chord, drillTonic, chordsData, linkedProg)}
     `;
     return renderWorkspaceShell(body, dayTonics);
@@ -238,15 +238,6 @@
 
   function scoreLayer(score) {
     return score.layer || 'basic';
-  }
-
-  function recommendedPatternIds(progId) {
-    return new Set(
-      (textureData.scores || [])
-        .filter(s => scoreLayer(s) === 'basic' && s.scope === 'progression' && s.progressionId === progId)
-        .filter(s => s.id !== `${s.progressionId}-${s.patternId}`)
-        .map(s => s.patternId)
-    );
   }
 
   function resolveTextureScore(progId, patternId, layer) {
@@ -303,9 +294,8 @@
     if (!patterns.some(p => p.id === texturePatternId)) {
       texturePatternId = patterns[0] ? patterns[0].id : 'T2';
     }
-    const recommended = recommendedPatternIds(prog && prog.id);
     const textureChips = patterns.map(p => `
-      <button type="button" class="${p.id === texturePatternId ? 'active' : ''}${recommended.has(p.id) ? ' is-recommended' : ''}" data-texture-pattern="${escapeHtml(p.id)}">
+      <button type="button" class="${p.id === texturePatternId ? 'active' : ''}" data-texture-pattern="${escapeHtml(p.id)}">
         ${escapeHtml(p.id)} ${escapeHtml(p.name)}
       </button>
     `).join('');
@@ -334,7 +324,7 @@
           <div class="practice-filters">${layerChips}</div>
         </div>
       </div>
-      <p class="texture-current">${escapeHtml(prog ? prog.code : '')} · ${escapeHtml(texturePatternId)} ${escapeHtml((patterns.find(p => p.id === texturePatternId) || {}).name || '')} · ${textureLayer === 'ornament' ? '加花' : '基础'}${textureLayer === 'basic' && recommended.has(texturePatternId) ? ' · 本进行推荐' : ''}</p>
+      <p class="texture-current">${escapeHtml(prog ? prog.code : '')} · ${escapeHtml(texturePatternId)} ${escapeHtml((patterns.find(p => p.id === texturePatternId) || {}).name || '')} · ${textureLayer === 'ornament' ? '加花' : '基础'}</p>
       ${ornamentMissing ? '<p class="note">这种织体的加花待补充。先练基础谱。</p>' : ''}
       <div class="texture-list">${score ? renderTextureCard(score) : (ornamentMissing ? '' : '<p class="note">这条织体的谱待补充。</p>')}</div>
     `;

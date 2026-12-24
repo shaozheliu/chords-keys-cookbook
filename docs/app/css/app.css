@@ -965,11 +965,6 @@ h1 {
   color: #fff;
 }
 
-.practice-filters button.is-recommended:not(.active) {
-  border-color: #86efac;
-  background: #f0fdf4;
-}
-
 .practice-pass {
   margin: 0 0 16px;
 }
