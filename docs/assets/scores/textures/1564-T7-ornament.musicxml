@@ -4,7 +4,7 @@
   <work>
     <work-title>1564 反拍和弦 · 声部连接</work-title>
   </work>
-  <movement-title>C大调 1564 / 反拍位置不变，右手按共同音连接</movement-title>
+  <movement-title>C大调 1564 / 反拍位置不变，就近连接，禁止四部同向</movement-title>
   <identification>
     <creator type="composer">手册样例</creator>
     <encoding>
@@ -22,21 +22,21 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="Pc742afff1f247b19b40ae8a39c7bef1a">
+    <score-part id="P1c042010f76beaf2dd845f14dd7abe3b">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I5dab23988cecc058b714e243659b7eb9">
+      <score-instrument id="Icb6bf50a9b8fcc31b058021f8aa91b34">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I5dab23988cecc058b714e243659b7eb9">
+      <midi-instrument id="Icb6bf50a9b8fcc31b058021f8aa91b34">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="Pc742afff1f247b19b40ae8a39c7bef1a">
+  <part id="P1c042010f76beaf2dd845f14dd7abe3b">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>

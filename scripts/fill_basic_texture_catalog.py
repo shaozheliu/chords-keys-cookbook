@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """Fill missing basic-layer progression × T1–T8 entries in the texture catalog.
 
-Existing scores (including mixed / walking / turnaround examples) are left as-is.
-Voicings match the C-major 1645 catalog and progressions.json handbook shapes.
+右手和弦骨架：就近连接（共同音留住，其余声部走最近音），禁止四部同向
+（低音+右手三声部不得同时全上或全下）。两声部同向可以；不禁止平行五度/八度。
+左手织体（根音、五音、开放低音、17654325 级进）保持原样。
 """
 
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "docs/materials/textures/catalog.json"
 PROGRESSIONS = ROOT / "docs/data/progressions.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 PATTERNS = ("T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8")
 
@@ -191,12 +194,18 @@ def dump_event(event: dict) -> str:
     return json.dumps(event, ensure_ascii=False)
 
 
-def make_event(symbol: str, beats: int, pattern_id: str) -> dict:
+def connected_rh(prog_id: str) -> list[list[str]]:
+    from texture_voice_lead import rh_names_for
+    return rh_names_for(prog_id)
+
+
+def make_event(symbol: str, beats: int, pattern_id: str, rh: list[str] | None = None) -> dict:
     voicing = VOICINGS[symbol]
     kind = KIND[pattern_id]
     if kind == "half" and beats < 4:
         kind = "half2"
-    rh = voicing["rh_t8"] if pattern_id == "T8" and "rh_t8" in voicing else voicing["rh"]
+    if rh is None:
+        rh = voicing["rh"]
     if kind == "open":
         return {"symbol": symbol, "beats": beats, "kind": kind, "lh": [voicing["open"]], "rh": rh}
     if kind == "offbeat":
@@ -255,10 +264,15 @@ def covered_pairs(catalog: dict) -> set[tuple[str, str]]:
 
 
 def build_score(prog: dict, pattern: dict, pattern_id: str) -> dict:
-    measures = [
-        [make_event(symbol, beats, pattern_id) for symbol, beats in bar]
-        for bar in RHYTHM[prog["id"]]
-    ]
+    rhs = connected_rh(prog["id"])
+    index = 0
+    measures = []
+    for bar in RHYTHM[prog["id"]]:
+        events = []
+        for symbol, beats in bar:
+            events.append(make_event(symbol, beats, pattern_id, rhs[index]))
+            index += 1
+        measures.append(events)
     return {
         "id": f"{prog['id']}-{pattern_id}",
         "layer": "basic",
@@ -274,8 +288,48 @@ def build_score(prog: dict, pattern: dict, pattern_id: str) -> dict:
     }
 
 
+def rewrite_basic_rh(catalog: dict) -> list[str]:
+    from texture_voice_lead import flatten_rhythm
+
+    cache = {prog_id: connected_rh(prog_id) for prog_id in RHYTHM}
+    expected = {prog_id: [sym for _, sym, _ in flatten_rhythm(prog_id)] for prog_id in RHYTHM}
+    changed = []
+    for item in catalog["scores"]:
+        if (item.get("layer") or "basic") != "basic":
+            continue
+        prog_id = item.get("progressionId")
+        if prog_id not in cache:
+            continue
+        rhs = cache[prog_id]
+        symbols = expected[prog_id]
+        index = 0
+        mutated = False
+        for measure in item["measures"]:
+            for event in measure:
+                if index >= len(symbols):
+                    raise SystemExit(f"{item['id']} has extra events")
+                if event["symbol"] != symbols[index]:
+                    raise SystemExit(f"{item['id']}: {event['symbol']} != {symbols[index]}")
+                if event.get("rh") != rhs[index]:
+                    event["rh"] = list(rhs[index])
+                    mutated = True
+                index += 1
+        if index != len(symbols):
+            raise SystemExit(f"{item['id']} expected {len(symbols)} events, got {index}")
+        if mutated:
+            changed.append(item["id"])
+    return changed
+
+
 def main() -> None:
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    if "--rewrite" in sys.argv:
+        changed = rewrite_basic_rh(catalog)
+        CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        for score_id in changed:
+            print(score_id)
+        print(f"rewrote rh on {len(changed)} basic scores")
+        return
     progressions = json.loads(PROGRESSIONS.read_text(encoding="utf-8"))["progressions"]
     patterns = {item["id"]: item for item in catalog["patterns"]}
     have = covered_pairs(catalog)

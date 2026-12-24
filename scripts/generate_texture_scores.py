@@ -2,6 +2,8 @@
 """Build texture MusicXML from docs/materials/textures/catalog.json.
 
 Also writes the page index docs/data/textures.json (no raw pitches).
+
+织体进行谱右手骨架由 catalog 提供：就近连接，禁止四部同向。本脚本不改音高。
 """
 
 from __future__ import annotations

@@ -4,7 +4,7 @@
   <work>
     <work-title>2516251 全小节柱式 · 声部连接</work-title>
   </work>
-  <movement-title>C大调 2516251 / 共同音不动，其余音级进</movement-title>
+  <movement-title>C大调 2516251 / 就近连接，禁止四部同向</movement-title>
   <identification>
     <creator type="composer">手册样例</creator>
     <encoding>
@@ -22,21 +22,21 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P3e3594ed401222adbeb1050ec6201e04">
+    <score-part id="Pf9c6b974726a127ea0c62bcea07fd851">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="Ia62b8eaaccbf9ed8b81cae06ec6431f5">
+      <score-instrument id="I693bd4ff0758b04c7b5c0aded5efb31b">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Ia62b8eaaccbf9ed8b81cae06ec6431f5">
+      <midi-instrument id="I693bd4ff0758b04c7b5c0aded5efb31b">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P3e3594ed401222adbeb1050ec6201e04">
+  <part id="Pf9c6b974726a127ea0c62bcea07fd851">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -260,12 +260,14 @@
       </harmony>
       <note>
         <pitch>
-          <step>A</step>
-          <octave>3</octave>
+          <step>C</step>
+          <alter>1</alter>
+          <octave>4</octave>
         </pitch>
         <duration>20160</duration>
         <voice>1</voice>
         <type>half</type>
+        <accidental>sharp</accidental>
         <staff>1</staff>
       </note>
       <note>
@@ -347,8 +349,8 @@
       </harmony>
       <note>
         <pitch>
-          <step>A</step>
-          <octave>3</octave>
+          <step>C</step>
+          <octave>4</octave>
         </pitch>
         <duration>20160</duration>
         <voice>1</voice>
@@ -369,7 +371,7 @@
       <note>
         <chord />
         <pitch>
-          <step>D</step>
+          <step>A</step>
           <octave>4</octave>
         </pitch>
         <duration>20160</duration>
@@ -386,8 +388,8 @@
       </harmony>
       <note>
         <pitch>
-          <step>G</step>
-          <octave>3</octave>
+          <step>C</step>
+          <octave>4</octave>
         </pitch>
         <duration>20160</duration>
         <voice>1</voice>
@@ -408,7 +410,7 @@
       <note>
         <chord />
         <pitch>
-          <step>D</step>
+          <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>20160</duration>
@@ -484,8 +486,8 @@
       </harmony>
       <note>
         <pitch>
-          <step>G</step>
-          <octave>3</octave>
+          <step>C</step>
+          <octave>4</octave>
         </pitch>
         <duration>40320</duration>
         <voice>1</voice>
@@ -506,7 +508,7 @@
       <note>
         <chord />
         <pitch>
-          <step>C</step>
+          <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>40320</duration>

@@ -4,7 +4,7 @@
   <work>
     <work-title>1645 开放低音 · 声部连接</work-title>
   </work>
-  <movement-title>C大调 1645 / 左手 1-5-8-5 不变，右手按共同音连接</movement-title>
+  <movement-title>C大调 1645 / 左手 1-5-8-5 不变，就近连接，禁止四部同向</movement-title>
   <identification>
     <creator type="composer">手册样例</creator>
     <encoding>
@@ -22,21 +22,21 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P7b214a97585bbc5f58cbccb08807f580">
+    <score-part id="P7ec31c892f1980c0bac7cb19a48f01ec">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="Iad5524550ba53c91daea66b5260e5bb8">
+      <score-instrument id="I601396b36a2a30fb6388e720fd16352e">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="Iad5524550ba53c91daea66b5260e5bb8">
+      <midi-instrument id="I601396b36a2a30fb6388e720fd16352e">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P7b214a97585bbc5f58cbccb08807f580">
+  <part id="P7ec31c892f1980c0bac7cb19a48f01ec">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>

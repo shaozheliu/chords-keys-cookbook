@@ -4,7 +4,7 @@
   <work>
     <work-title>4536251 全小节柱式 · 声部连接</work-title>
   </work>
-  <movement-title>C大调 4536251 / 共同音不动，其余音级进</movement-title>
+  <movement-title>C大调 4536251 / 就近连接，禁止四部同向</movement-title>
   <identification>
     <creator type="composer">手册样例</creator>
     <encoding>
@@ -22,21 +22,21 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P4ffeacae80dc2749867aba88802269ab">
+    <score-part id="P22e0f087124c5c12f8d8f6c4b10b24b4">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="If05125f3d7028dfc952fbfab3450cb8f">
+      <score-instrument id="I5bb27a5d6ccbae875a19d2a7319725a3">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="If05125f3d7028dfc952fbfab3450cb8f">
+      <midi-instrument id="I5bb27a5d6ccbae875a19d2a7319725a3">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P4ffeacae80dc2749867aba88802269ab">
+  <part id="P22e0f087124c5c12f8d8f6c4b10b24b4">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -370,7 +370,7 @@
       </harmony>
       <note>
         <pitch>
-          <step>F</step>
+          <step>A</step>
           <octave>4</octave>
         </pitch>
         <duration>40320</duration>
@@ -392,7 +392,7 @@
       <note>
         <chord />
         <pitch>
-          <step>D</step>
+          <step>F</step>
           <octave>5</octave>
         </pitch>
         <duration>40320</duration>
@@ -436,7 +436,7 @@
       </harmony>
       <note>
         <pitch>
-          <step>F</step>
+          <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>40320</duration>
@@ -458,7 +458,7 @@
       <note>
         <chord />
         <pitch>
-          <step>D</step>
+          <step>F</step>
           <octave>5</octave>
         </pitch>
         <duration>40320</duration>
@@ -513,7 +513,7 @@
       </harmony>
       <note>
         <pitch>
-          <step>E</step>
+          <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>40320</duration>
@@ -535,7 +535,7 @@
       <note>
         <chord />
         <pitch>
-          <step>C</step>
+          <step>E</step>
           <octave>5</octave>
         </pitch>
         <duration>40320</duration>

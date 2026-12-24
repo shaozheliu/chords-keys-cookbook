@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Fill missing ornament-layer progression × T1–T8 entries.
 
-Keeps the first 1645 batch (T2/T4/T5/T6/T7). New scores use the same recipes:
-common-tone voice leading, weak-beat passing/neighbor, diatonic add9.
+Chord-to-chord 右手骨架与基础谱相同：就近连接，禁止四部同向。
+T4/T5/T6 在该骨架上加经过音、自然九度、邻音。
 Walking bass only where that texture's basic layer already walks (17654325 T2/T4/T8).
 """
 
@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fill_basic_texture_catalog import RHYTHM, VOICINGS
+from texture_voice_lead import connected_voicings
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "docs/materials/textures/catalog.json"
@@ -58,14 +59,14 @@ TITLES = {
     "T8": "开放低音 · 声部连接",
 }
 SUBTITLES = {
-    "T1": "共同音不动，其余音级进",
-    "T2": "共同音不动，其余音级进",
-    "T3": "八分柱式节奏不变，右手按共同音连接",
+    "T1": "就近连接，禁止四部同向",
+    "T2": "就近连接，禁止四部同向",
+    "T3": "八分节奏不变，就近连接，禁止四部同向",
     "T4": "最后一个弱拍八分用经过音接到下一和弦",
     "T5": "琶音骨架不变，其中一个音换成自然九度",
     "T6": "弱拍邻音离开，再回到同一个和弦音",
-    "T7": "反拍位置不变，右手按共同音连接",
-    "T8": "左手 1-5-8-5 不变，右手按共同音连接",
+    "T7": "反拍位置不变，就近连接，禁止四部同向",
+    "T8": "左手 1-5-8-5 不变，就近连接，禁止四部同向",
 }
 
 
@@ -98,41 +99,6 @@ def nearest(midi: int, pcs: set[int]) -> int:
         if best is not None:
             return best
     return midi
-
-
-def seed_voicing(symbol: str) -> list[int]:
-    out = []
-    seen = set()
-    for pitch in VOICINGS[symbol]["rh"]:
-        midi = to_midi(pitch)
-        pc = midi % 12
-        if pc in seen:
-            continue
-        seen.add(pc)
-        out.append(midi)
-        if len(out) == 3:
-            break
-    return out
-
-
-def voice_lead(prev: list[int], symbol: str) -> list[int]:
-    pcs = set(CHORD_PCS[symbol])
-    remaining = set(pcs)
-    result = [None] * len(prev)
-    for i, midi in enumerate(prev):
-        if midi % 12 in remaining:
-            result[i] = midi
-            remaining.discard(midi % 12)
-    for i, midi in enumerate(prev):
-        if result[i] is None:
-            nxt = nearest(midi, remaining or pcs)
-            result[i] = nxt
-            remaining.discard(nxt % 12)
-    filled = [item for item in result if item is not None]
-    while len(filled) < 3:
-        leftover = pcs - {item % 12 for item in filled}
-        filled.append(nearest(filled[-1] if filled else 64, leftover or pcs))
-    return filled[:3]
 
 
 def diatonic_between(start: int, target: int) -> int | None:
@@ -205,45 +171,6 @@ def flatten_rhythm(prog_id: str) -> list[tuple[int, str, float]]:
         for symbol, beats in bar:
             out.append((bar_i, symbol, float(beats)))
     return out
-
-
-def compact(midis: list[int]) -> list[int]:
-    out = list(midis)
-    for _ in range(8):
-        if max(out) - min(out) <= 12:
-            break
-        i = out.index(max(out))
-        lowered = out[i] - 12
-        if lowered < 52:
-            break
-        out[i] = lowered
-    return out
-
-
-BATCH_1645 = None
-
-
-def connected_voicings(prog_id: str) -> list[list[int]]:
-    global BATCH_1645
-    if BATCH_1645 is None:
-        BATCH_1645 = [
-            [to_midi("G4"), to_midi("B4"), to_midi("E5")],
-            [to_midi("G4"), to_midi("C5"), to_midi("E5")],
-            [to_midi("A4"), to_midi("C5"), to_midi("F5")],
-            [to_midi("G4"), to_midi("B4"), to_midi("F5")],
-        ]
-    if prog_id == "1645":
-        return [list(item) for item in BATCH_1645]
-    cells = flatten_rhythm(prog_id)
-    voicings = []
-    prev = None
-    for _, symbol, _ in cells:
-        if prev is None:
-            prev = seed_voicing(symbol)
-        else:
-            prev = compact(voice_lead(prev, symbol))
-        voicings.append(prev)
-    return voicings
 
 
 def shares_tone(a: str, b: str) -> bool:
@@ -369,54 +296,56 @@ def hold_lh(prog_id: str, pattern_id: str, bar_index: int, symbol: str) -> list[
     return VOICINGS[symbol]["lh"]
 
 
+SKELETON = "就近连接：共同音保留，其余声部走到最近的和弦音。禁止四部同向：低音加右手三声部不得同时全上或全下；两声部同向可以。不禁止平行五度/八度。"
+
 WHY = {
     "T1": {
-        "basic": "每个和弦只按一次，用来把和弦听清楚。基础谱换和弦时右手整块换手型，听起来像几个分开的块。",
-        "why": "加花不改全音符节奏，只让换和弦时共同音留在原位，其余音就近走到下一个和弦音。",
-        "theory": "共同音保留，其余声部级进。这是通行的声部连接，也和手册「换和弦时右手尽量少移动」一致。这里没有和弦外音。",
-        "listen": "听换和弦那一下：右手是滑过去，还是整块跳过去。",
+        "basic": "每个和弦只按一次，用来把和弦听清楚。基础谱换和弦已按就近连接，禁止四部同向。",
+        "why": "加花层与基础谱用同一套右手骨架，全音符节奏不变。",
+        "theory": SKELETON + "这里没有和弦外音。",
+        "listen": "听换和弦时共同音是否留住，以及四个声部有没有一起往上或一起往下。",
     },
     "T2": {
-        "basic": "左右手每拍一起按，节奏清楚。基础谱换和弦时右手整块换手型，听起来像几个分开的和弦。",
-        "why": "加花不改四分节奏，只让换和弦时共同音留在原位，其余音就近走到下一个和弦音。",
-        "theory": "共同音保留，其余声部级进。这是通行的声部连接，也和手册「换和弦时右手尽量少移动」一致。这里没有和弦外音。",
-        "listen": "听换和弦那一下：右手是滑过去，还是整块跳过去。",
+        "basic": "左右手每拍一起按，节奏清楚。基础谱换和弦已按就近连接，禁止四部同向。",
+        "why": "加花层与基础谱用同一套右手骨架，四分节奏不变。",
+        "theory": SKELETON + "这里没有和弦外音。",
+        "listen": "听换和弦时共同音是否留住，以及四个声部有没有一起往上或一起往下。",
     },
     "T3": {
-        "basic": "左右手八分柱式推进。基础谱换和弦时右手若整块跳，密节奏会断成几截。",
-        "why": "八分节奏不变，只让换和弦时共同音留下、其余音级进，推进就能接着走。",
-        "theory": "共同音保留，其余声部级进。不加半音趋近，也不改左手节奏。",
-        "listen": "听八分还在不在，以及换和弦时右手有没有接着走。",
+        "basic": "左右手八分柱式推进。基础谱换和弦已按就近连接，禁止四部同向。",
+        "why": "八分节奏不变，右手骨架与基础谱相同。",
+        "theory": SKELETON + "不加半音趋近，也不改左手节奏。",
+        "listen": "听八分还在不在，以及换和弦时共同音有没有留住。",
     },
     "T4": {
-        "basic": "右手八分分解从低到高再回来，已经在流动。基础谱每段重新起一遍，交接处容易断开。",
+        "basic": "右手八分分解从低到高再回来。基础骨架已就近连接、禁止四部同向。",
         "why": "在每个和弦最后一个弱拍八分，用一个经过音把本和弦送到下一和弦最近的音。",
-        "theory": "经过音夹在两个和弦音之间，同向级进，放在弱拍。不用半音趋近。",
+        "theory": "经过音夹在两个和弦音之间，同向级进，放在弱拍。骨架仍是就近连接，禁止四部同向。不用半音趋近。",
         "listen": "听最后一个弱拍：这个音是不是把这一段送到下一段，而不是停在本和弦里。",
     },
     "T5": {
-        "basic": "右手高–低–中–低，已经有波浪，但音都是和弦音，色彩比较固定。",
+        "basic": "右手高–低–中–低。基础骨架已就近连接、禁止四部同向；音都是和弦音，色彩比较固定。",
         "why": "琶音节奏和起伏不变，只把其中一个和弦音换成该和弦的自然九度，让颜色柔一点。",
-        "theory": "大九度是和弦允许的色彩音，取 C 大调自然音。属七只用大九度，不用变化九音。九音放在能从前后音级进到达的位置。",
+        "theory": "大九度是和弦允许的色彩音，取 C 大调自然音。属七只用大九度，不用变化九音。九音放在能从前后音级进到达的位置。骨架仍禁止四部同向。",
         "listen": "听波浪还在不在，以及多出来的那一层颜色有没有改变和弦本身。",
     },
     "T6": {
-        "basic": "左手根音–五音托住，右手单音与柱式交替。基础谱在交接处容易直接收住。",
+        "basic": "左手根音–五音托住，右手单音与柱式交替。基础骨架已就近连接、禁止四部同向。",
         "why": "在弱拍用邻音轻轻离开一个和弦音，再回到同一个音或送到下一和弦的共同音。",
-        "theory": "邻音离开一个音再回到同一个音，放在弱拍。没有共同音时，邻音在本和弦内回来，避免和下一个和弦冲突。",
+        "theory": "邻音离开一个音再回到同一个音，放在弱拍。没有共同音时，邻音在本和弦内回来，避免和下一个和弦冲突。骨架仍是就近连接，禁止四部同向。",
         "listen": "听弱拍有没有轻轻离开再回来。换和弦时右手有没有先回到自己的音，再进入下一个和弦。",
     },
     "T7": {
-        "basic": "左手每拍根音，右手第 2、4 拍点柱式，轻快，像刷弦。基础谱换和弦时右手若整块跳，反拍会断成几截。",
-        "why": "反拍位置不变，只让右手换和弦时共同音留下、其余音级进，刷弦就能接着走。",
-        "theory": "共同音保留，其余声部级进。强拍仍由左手根音标明和弦。不加半音趋近，也不另加 walking bass。",
-        "listen": "听反拍还在不在，以及换和弦时右手有没有接着走，而不是重新砸一块。",
+        "basic": "左手每拍根音，右手第 2、4 拍点柱式。基础谱换和弦已按就近连接，禁止四部同向。",
+        "why": "反拍位置不变，右手骨架与基础谱相同。",
+        "theory": SKELETON + "强拍仍由左手根音标明和弦。不加半音趋近，也不另加 walking bass。",
+        "listen": "听反拍还在不在，以及换和弦时共同音有没有留住。",
     },
     "T8": {
-        "basic": "左手八分走根音–五音–高八度–五音，右手每拍厚柱式。基础谱换和弦时右手整块换手型。",
-        "why": "左手开放低音不变，只让右手换和弦时共同音留在原位，其余音级进。",
-        "theory": "共同音保留，其余声部级进。左手仍按该织体已有的 1-5-8-5，不加半音趋近。",
-        "listen": "听低音宽度还在不在，以及右手换和弦是滑过去还是整块跳。",
+        "basic": "左手八分走根音–五音–高八度–五音，右手每拍柱式。基础谱换和弦已按就近连接，禁止四部同向。",
+        "why": "左手开放低音不变，右手骨架与基础谱相同。",
+        "theory": SKELETON + "左手仍按该织体已有的 1-5-8-5，不加半音趋近。",
+        "listen": "听低音宽度还在不在，以及换和弦时共同音有没有留住。",
     },
 }
 
@@ -456,14 +385,14 @@ def right_copy(pattern_id: str, cells: list[tuple[str, list[int]]]) -> str:
 
 def notes(pattern_id: str) -> str:
     return {
-        "T1": "节奏仍是全音符柱式，只改换和弦时右手怎么走。",
-        "T2": "节奏仍是四分柱式，只改换和弦时右手怎么走。",
-        "T3": "八分节奏不变，只改换和弦时右手怎么走。",
+        "T1": "节奏仍是全音符柱式。右手骨架与基础谱相同：就近连接，禁止四部同向。",
+        "T2": "节奏仍是四分柱式。右手骨架与基础谱相同：就近连接，禁止四部同向。",
+        "T3": "八分节奏不变。右手骨架与基础谱相同：就近连接，禁止四部同向。",
         "T4": "前几个八分仍是和弦音，最后一个八分是经过音。",
         "T5": "波浪还在。九音从旁边的和弦音级进进入，再级进离开。",
         "T6": "左手仍是根音–五音。邻音只出现在弱拍。",
-        "T7": "左手仍每拍根音。不加 walking bass。",
-        "T8": "左手开放低音不变。右手按共同音连接。",
+        "T7": "左手仍每拍根音。不加 walking bass。右手骨架与基础谱相同。",
+        "T8": "左手开放低音不变。右手骨架与基础谱相同：就近连接，禁止四部同向。",
     }[pattern_id]
 
 
@@ -523,9 +452,27 @@ def format_score(item: dict) -> str:
     return "\n".join(("    " + line if line else line) for line in blob.splitlines())
 
 
+def rebuild_ornaments(catalog: dict) -> list[dict]:
+    patterns = {item["id"]: item for item in catalog["patterns"]}
+    return [
+        build_score(prog_id, pattern_id, patterns[pattern_id]["name"])
+        for prog_id in RHYTHM
+        for pattern_id in PATTERNS
+    ]
+
+
 def main() -> None:
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     patterns = {item["id"]: item for item in catalog["patterns"]}
+    if "--rewrite" in sys.argv:
+        basic = [item for item in catalog["scores"] if item.get("layer") != "ornament"]
+        ornaments = rebuild_ornaments(catalog)
+        catalog["scores"] = basic + ornaments
+        CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        for item in ornaments:
+            print(item["id"])
+        print(f"rewrote {len(ornaments)} ornament scores")
+        return
     have = {
         (item["progressionId"], item["patternId"])
         for item in catalog["scores"]

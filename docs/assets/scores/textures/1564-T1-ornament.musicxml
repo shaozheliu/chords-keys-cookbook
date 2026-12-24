@@ -4,7 +4,7 @@
   <work>
     <work-title>1564 全小节柱式 · 声部连接</work-title>
   </work>
-  <movement-title>C大调 1564 / 共同音不动，其余音级进</movement-title>
+  <movement-title>C大调 1564 / 就近连接，禁止四部同向</movement-title>
   <identification>
     <creator type="composer">手册样例</creator>
     <encoding>
@@ -22,21 +22,21 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P09859822f39f9841b42561a2daa06df5">
+    <score-part id="P21fccca771d96704e5750a61ac45eadb">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I30fe9d64670c56ac1f2023b41085d459">
+      <score-instrument id="Ib6b0d1bfa80087df2ac18ec88cb8235e">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I30fe9d64670c56ac1f2023b41085d459">
+      <midi-instrument id="Ib6b0d1bfa80087df2ac18ec88cb8235e">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P09859822f39f9841b42561a2daa06df5">
+  <part id="P21fccca771d96704e5750a61ac45eadb">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>

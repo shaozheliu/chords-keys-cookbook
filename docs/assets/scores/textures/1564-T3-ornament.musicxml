@@ -4,7 +4,7 @@
   <work>
     <work-title>1564 二八柱式 · 声部连接</work-title>
   </work>
-  <movement-title>C大调 1564 / 八分柱式节奏不变，右手按共同音连接</movement-title>
+  <movement-title>C大调 1564 / 八分节奏不变，就近连接，禁止四部同向</movement-title>
   <identification>
     <creator type="composer">手册样例</creator>
     <encoding>
@@ -22,21 +22,21 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="Pf3d5d08a527f54ea1c4516e22f96069c">
+    <score-part id="P3c524c92548aae08301709b919ec8362">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I7124b35e79e22de99c013067d9e06636">
+      <score-instrument id="I8623d619bb309679b049bd43e3be3f47">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I7124b35e79e22de99c013067d9e06636">
+      <midi-instrument id="I8623d619bb309679b049bd43e3be3f47">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="Pf3d5d08a527f54ea1c4516e22f96069c">
+  <part id="P3c524c92548aae08301709b919ec8362">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
