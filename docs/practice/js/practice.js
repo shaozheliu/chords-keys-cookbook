@@ -244,6 +244,7 @@
     return new Set(
       (textureData.scores || [])
         .filter(s => scoreLayer(s) === 'basic' && s.scope === 'progression' && s.progressionId === progId)
+        .filter(s => s.id !== `${s.progressionId}-${s.patternId}`)
         .map(s => s.patternId)
     );
   }
@@ -254,7 +255,7 @@
       return scores.find(s => s.patternId === patternId && s.progressionId === '1645') || null;
     }
     return scores.find(s => s.scope === 'progression' && s.progressionId === progId && s.patternId === patternId)
-      || scores.find(s => s.scope === 'universal' && s.patternId === patternId)
+      || scores.find(s => s.progressionId === progId && s.patternId === patternId)
       || null;
   }
 
@@ -309,7 +310,6 @@
       </button>
     `).join('');
     const score = resolveTextureScore(prog && prog.id, texturePatternId, textureLayer);
-    const usingUniversal = textureLayer === 'basic' && score && score.scope === 'universal' && prog && prog.id !== '1645';
     const ornamentMissing = textureLayer === 'ornament' && !score;
     const ornamentOnOtherProg = textureLayer === 'ornament' && score && prog && prog.id !== '1645';
     const layerChips = [
@@ -336,7 +336,6 @@
         </div>
       </div>
       <p class="texture-current">${escapeHtml(prog ? prog.code : '')} · ${escapeHtml(texturePatternId)} ${escapeHtml((patterns.find(p => p.id === texturePatternId) || {}).name || '')} · ${textureLayer === 'ornament' ? '加花' : '基础'}${textureLayer === 'basic' && recommended.has(texturePatternId) ? ' · 本进行推荐' : ''}</p>
-      ${usingUniversal ? '<p class="note">这条进行还没有单独谱，先用通用结构对照。谱写在 C 大调 1645 上，换进行时左右手跟着和弦走。</p>' : ''}
       ${ornamentOnOtherProg ? '<p class="note">第一批加花先写在 C 大调 1645 上。先对照这张谱，听清加花怎么叠在基础织体上。</p>' : ''}
       ${ornamentMissing ? '<p class="note">这种织体的加花待补充。先练基础谱。</p>' : ''}
       <div class="texture-list">${score ? renderTextureCard(score) : (ornamentMissing ? '' : '<p class="note">这条织体的谱待补充。</p>')}</div>

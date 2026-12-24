@@ -10,6 +10,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -252,7 +253,13 @@ def main():
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     mscore = find_musescore()
+    requested = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
+    missing = [score_id for score_id in requested if not any(item["id"] == score_id for item in catalog["scores"])]
+    if missing:
+        raise SystemExit("unknown score ids: " + ", ".join(missing))
     for item in catalog["scores"]:
+        if requested and item["id"] not in requested:
+            continue
         score = build_score(item)
         path = OUT_DIR / item["file"]
         score.write("musicxml", fp=str(path))
