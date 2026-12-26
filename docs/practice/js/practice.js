@@ -3,7 +3,7 @@
    L4：五度圈 + 练习工作区（和弦 | 进行 | 织体）
    - 和弦：构成音 + 薄/厚手型
    - 进行：固定四分柱式，只练连接与按拍指法
-   - 织体：同一条进行换弹法（柱式和弦 / 半分解和弦 / 分解和弦）
+   - 织体：同一条进行换弹法（柱式 / 半分解 / 分解）
    ========================================================================== */
 
 (async function init() {
@@ -236,22 +236,29 @@
     `;
   }
 
-  function resolveTextureScore(progId, patternId) {
-    return (textureData.scores || []).find(s => s.progressionId === progId && s.patternId === patternId) || null;
+  function resolveTextureScore(progId, patternId, tonic) {
+    const scores = textureData.scores || [];
+    return scores.find(s => s.progressionId === progId && s.patternId === patternId && s.tonic === tonic)
+      || scores.find(s => s.progressionId === progId && s.patternId === patternId && s.tonic === 'C')
+      || scores.find(s => s.progressionId === progId && s.patternId === patternId)
+      || null;
+  }
+
+  function texturePatternName(pattern) {
+    return pattern && pattern.name ? pattern.name : '';
   }
 
   function renderTextureCard(score) {
     const pattern = (textureData.patterns || []).find(p => p.id === score.patternId);
-    const name = pattern ? pattern.name : score.patternId;
+    const name = texturePatternName(pattern);
     const image = score.image
-      ? `<div class="texture-score-wrap"><img class="texture-score" src="../${escapeHtml(score.image)}" alt="${escapeHtml(score.title)}" loading="lazy"></div>`
+      ? `<div class="texture-score-wrap"><img class="texture-score" src="../${escapeHtml(score.image)}" alt="${escapeHtml(name)}" loading="lazy"></div>`
       : '';
     return `
       <article class="texture-card">
         <div class="texture-card-head">
           <div>
             <strong>${escapeHtml(name)}</strong>
-            <p class="texture-card-title">${escapeHtml(score.title)}</p>
           </div>
           <a class="chip" href="../${escapeHtml(score.file)}">下载谱</a>
         </div>
@@ -273,11 +280,10 @@
     }
     const textureChips = patterns.map(p => `
       <button type="button" class="${p.id === texturePatternId ? 'active' : ''}" data-texture-pattern="${escapeHtml(p.id)}">
-        ${escapeHtml(p.name)}
+        ${escapeHtml(texturePatternName(p))}
       </button>
     `).join('');
-    const score = resolveTextureScore(prog && prog.id, texturePatternId);
-    const patternName = (patterns.find(p => p.id === texturePatternId) || {}).name || '';
+    const score = resolveTextureScore(prog && prog.id, texturePatternId, drillTonic);
     const body = `
       <p class="note" style="margin:0 0 12px">${escapeHtml(textureData.focus || '')}</p>
       <div class="practice-filter-panel">
@@ -290,7 +296,6 @@
           <div class="practice-filters">${textureChips}</div>
         </div>
       </div>
-      <p class="texture-current">${escapeHtml(prog ? prog.code : '')} · ${escapeHtml(patternName)}</p>
       <div class="texture-list">${score ? renderTextureCard(score) : '<p class="note">这条谱待补充。</p>'}</div>
     `;
     return renderWorkspaceShell(body, dayTonics);

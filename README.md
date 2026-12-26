@@ -35,6 +35,7 @@ chords-keys-handbook/
 │   ├── gen_card_svgs.py              # 卡片图 → cards/
 │   ├── gen_chord_chart.py            # 曲目和弦图
 │   ├── gen_chuxian_lead_sheet.py     # 曲目五线谱
+│   ├── generate_three_voicing_scores.py  # 织体：柱式 / 半分解 / 分解
 │   └── handbook-rhythm-pattern/      # 节奏型 SVG 构建
 │
 └── docs/                             # 站点根
@@ -44,8 +45,7 @@ chords-keys-handbook/
     │   progressions/ songs/
     ├── data/                         # chords / practice / progressions / songs / textures
     ├── materials/rhythm/             # 节奏 YAML、拍型表、index.json
-    ├── materials/textures/           # 织体源稿 catalog.json
-    ├── assets/scores/textures/       # 织体 MusicXML 与裁切后的谱面 SVG
+    ├── assets/scores/textures/three/ # 织体谱：柱式 / 半分解 / 分解
     └── assets/images/
         ├── rhythm/by-progression/{id}/rhythm.svg
         ├── hands/by-tonic/{调}/{色彩}/shape-{n}.svg
@@ -59,8 +59,8 @@ chords-keys-handbook/
 |----|------|--------|
 | 表现 | `app/`、各模块 HTML/JS | 页面与交互 |
 | 索引 | `data/*.json` | id、文案、图片模板、`measures` 手型引用 |
-| 素材 | `materials/rhythm/`、`materials/textures/` | 节奏 YAML、织体源稿 |
-| 产物 | `assets/images/`、`assets/scores/textures/` | 节奏 SVG、织体 MusicXML |
+| 素材 | `materials/rhythm/` | 节奏 YAML |
+| 产物 | `assets/images/`、`assets/scores/textures/three/` | 节奏 SVG、织体 MusicXML |
 | 工具 | `scripts/` | 生成手型、卡片、节奏、曲目图 |
 
 ### 图片命名

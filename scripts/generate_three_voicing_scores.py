@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build 5 progressions × 3 voicings MusicXML/SVG from the confirmed C-major tables.
+"""Build 5 progressions × 3 voicings × 12 keys MusicXML/SVG.
 
-Source of pitches: Project store docs/five-progressions-three-voicings.md
-Does not read existing texture MusicXML.
+C 大调把位为源。1645 的 4：左 F3，右 A3 C4 F4（低音 La Do Fa）。
+其它调由 C 大调整体移调，保持同一把位关系。
 """
 
 from __future__ import annotations
@@ -15,79 +15,83 @@ import sys
 import tempfile
 from pathlib import Path
 
-from music21 import bar, chord, clef, harmony, instrument, key, layout, metadata, meter, note, stream, tempo
+from music21 import bar, chord, clef, harmony, instrument, interval, key, layout, metadata, meter, note, pitch, stream, tempo
 from music21.note import Rest
-from music21.pitch import Pitch
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "docs/assets/scores/textures/three"
 PAGE = ROOT / "docs/data/textures.json"
 MSCORE = "/Applications/MuseScore 4.app/Contents/MacOS/mscore"
 
-PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+# 练习页周一到周日用到的 12 个大调。
+TONICS = ["C", "G", "D", "A", "E", "B", "F#", "Db", "Ab", "Eb", "Bb", "F"]
+TONIC_M21 = {
+    "C": "C", "G": "G", "D": "D", "A": "A", "E": "E", "B": "B",
+    "F#": "F#", "Db": "D-", "Ab": "A-", "Eb": "E-", "Bb": "B-", "F": "F",
+}
 
-# C 大调文字谱（拍内音名，无八度）。1645 的 4 右 ACF 三个音（左 F）。
+# C 大调，带八度。1645 四级右手固定 A3 C4 F4。
 VOICINGS = {
     "1645": [
-        ("C", "C", ["C", "E", "G"]),
-        ("Am7", "A", ["C", "E", "G"]),
-        ("F", "F", ["A", "C", "F"]),
-        ("G", "G", ["B", "D", "G"]),
+        ("C", ["C3"], ["C4", "E4", "G4"]),
+        ("Am7", ["A2"], ["C4", "E4", "G4"]),
+        ("F", ["F3"], ["A3", "C4", "F4"]),
+        ("G", ["G2"], ["B3", "D4", "G4"]),
     ],
     "2516251": [
-        ("Dm7", "D", ["F", "A", "C"]),
-        ("G", "G", ["D", "G", "B"]),
-        ("C", "C", ["E", "G", "C"]),
-        ("Am7", "A", ["E", "G", "C"]),
-        ("Dm7", "D", ["C", "F", "A"]),
-        ("G", "G", ["B", "D", "G"]),
-        ("C", "C", ["C", "E", "G"]),
+        ("Dm7", ["D3"], ["F4", "A4", "C5"]),
+        ("G", ["G2"], ["D4", "G4", "B4"]),
+        ("C", ["C3"], ["E4", "G4", "C5"]),
+        ("Am7", ["A2"], ["E4", "G4", "C5"]),
+        ("Dm7", ["D3"], ["C4", "F4", "A4"]),
+        ("G", ["G2"], ["B3", "D4", "G4"]),
+        ("C", ["C3"], ["C4", "E4", "G4"]),
     ],
     "4536251": [
-        ("F", "F", ["C", "F", "A"]),
-        ("G", "G", ["B", "D", "G"]),
-        ("Em7", "E", ["B", "D", "G"]),
-        ("Am7", "A", ["C", "E", "G"]),
-        ("Dm7", "D", ["C", "F", "A"]),
-        ("G", "G", ["B", "D", "G"]),
-        ("C", "C", ["C", "E", "G"]),
+        ("F", ["F3"], ["C4", "F4", "A4"]),
+        ("G", ["G2"], ["B3", "D4", "G4"]),
+        ("Em7", ["E3"], ["B3", "D4", "G4"]),
+        ("Am7", ["A2"], ["C4", "E4", "G4"]),
+        ("Dm7", ["D3"], ["C4", "F4", "A4"]),
+        ("G", ["G2"], ["B3", "D4", "G4"]),
+        ("C", ["C3"], ["C4", "E4", "G4"]),
     ],
     "1564": [
-        ("C", "C", ["C", "E", "G"]),
-        ("G", "G", ["B", "D", "G"]),
-        ("Am7", "A", ["C", "E", "G"]),
-        ("F", "F", ["C", "F", "A"]),
+        ("C", ["C3"], ["C4", "E4", "G4"]),
+        ("G", ["G2"], ["B3", "D4", "G4"]),
+        ("Am7", ["A2"], ["C4", "E4", "G4"]),
+        ("F", ["F3"], ["C4", "F4", "A4"]),
     ],
     "17654325": [
-        ("C", "C", ["C", "E", "G"]),
-        ("G/B", "B", ["B", "D", "G"]),
-        ("Am7", "A", ["C", "E", "G"]),
-        ("G", "G", ["B", "D", "G"]),
-        ("F", "F", ["C", "F", "A"]),
-        ("Em7", "E", ["D", "G", "B"]),
-        ("Dm7", "D", ["F", "A", "C"]),
-        ("G", "G", ["D", "G", "B"]),
+        ("C", ["C3"], ["C4", "E4", "G4"]),
+        ("G/B", ["B2"], ["B3", "D4", "G4"]),
+        ("Am7", ["A2"], ["C4", "E4", "G4"]),
+        ("G", ["G2"], ["B3", "D4", "G4"]),
+        ("F", ["F3"], ["C4", "F4", "A4"]),
+        ("Em7", ["E3"], ["D4", "G4", "B4"]),
+        ("Dm7", ["D3"], ["F4", "A4", "C5"]),
+        ("G", ["G2"], ["D4", "G4", "B4"]),
     ],
 }
 
 PATTERNS = [
     {
         "id": "block",
-        "name": "柱式和弦",
+        "name": "柱式",
         "feel": "每拍左根、右把位全按。",
         "left": "每拍根音。",
         "right": "每拍把位全部同时按。",
     },
     {
         "id": "half",
-        "name": "半分解和弦",
+        "name": "半分解",
         "feel": "拍 1、3 左根加右把位最低音；拍 2、4 左休、右中加高。",
         "left": "拍 1、3 根音；拍 2、4 休止。",
         "right": "拍 1、3 把位最低音；拍 2、4 中音与高音。",
     },
     {
         "id": "broken",
-        "name": "分解和弦",
+        "name": "分解",
         "feel": "左根音每拍；右按已定把位做低–中–高–中。",
         "left": "每拍根音。",
         "right": "四分音符：低–中–高–中。",
@@ -95,28 +99,8 @@ PATTERNS = [
 ]
 
 
-def midi_of(name: str, octave: int) -> int:
-    return 12 * (octave + 1) + PC[name]
-
-
-LH_OCTAVE = {"C": 3, "D": 3, "E": 3, "F": 3, "G": 2, "A": 2, "B": 2}
-
-
-def lh_pitch(name: str) -> str:
-    return Pitch(midi=midi_of(name, LH_OCTAVE[name])).nameWithOctave.replace("-", "b")
-
-
-def rh_pitches(names: list[str]) -> list[str]:
-    out = []
-    last = 47  # below B2
-    for i, name in enumerate(names):
-        octave = 3 if (i == 0 and name == "B") else 4
-        midi = midi_of(name, octave)
-        while midi <= last:
-            midi += 12
-        out.append(Pitch(midi=midi).nameWithOctave.replace("-", "b"))
-        last = midi
-    return out
+def tonic_slug(tonic: str) -> str:
+    return tonic.replace("#", "s")
 
 
 def put(measure, pitches: list[str], offset: float, ql: float) -> None:
@@ -159,16 +143,16 @@ def write_measure(rm, lm, symbol: str, lh: list[str], rh: list[str], pattern_id:
             put(rm, mid_high, float(beat), 1.0)
         return
     seq = broken_rh_seq(rh)
-    for beat, pitch in enumerate(seq):
+    for beat, p in enumerate(seq):
         put(lm, lh, float(beat), 1.0)
-        put(rm, [pitch], float(beat), 1.0)
+        put(rm, [p], float(beat), 1.0)
 
 
-def build_score(prog_id: str, pattern_id: str, title: str) -> stream.Score:
+def build_score_c(prog_id: str, pattern_id: str) -> stream.Score:
     score = stream.Score()
     score.metadata = metadata.Metadata()
-    score.metadata.title = title
-    score.metadata.composer = "手册样例"
+    score.metadata.title = ""
+    score.metadata.composer = ""
     rh_part = stream.PartStaff()
     lh_part = stream.PartStaff()
     piano = instrument.Piano()
@@ -176,7 +160,7 @@ def build_score(prog_id: str, pattern_id: str, title: str) -> stream.Score:
     rh_part.insert(0, piano)
     lh_part.insert(0, instrument.Piano())
     bars = VOICINGS[prog_id]
-    for number, (symbol, bass, right_names) in enumerate(bars, start=1):
+    for number, (symbol, lh, rh) in enumerate(bars, start=1):
         rm = stream.Measure(number=number)
         lm = stream.Measure(number=number)
         if number == 1:
@@ -184,16 +168,23 @@ def build_score(prog_id: str, pattern_id: str, title: str) -> stream.Score:
                 part.insert(0.0, key.Key("C"))
                 part.insert(0.0, meter.TimeSignature("4/4"))
                 part.insert(0.0, staff_clef)
-        write_measure(rm, lm, symbol, [lh_pitch(bass)], rh_pitches(right_names), pattern_id)
+        write_measure(rm, lm, symbol, lh, rh, pattern_id)
         rh_part.append(rm)
         lh_part.append(lm)
     score.insert(0, rh_part)
     score.insert(0, lh_part)
     score.insert(0, layout.StaffGroup([rh_part, lh_part], name="Piano", symbol="brace", barTogether=True))
-    rh_part.measure(1).insert(0.0, tempo.MetronomeMark(number=72, text="Andante"))
     last = len(bars)
     for part in (rh_part, lh_part):
         part.measure(last).rightBarline = bar.Barline("final")
+    return score
+
+
+def transpose_to(score: stream.Score, tonic: str) -> stream.Score:
+    if tonic == "C":
+        return score
+    iv = interval.Interval(pitch.Pitch("C"), pitch.Pitch(TONIC_M21[tonic]))
+    score.transpose(iv, inPlace=True)
     return score
 
 
@@ -221,7 +212,7 @@ def render_svg(musicxml_path: Path) -> Path:
 
 def page_index(scores: list[dict]) -> dict:
     return {
-        "focus": "同一条进行换弹法。柱式和弦、半分解和弦、分解和弦各一张。",
+        "focus": "同一条进行换弹法。柱式、半分解、分解各一张。",
         "patterns": PATTERNS,
         "scores": scores,
     }
@@ -229,29 +220,38 @@ def page_index(scores: list[dict]) -> dict:
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for stale in OUT_DIR.glob("*"):
+        if stale.is_file():
+            stale.unlink()
     scores = []
-    for prog_id, bars in VOICINGS.items():
-        for pattern in PATTERNS:
-            title = f"{prog_id} · {pattern['name']}"
-            item_id = f"{prog_id}-{pattern['id']}"
-            filename = f"{item_id}.musicxml"
-            path = OUT_DIR / filename
-            score = build_score(prog_id, pattern["id"], title)
-            score.write("musicxml", fp=str(path))
-            print(path.relative_to(ROOT))
-            svg = render_svg(path)
-            print(svg.relative_to(ROOT))
-            scores.append({
-                "id": item_id,
-                "progressionId": prog_id,
-                "patternId": pattern["id"],
-                "title": title,
-                "file": f"assets/scores/textures/three/{filename}",
-                "image": f"assets/scores/textures/three/{item_id}.svg",
-                "left": pattern["left"],
-                "right": pattern["right"],
-                "note": pattern["feel"],
-            })
+    requested = [arg for arg in sys.argv[1:] if not arg.startswith("-")]
+    tonics = requested or TONICS
+    for tonic in tonics:
+        if tonic not in TONIC_M21:
+            raise SystemExit(f"unknown tonic {tonic}")
+        slug = tonic_slug(tonic)
+        for prog_id in VOICINGS:
+            for pattern in PATTERNS:
+                item_id = f"{prog_id}-{pattern['id']}-{slug}"
+                filename = f"{item_id}.musicxml"
+                path = OUT_DIR / filename
+                score = build_score_c(prog_id, pattern["id"])
+                transpose_to(score, tonic)
+                score.write("musicxml", fp=str(path))
+                print(path.relative_to(ROOT))
+                render_svg(path)
+                print(path.with_suffix(".svg").relative_to(ROOT))
+                scores.append({
+                    "id": item_id,
+                    "progressionId": prog_id,
+                    "patternId": pattern["id"],
+                    "tonic": tonic,
+                    "file": f"assets/scores/textures/three/{filename}",
+                    "image": f"assets/scores/textures/three/{item_id}.svg",
+                    "left": pattern["left"],
+                    "right": pattern["right"],
+                    "note": pattern["feel"],
+                })
     PAGE.write_text(json.dumps(page_index(scores), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(PAGE.relative_to(ROOT), file=sys.stderr)
 
