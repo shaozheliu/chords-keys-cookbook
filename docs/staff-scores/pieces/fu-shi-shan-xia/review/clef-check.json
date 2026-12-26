@@ -1,0 +1,67 @@
+{
+  "title": "富士山下",
+  "checked": "treble and bass readability",
+  "corrections_applied": true,
+  "findings": [
+    {
+      "part": "P1",
+      "staff": 1,
+      "issue": "missing-clef",
+      "readable_before": false,
+      "action": "added treble clef",
+      "reason": "Voice staff C4-A5 had no clef, so the notes could not be read."
+    },
+    {
+      "part": "P2",
+      "staff": 1,
+      "issue": "missing-clef",
+      "readable_before": false,
+      "action": "added treble clef",
+      "reason": "Piano right-hand staff had no clef. Notes sit mainly from F3 to C7, which is a treble staff."
+    },
+    {
+      "part": "P2",
+      "staff": 2,
+      "issue": "missing-clef",
+      "readable_before": false,
+      "action": "added bass clef",
+      "reason": "Piano left-hand staff had no opening clef. The first left-hand notes are D3 and A3."
+    },
+    {
+      "part": "P2",
+      "staff": 2,
+      "issue": "intro-clef-change",
+      "measures": "2-4",
+      "readable_before": true,
+      "action": "kept original treble change and the later return to bass",
+      "reason": "After D3 and A3, the left hand rises through D4, F4, A4, Bb4, D5 and E5. On treble, A3 and Bb3 sit about two ledger lines below the staff, while those high notes stay on or just above the staff. The same notes on bass climb to five or more ledger lines above, so the original treble change is the more readable staff.",
+      "kept": [
+        {
+          "measure_index": 2,
+          "measure_number": "2",
+          "clef": ["2", "G", "2"]
+        },
+        {
+          "measure_index": 5,
+          "measure_number": "5",
+          "clef": ["2", "F", "4"]
+        }
+      ]
+    },
+    {
+      "part": "P2",
+      "staff": 2,
+      "issue": "later-clef-changes",
+      "measures": "41-43 and 65-67",
+      "readable_before": true,
+      "action": "kept",
+      "reason": "Those later left-hand treble passages sit around Bb3-D5, which stays readable."
+    }
+  ],
+  "left_unchanged": [
+    "Duplicate measure number 1 from the converter, a split pickup, was left as converted.",
+    "Piano measure index 0 has only a half-note on the right hand; no notes were invented.",
+    "The original left-hand treble change in measure 2 and the return to bass in measure 5 were kept.",
+    "Later left-hand treble changes at measures 41 and 65 were kept."
+  ]
+}
