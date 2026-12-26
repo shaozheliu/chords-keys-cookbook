@@ -26,12 +26,12 @@ MSCORE = "/Applications/MuseScore 4.app/Contents/MacOS/mscore"
 
 PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 
-# C 大调文字谱（拍内音名，无八度）。1645 的 4 右 FACF 四个音。
+# C 大调文字谱（拍内音名，无八度）。1645 的 4 右 ACF 三个音（左 F）。
 VOICINGS = {
     "1645": [
         ("C", "C", ["C", "E", "G"]),
         ("Am7", "A", ["C", "E", "G"]),
-        ("F", "F", ["F", "A", "C", "F"]),
+        ("F", "F", ["A", "C", "F"]),
         ("G", "G", ["B", "D", "G"]),
     ],
     "2516251": [
@@ -88,7 +88,7 @@ PATTERNS = [
     {
         "id": "broken",
         "name": "分解和弦",
-        "feel": "左根音每拍；右按已定把位做低–中–高–中（1645 的 4 为 F A C F）。",
+        "feel": "左根音每拍；右按已定把位做低–中–高–中。",
         "left": "每拍根音。",
         "right": "四分音符：低–中–高–中。",
     },
@@ -137,7 +137,7 @@ def put(measure, pitches: list[str], offset: float, ql: float) -> None:
 
 def broken_rh_seq(rh: list[str]) -> list[str]:
     if len(rh) == 4:
-        return rh  # 1645 的 4：F A C F
+        return rh
     a, b, c = rh
     return [a, b, c, b]
 

@@ -22,21 +22,21 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P6893a6c2ece9f049670aa293bd73bb1e">
+    <score-part id="P79f5c25787e1b8eb36c39f49a514770f">
       <part-name>Piano</part-name>
       <part-abbreviation>Pno</part-abbreviation>
-      <score-instrument id="I91164153d156d7294d7de32dc81d3323">
+      <score-instrument id="Ic78e1e0cc88692dcd55746d605987bbe">
         <instrument-name>Piano</instrument-name>
         <instrument-abbreviation>Pno</instrument-abbreviation>
       </score-instrument>
-      <midi-instrument id="I91164153d156d7294d7de32dc81d3323">
+      <midi-instrument id="Ic78e1e0cc88692dcd55746d605987bbe">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
       </midi-instrument>
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P6893a6c2ece9f049670aa293bd73bb1e">
+  <part id="P79f5c25787e1b8eb36c39f49a514770f">
     <!--========================= Measure 1 ==========================-->
     <measure implicit="no" number="1">
       <attributes>
@@ -270,16 +270,6 @@
       </harmony>
       <note>
         <pitch>
-          <step>F</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>10080</duration>
-        <voice>1</voice>
-        <type>quarter</type>
-        <staff>1</staff>
-      </note>
-      <note>
-        <pitch>
           <step>A</step>
           <octave>4</octave>
         </pitch>
@@ -301,6 +291,16 @@
       <note>
         <pitch>
           <step>F</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>10080</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <staff>1</staff>
+      </note>
+      <note>
+        <pitch>
+          <step>C</step>
           <octave>5</octave>
         </pitch>
         <duration>10080</duration>
