@@ -27,7 +27,8 @@
 
   let dayIndex = 0;
   let practiceIndex = 0;
-  let practiceMode = 'chord';
+  let practiceMode = getQueryParam('mode') || 'chord';
+  if (!['chord', 'progression', 'texture'].includes(practiceMode)) practiceMode = 'chord';
   let progressionId = progressions[0] ? progressions[0].id : '1645';
   let texturePatternId = 'block';
   let drillTonic = 'C';
